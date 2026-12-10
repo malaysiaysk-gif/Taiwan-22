@@ -262,7 +262,7 @@
             <div class="inline-flex flex-wrap rounded-xl bg-slate-100 p-1 gap-1">
               <button id="modeDiagramBtn" onclick="switchMode('diagram')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm transition flex items-center gap-1.5">
                 <span>🎨 万能ワード図解</span>
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800">7 Diagrams</span>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800">8 Diagrams</span>
               </button>
               <button id="modeDialogueBtn" onclick="switchMode('dialogue')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
                 💬 旅行会話練習
@@ -2209,6 +2209,7 @@
           </div>
           <p class="text-xs text-slate-600 mb-3">
             店員さんの言い方は4通り以上ありますが、全部覚える必要はありません。真ん中の<strong>【袋（ふくろ）】</strong>の1単語だけキャッチできればOK！
+            <span class="block text-slate-500 mt-1"><strong>English Tip:</strong> Cashiers use 4+ polite variations—just listen for the core word <strong>"fukuro / bukuro" (bag)</strong>!</span>
           </p>
 
           <!-- SVGスポットライトイラスト（ひらがな付き） -->
@@ -2267,18 +2268,13 @@
             </svg>
           </div>
 
-          <!-- 音声聴き比べ＆返答ボタン -->
-          <div class="mt-3 flex flex-wrap items-center gap-2">
-            <span class="text-xs font-bold text-slate-600">🎧 派生表現を聴き比べ:</span>
-            <button type="button" onclick="speakText('袋いりますか？', 'ja-JP', this)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-200 text-xs font-semibold text-slate-800">袋いりますか？ <span class="text-sakura-700">(ふくろ いりますか？)</span> 🔊</button>
-            <button type="button" onclick="speakText('レジ袋はご利用ですか？', 'ja-JP', this)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-200 text-xs font-semibold text-slate-800">レジ袋はご利用ですか？ <span class="text-sakura-700">(れじぶくろは ごりよう ですか？)</span> 🔊</button>
-            <button type="button" onclick="speakText('お袋お付けしますか？', 'ja-JP', this)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-200 text-xs font-semibold text-slate-800">お袋お付けしますか？ <span class="text-sakura-700">(おふくろ おつけ しますか？)</span> 🔊</button>
-            <button type="button" onclick="speakText('袋必要ですか？', 'ja-JP', this)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-200 text-xs font-semibold text-slate-800">袋必要ですか？ <span class="text-sakura-700">(ふくろ ひつよう ですか？)</span> 🔊</button>
-          </div>
-          <div class="mt-2 flex flex-wrap items-center gap-2">
-            <span class="text-xs font-bold text-slate-600">🗣️ どちらを聞かれても返事はこれだけ:</span>
-            <button type="button" onclick="speakText('いいえ、大丈夫です', 'ja-JP', this)" class="px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 text-xs font-bold text-amber-950">✋ いいえ、大丈夫です <span class="text-sakura-700">(いいえ、だいじょうぶ です)</span> 🔊</button>
-            <button type="button" onclick="speakText('1枚お願いします', 'ja-JP', this)" class="px-3 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 text-xs font-bold text-emerald-950">😊 1枚お願いします <span class="text-sakura-700">(いちまい おねがいします)</span> 🔊</button>
+          <!-- 返答ボタン（見出しを改行して整理） -->
+          <div class="mt-3">
+            <p class="text-xs font-bold text-slate-700 mb-1.5">🗣️ どちらを聞かれても返事はこれだけ:</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="speakText('いいえ、大丈夫です', 'ja-JP', this)" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 text-xs font-bold text-amber-950">✋ いいえ、大丈夫です <span class="text-sakura-700">(いいえ、だいじょうぶ です)</span> 🔊</button>
+              <button type="button" onclick="speakText('1枚お願いします', 'ja-JP', this)" class="px-3 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 text-xs font-bold text-emerald-950">😊 1枚お願いします <span class="text-sakura-700">(いちまい おねがいします)</span> 🔊</button>
+            </div>
           </div>
         </div>
       `;
@@ -2286,77 +2282,70 @@
       const goldenRuleSection = `
         <div class="bg-sky-50/70 rounded-2xl border border-sky-200/90 p-4 sm:p-5">
           <div class="flex flex-wrap items-center gap-2 mb-2">
-            <span class="px-2 py-0.5 rounded-md bg-sky-600 text-white text-[11px] font-extrabold">🧭 旅行者の黄金ルール</span>
+            <span class="px-2.5 py-0.5 rounded-md bg-sky-600 text-white text-[11px] font-extrabold">🧭 旅行者の黄金ルール</span>
             <h4 class="text-sm sm:text-base font-extrabold text-slate-900">「袋（ふくろ）」以外のワードが聞こえたら、旅行者は基本「無し（いいえ、大丈夫です）」でOK！</h4>
           </div>
-          <p class="text-xs text-slate-600 mb-3">
-            <strong>Traveler's Shortcut:</strong> If you catch <strong>Point Card (ぽいんとかーど)</strong>, <strong>Parking Ticket (ちゅうしゃけん)</strong>, or <strong>App (あぷり)</strong> instead of "Bag", you don't have them as a visitor—just smile and say <strong>"Iie, daijoubu desu" (いいえ、だいじょうぶ です)</strong>! / <span class="font-tc text-jade-800">🇹🇼 只要聽到「袋子」以外的關鍵字（集點卡・停車券・APP），身為旅客基本都沒有，直接回答「いいえ、大丈夫です（不用了，謝謝）」就對了！</span>
+          <p class="text-xs text-slate-700 mb-3 leading-relaxed">
+            <strong>Traveler's Shortcut:</strong> If you catch <strong>Point Card (ぽいんとかーど)</strong>, <strong>Parking Ticket (ちゅうしゃけん)</strong>, or <strong>App (あぷり)</strong> instead of "Bag", you don't have them as a visitor—just smile and say <strong>"Iie, daijoubu desu" (いいえ、大丈夫 です)</strong>! / <span class="font-tc text-jade-800 font-semibold">🇹🇼 只要聽到「袋子」以外的關鍵字（集點卡・停車券・APP），身為旅客基本都沒有，直接回答「いいえ、大丈夫です（不用了，謝謝）」就對了！</span>
           </p>
 
-          <!-- SVG図解（ひらがな付き） -->
+          <!-- 旅行者の黄金ルール SVG図解（ひらがな＋音声タップ再生） -->
           <div class="bg-white rounded-xl border border-sky-200/80 p-2 overflow-x-auto">
-            <svg viewBox="0 0 760 235" class="w-full min-w-[540px] h-auto" role="img" aria-label="旅行者の黄金ルール図解">
+            <svg viewBox="0 0 760 220" class="w-full min-w-[540px] h-auto" role="img" aria-label="旅行者の黄金ルール図解">
               <!-- 店員アイコン -->
-              <circle cx="72" cy="118" r="34" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
-              <text x="72" y="126" text-anchor="middle" font-size="30">🧑‍💼</text>
-              <text x="72" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">店員さん</text>
-              <text x="72" y="185" text-anchor="middle" font-size="10" fill="#64748b">(てんいんさん)</text>
+              <circle cx="72" cy="110" r="34" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+              <text x="72" y="118" text-anchor="middle" font-size="30">🧑‍💼</text>
+              <text x="72" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">店員さん</text>
+              <text x="72" y="177" text-anchor="middle" font-size="10" fill="#64748b">(てんいんさん)</text>
 
-              <!-- 項目1: ポイントカード -->
+              <!-- 吹き出し1: ポイントカード -->
               <g class="cursor-pointer" onclick="speakText('ポイントカードありますか？', 'ja-JP')">
-                <rect x="135" y="10" width="335" height="66" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-                <rect x="165" y="15" width="136" height="22" rx="6" fill="#fde047"/>
-                <text x="302" y="31" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">💳 【ポイントカード】 ありますか？ 🔊</text>
-                <text x="302" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">ぽいんとかーど ありますか？</text>
-                <text x="302" y="64" text-anchor="middle" font-size="10.5" fill="#475569">おもちですか？ / おつくりしますか？ (Point card?)</text>
+                <rect x="135" y="10" width="330" height="60" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <rect x="166" y="15" width="144" height="21" rx="6" fill="#fde047"/>
+                <text x="300" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">💳 【ポイントカード】 ありますか？ 🔊</text>
+                <text x="300" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">ぽいんとかーど ありますか？</text>
+                <text x="300" y="62" text-anchor="middle" font-size="10" fill="#475569">おもちですか？ / おつくりしますか？ (Point card?)</text>
               </g>
 
-              <!-- 項目2: 駐車券 -->
+              <!-- 吹き出し2: 駐車券 -->
               <g class="cursor-pointer" onclick="speakText('駐車券ありますか？', 'ja-JP')">
-                <rect x="135" y="84" width="335" height="66" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-                <rect x="192" y="89" width="84" height="22" rx="6" fill="#fde047"/>
-                <text x="302" y="105" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">🅿️ 【駐車券】 ありますか？ 🔊</text>
-                <text x="302" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">ちゅうしゃけん ありますか？</text>
-                <text x="302" y="138" text-anchor="middle" font-size="10.5" fill="#475569">【モール・スーパー等】 おくるまで おこしですか？</text>
+                <rect x="135" y="80" width="330" height="60" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <rect x="195" y="85" width="90" height="21" rx="6" fill="#fde047"/>
+                <text x="300" y="100" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">🅿️ 【駐車券】 ありますか？ 🔊</text>
+                <text x="300" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">ちゅうしゃけん ありますか？</text>
+                <text x="300" y="132" text-anchor="middle" font-size="10" fill="#475569">【主にモール・スーパー・飲食店】 おくるまで おこしですか？</text>
               </g>
 
-              <!-- 項目3: アプリ・クーポン -->
-              <g class="cursor-pointer" onclick="speakText('アプリやクーポンはありますか？', 'ja-JP')">
-                <rect x="135" y="158" width="335" height="66" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-                <rect x="172" y="163" width="76" height="22" rx="6" fill="#fde047"/>
-                <rect x="260" y="163" width="88" height="22" rx="6" fill="#fde047"/>
-                <text x="302" y="179" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">📱 【アプリ】・【クーポン】 は？ 🔊</text>
-                <text x="302" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">あぷり・くーぽん は？</text>
-                <text x="302" y="212" text-anchor="middle" font-size="10.5" fill="#475569">【薬局・服屋・カフェ等】 おもちですか？ (App / Coupon?)</text>
+              <!-- 吹き出し3: アプリ・クーポン -->
+              <g class="cursor-pointer" onclick="speakText('アプリやクーポンはお持ちですか？', 'ja-JP')">
+                <rect x="135" y="150" width="330" height="60" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <rect x="168" y="155" width="76" height="21" rx="6" fill="#fde047"/>
+                <rect x="255" y="155" width="88" height="21" rx="6" fill="#fde047"/>
+                <text x="300" y="170" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">📱 【アプリ】・【クーポン】 は？ 🔊</text>
+                <text x="300" y="187" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">あぷり・くーぽん は？</text>
+                <text x="300" y="202" text-anchor="middle" font-size="10" fill="#475569">【薬局・服屋・カフェ等】 おもちですか？ (App / Coupon?)</text>
               </g>
 
               <!-- 矢印 -->
-              <line x1="482" y1="118" x2="518" y2="118" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
-              <polygon points="516,111 530,118 516,125" fill="#0284c7"/>
+              <line x1="478" y1="110" x2="515" y2="110" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+              <polygon points="513,103 527,110 513,117" fill="#0284c7"/>
 
-              <!-- 右側：旅客標準答法ボックス -->
+              <!-- 右側結論ボックス -->
               <g class="cursor-pointer" onclick="speakText('いいえ、大丈夫です', 'ja-JP')">
-                <rect x="536" y="24" width="210" height="188" rx="16" fill="#f0f9ff" stroke="#0284c7" stroke-width="3"/>
-                <text x="641" y="54" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0369a1">🧳 旅行者だから基本「無し」</text>
-                <text x="641" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#0284c7">As a tourist, you don't have these!</text>
+                <rect x="533" y="14" width="214" height="192" rx="16" fill="#f0f9ff" stroke="#0284c7" stroke-width="3"/>
+                <text x="640" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0369a1">🧳 旅行者だから基本「無し」</text>
+                <text x="640" y="59" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0284c7">As a tourist, you don't have these!</text>
 
-                <rect x="550" y="84" width="182" height="58" rx="12" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>
-                <text x="641" y="105" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">✋ いいえ、大丈夫です</text>
-                <text x="641" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">いいえ、だいじょうぶ です</text>
-                <text x="641" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">Iie, daijoubu desu</text>
+                <rect x="548" y="70" width="184" height="68" rx="12" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/>
+                <text x="640" y="92" text-anchor="middle" font-size="14" font-weight="800" fill="#b45309">✋ いいえ、大丈夫です 🔊</text>
+                <text x="640" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">いいえ、だいじょうぶ です</text>
+                <text x="640" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">Iie, daijoubu desu</text>
 
-                <text x="641" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">🇹🇼 不用，我沒有 (旅客標準答法)</text>
-                <text x="641" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">かるく てを ふって えがおで いえばOK！</text>
-                <text x="641" y="198" text-anchor="middle" font-size="9.5" fill="#64748b">(軽く手を振って笑顔で言えばOK！)</text>
+                <text x="640" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">🇹🇼 不用，我沒有（旅客標準答法）</text>
+                <text x="640" y="180" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">かるく てを ふって えがおで いえばOK！</text>
+                <text x="640" y="195" text-anchor="middle" font-size="9.5" fill="#64748b">(軽く手を振って笑顔で言えばOK！)</text>
               </g>
             </svg>
-          </div>
-
-          <!-- 音声聴き比べボタン（ひらがな付き） -->
-          <div class="mt-3 flex flex-wrap items-center gap-2">
-            <button type="button" onclick="speakText('ポイントカードはお持ちですか？', 'ja-JP', this)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-100 border border-sky-200 text-xs font-semibold text-slate-800">💳 ポイントカードはお持ちですか？ <span class="text-sakura-700">(ぽいんとかーどは おもち ですか？)</span> 🔊</button>
-            <button type="button" onclick="speakText('駐車券はお持ちですか？', 'ja-JP', this)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-100 border border-sky-200 text-xs font-semibold text-slate-800">🅿️ 駐車券はお持ちですか？ <span class="text-sakura-700">(ちゅうしゃけんは おもち ですか？)</span> 🔊</button>
-            <button type="button" onclick="speakText('アプリはお持ちですか？', 'ja-JP', this)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-100 border border-sky-200 text-xs font-semibold text-slate-800">📱 アプリはお持ちですか？ <span class="text-sakura-700">(あぷりは おもち ですか？)</span> 🔊</button>
           </div>
         </div>
       `;
@@ -2369,6 +2358,7 @@
           </div>
           <p class="text-xs text-slate-600 mb-3">
             コンビニでお弁当やパスタを買ったときは、<strong>【温め（あたため）】</strong>の1単語だけ聞き取れれば「電子レンジで温めますか？」の合図です。
+            <span class="block text-slate-500 mt-1"><strong>English Tip:</strong> When buying bento boxes or pasta at a convenience store, just catch <strong>"atatame" (warm up)</strong>—staff are asking if you want it microwaved!</span>
           </p>
 
           <!-- SVGスポットライトイラスト（ひらがな付き・黄色ハイライト位置調整済み） -->
@@ -2418,6 +2408,15 @@
               <text x="639" y="163" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">お願いする → はい、お願いします</text>
             </svg>
           </div>
+
+          <!-- 返答ボタン（英語補足付き） -->
+          <div class="mt-3">
+            <p class="text-xs font-bold text-slate-700 mb-1.5">🗣️ 返事はこれだけ / Quick Replies:</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="speakText('はい、お願いします', 'ja-JP', this)" class="px-3 py-1.5 rounded-lg bg-orange-100 hover:bg-orange-200 border border-orange-300 text-xs font-bold text-orange-950">🍱 はい、お願いします <span class="text-sakura-700">(はい、おねがいします)</span> <span class="text-slate-600 font-medium">/ Yes, please</span> 🔊</button>
+              <button type="button" onclick="speakText('いいえ、大丈夫です', 'ja-JP', this)" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 text-xs font-bold text-amber-950">✋ いいえ、大丈夫です <span class="text-sakura-700">(いいえ、だいじょうぶ です)</span> <span class="text-slate-600 font-medium">/ No, thanks</span> 🔊</button>
+            </div>
+          </div>
         </div>
       `;
 
@@ -2428,16 +2427,59 @@
 
     /**
      * =========================================================================
-     * 0章：万能ワード図解（全7図解：SVGベン図＋方向マップ＋1単語キャッチ術）
+     * 0章：万能ワード図解（目次ジャンプ＋全7図解：SVGベン図＋方向マップ＋1単語キャッチ術）
      * =========================================================================
      */
+    function scrollToDiagram(diagramId) {
+      const target = document.getElementById(diagramId);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
     function renderDiagrams() {
       const container = document.getElementById("diagramContainer");
       if (!container) return;
 
+      const diagramToc = [
+        { id: "diagram-1", num: "1", icon: "👑", title: "すみません", sub: "Sumimasen (3-in-1)" },
+        { id: "diagram-2", num: "2", icon: "👍✋", title: "大丈夫 です", sub: "Daijoubu desu (YES & NO)" },
+        { id: "diagram-3", num: "3", icon: "😊", title: "どうも", sub: "Doumo (All-Purpose)" },
+        { id: "diagram-4", num: "4", icon: "🙇", title: "失礼します", sub: "Shitsurei shimasu" },
+        { id: "diagram-5", num: "5", icon: "🛍️", title: "ください / お願いします", sub: "Kudasai vs Onegaishimasu" },
+        { id: "diagram-6", num: "6", icon: "🗺️", title: "方向・場所マップ", sub: "あそこ・あっち・こっち・右・左" },
+        { id: "diagram-7", num: "7", icon: "👂", title: "1単語キャッチ術", sub: "袋・温め＆旅行者の黄金ルール" },
+        { id: "diagram-8", num: "8", icon: "🙆‍♂️🙅‍♀️", title: "YES / NO ジェスチャー", sub: "うなずき・手振り・丸⭕・バツ❌" }
+      ];
+
       container.innerHTML = `
+        <!-- 0章：万能ワード図解 目次（クリックジャンプ） -->
+        <nav aria-label="万能ワード図解 目次" class="bg-gradient-to-br from-amber-50/90 via-white to-sakura-50/60 rounded-2xl border border-amber-200/90 shadow-sm p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <span>📑</span>
+              <span>万能ワード図解 目次 / Quick Jump Index（クリックで移動）</span>
+            </h3>
+            <span class="text-[11px] font-semibold text-amber-800 bg-amber-100/80 px-2.5 py-0.5 rounded-full">全8図解</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+            ${diagramToc.map(item => `
+              <button type="button" onclick="scrollToDiagram('${item.id}')" class="group text-left p-2.5 rounded-xl bg-white hover:bg-sakura-50 border border-slate-200/90 hover:border-sakura-300 shadow-2xs transition flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-sakura-100 group-hover:bg-sakura-600 text-sakura-800 group-hover:text-white font-extrabold text-xs flex items-center justify-center shrink-0 transition">
+                  ${item.num}
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">${item.icon} ${escapeHtml(item.title)}</p>
+                  <p class="text-[11px] text-slate-500 truncate">${escapeHtml(item.sub)}</p>
+                </div>
+                <span class="text-xs text-slate-400 group-hover:text-sakura-600 transition shrink-0">↓</span>
+              </button>
+            `).join("")}
+          </div>
+        </nav>
+
         <!-- Diagram 1: すみません -->
-        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+        <section id="diagram-1" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
           <div class="flex flex-wrap items-center gap-2 mb-1">
             <span class="px-2.5 py-0.5 rounded-md bg-sakura-600 text-white text-xs font-bold">Diagram 1 👑</span>
             <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">「すみません (Sumimasen)」3-in-1 Magic Venn Diagram</h3>
@@ -2447,41 +2489,41 @@
           </p>
 
           <div class="bg-sakura-50/40 rounded-2xl border border-sakura-200/80 p-3 overflow-x-auto">
-            <svg viewBox="0 0 680 310" class="w-full min-w-[480px] max-w-2xl mx-auto h-auto">
+            <svg viewBox="0 0 700 330" class="w-full min-w-[540px] max-w-3xl mx-auto h-auto">
               <g class="cursor-pointer" onclick="speakText('すみません、お水をください', 'ja-JP')">
-                <circle cx="255" cy="120" r="102" fill="#fda4af" fill-opacity="0.35" stroke="#e11d48" stroke-width="2.5"/>
-                <text x="200" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#9f1239">🙋 Excuse Me</text>
-                <text x="200" y="106" text-anchor="middle" font-size="11" fill="#881337">Calling staff /</text>
-                <text x="200" y="121" text-anchor="middle" font-size="11" fill="#881337">Asking directions</text>
-                <text x="200" y="139" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 不好意思／請問</text>
+                <circle cx="255" cy="126" r="112" fill="#fda4af" fill-opacity="0.35" stroke="#e11d48" stroke-width="2.5"/>
+                <text x="192" y="86" text-anchor="middle" font-size="16.5" font-weight="800" fill="#9f1239">🙋 Excuse Me</text>
+                <text x="192" y="108" text-anchor="middle" font-size="13" font-weight="600" fill="#881337">Calling staff /</text>
+                <text x="192" y="125" text-anchor="middle" font-size="13" font-weight="600" fill="#881337">Asking directions</text>
+                <text x="192" y="147" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">🇹🇼 不好意思／請問</text>
               </g>
 
               <g class="cursor-pointer" onclick="speakText('あ、すみません！大丈夫ですか？', 'ja-JP')">
-                <circle cx="425" cy="120" r="102" fill="#93c5fd" fill-opacity="0.35" stroke="#2563eb" stroke-width="2.5"/>
-                <text x="480" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">🙇 I'm Sorry</text>
-                <text x="480" y="106" text-anchor="middle" font-size="11" fill="#1e40af">Light apology /</text>
-                <text x="480" y="121" text-anchor="middle" font-size="11" fill="#1e40af">Bumping slightly</text>
-                <text x="480" y="139" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 對不起／抱歉</text>
+                <circle cx="445" cy="126" r="112" fill="#93c5fd" fill-opacity="0.35" stroke="#2563eb" stroke-width="2.5"/>
+                <text x="508" y="86" text-anchor="middle" font-size="16.5" font-weight="800" fill="#1e3a8a">🙇 I'm Sorry</text>
+                <text x="508" y="108" text-anchor="middle" font-size="13" font-weight="600" fill="#1e40af">Light apology /</text>
+                <text x="508" y="125" text-anchor="middle" font-size="13" font-weight="600" fill="#1e40af">Bumping slightly</text>
+                <text x="508" y="147" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">🇹🇼 對不起／抱歉</text>
               </g>
 
               <g class="cursor-pointer" onclick="speakText('どうも すみません', 'ja-JP')">
-                <circle cx="340" cy="202" r="102" fill="#6ee7b7" fill-opacity="0.35" stroke="#0d9488" stroke-width="2.5"/>
-                <text x="340" y="255" text-anchor="middle" font-size="14" font-weight="800" fill="#115e59">🙏 Thank You</text>
-                <text x="340" y="272" text-anchor="middle" font-size="11" fill="#134e4a">When someone holds a door or helps you</text>
-                <text x="340" y="289" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 謝謝你（帶點不好意思）</text>
+                <circle cx="350" cy="212" r="112" fill="#6ee7b7" fill-opacity="0.35" stroke="#0d9488" stroke-width="2.5"/>
+                <text x="350" y="264" text-anchor="middle" font-size="16.5" font-weight="800" fill="#115e59">🙏 Thank You</text>
+                <text x="350" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#134e4a">When someone holds a door or helps you</text>
+                <text x="350" y="304" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">🇹🇼 謝謝你（帶點不好意思）</text>
               </g>
 
               <g class="cursor-pointer" onclick="speakText('すみません', 'ja-JP')">
-                <rect x="268" y="132" width="144" height="52" rx="14" fill="#ffffff" stroke="#e11d48" stroke-width="2.5"/>
-                <text x="340" y="155" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">すみません 🔊</text>
-                <text x="340" y="173" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">Sumimasen</text>
+                <rect x="266" y="138" width="168" height="58" rx="14" fill="#ffffff" stroke="#e11d48" stroke-width="2.5"/>
+                <text x="350" y="164" text-anchor="middle" font-size="18.5" font-weight="800" fill="#0f172a">すみません 🔊</text>
+                <text x="350" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#4338ca">Sumimasen</text>
               </g>
             </svg>
           </div>
         </section>
 
         <!-- Diagram 2: 大丈夫です -->
-        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+        <section id="diagram-2" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
           <div class="flex flex-wrap items-center gap-2 mb-1">
             <span class="px-2.5 py-0.5 rounded-md bg-emerald-600 text-white text-xs font-bold">Diagram 2 👍✋</span>
             <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">「大丈夫 です (Daijoubu desu)」YES & NO Gesture Venn Diagram</h3>
@@ -2491,35 +2533,35 @@
           </p>
 
           <div class="bg-emerald-50/40 rounded-2xl border border-emerald-200/80 p-3 overflow-x-auto">
-            <svg viewBox="0 0 680 240" class="w-full min-w-[480px] max-w-2xl mx-auto h-auto">
+            <svg viewBox="0 0 700 260" class="w-full min-w-[540px] max-w-3xl mx-auto h-auto">
               <g class="cursor-pointer" onclick="speakText('はい、大丈夫です', 'ja-JP')">
-                <circle cx="245" cy="120" r="102" fill="#6ee7b7" fill-opacity="0.38" stroke="#059669" stroke-width="2.5"/>
-                <text x="188" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#065f46">😊 Nod Head = YES</text>
-                <text x="188" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">"I'm okay / No problem"</text>
-                <text x="188" y="128" text-anchor="middle" font-size="11" fill="#065f46">はい、だいじょうぶ です</text>
-                <text x="188" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 沒問題／我沒事</text>
+                <circle cx="242" cy="130" r="114" fill="#6ee7b7" fill-opacity="0.38" stroke="#059669" stroke-width="2.5"/>
+                <text x="178" y="92" text-anchor="middle" font-size="16" font-weight="800" fill="#065f46">😊 Nod Head = YES</text>
+                <text x="178" y="115" text-anchor="middle" font-size="13.5" font-weight="700" fill="#047857">"I'm okay / No problem"</text>
+                <text x="178" y="137" text-anchor="middle" font-size="12.5" font-weight="600" fill="#065f46">はい、だいじょうぶ です</text>
+                <text x="178" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">🇹🇼 沒問題／我沒事</text>
               </g>
 
               <g class="cursor-pointer" onclick="speakText('いいえ、大丈夫です', 'ja-JP')">
-                <circle cx="435" cy="120" r="102" fill="#fcd34d" fill-opacity="0.38" stroke="#d97706" stroke-width="2.5"/>
-                <text x="492" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">✋ Wave Hand = NO</text>
-                <text x="492" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">"No, thank you"</text>
-                <text x="492" y="128" text-anchor="middle" font-size="11" fill="#92400e">いいえ、だいじょうぶ です</text>
-                <text x="492" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 不用了，謝謝</text>
+                <circle cx="458" cy="130" r="114" fill="#fcd34d" fill-opacity="0.38" stroke="#d97706" stroke-width="2.5"/>
+                <text x="522" y="92" text-anchor="middle" font-size="16" font-weight="800" fill="#92400e">✋ Wave Hand = NO</text>
+                <text x="522" y="115" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b45309">"No, thank you"</text>
+                <text x="522" y="137" text-anchor="middle" font-size="12.5" font-weight="600" fill="#92400e">いいえ、だいじょうぶ です</text>
+                <text x="522" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">🇹🇼 不用了，謝謝</text>
               </g>
 
               <g class="cursor-pointer" onclick="speakText('大丈夫です', 'ja-JP')">
-                <rect x="262" y="92" width="156" height="56" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2.5"/>
-                <text x="340" y="114" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">大丈夫 です 🔊</text>
-                <text x="340" y="130" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e11d48">だいじょうぶ です</text>
-                <text x="340" y="143" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4338ca">Daijoubu desu</text>
+                <rect x="260" y="96" width="180" height="68" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2.5"/>
+                <text x="350" y="121" text-anchor="middle" font-size="17.5" font-weight="800" fill="#0f172a">大丈夫 です 🔊</text>
+                <text x="350" y="139" text-anchor="middle" font-size="12" font-weight="700" fill="#e11d48">だいじょうぶ です</text>
+                <text x="350" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="#4338ca">Daijoubu desu</text>
               </g>
             </svg>
           </div>
         </section>
 
         <!-- Diagram 3: どうも -->
-        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+        <section id="diagram-3" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
           <div class="flex flex-wrap items-center gap-2 mb-1">
             <span class="px-2.5 py-0.5 rounded-md bg-purple-600 text-white text-xs font-bold">Diagram 3 😊</span>
             <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">「どうも (Doumo)」All-Purpose Friendly Greeting Diagram</h3>
@@ -2529,39 +2571,39 @@
           </p>
 
           <div class="bg-purple-50/40 rounded-2xl border border-purple-200/80 p-3 overflow-x-auto">
-            <svg viewBox="0 0 680 300" class="w-full min-w-[480px] max-w-2xl mx-auto h-auto">
+            <svg viewBox="0 0 700 325" class="w-full min-w-[540px] max-w-3xl mx-auto h-auto">
               <g class="cursor-pointer" onclick="speakText('あ、どうも！こんにちは', 'ja-JP')">
-                <circle cx="255" cy="115" r="98" fill="#d8b4fe" fill-opacity="0.38" stroke="#9333ea" stroke-width="2.5"/>
-                <text x="200" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#581c87">👋 Casual Hello</text>
-                <text x="200" y="108" text-anchor="middle" font-size="11" fill="#6b21a8">Making eye contact</text>
-                <text x="200" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 你好／嗨</text>
+                <circle cx="255" cy="122" r="110" fill="#d8b4fe" fill-opacity="0.38" stroke="#9333ea" stroke-width="2.5"/>
+                <text x="192" y="90" text-anchor="middle" font-size="16.5" font-weight="800" fill="#581c87">👋 Casual Hello</text>
+                <text x="192" y="113" text-anchor="middle" font-size="13" font-weight="600" fill="#6b21a8">Making eye contact</text>
+                <text x="192" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">🇹🇼 你好／嗨</text>
               </g>
 
               <g class="cursor-pointer" onclick="speakText('どうも ありがとうございます', 'ja-JP')">
-                <circle cx="425" cy="115" r="98" fill="#f9a8d4" fill-opacity="0.38" stroke="#db2777" stroke-width="2.5"/>
-                <text x="480" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#831843">💐 Warm Thanks</text>
-                <text x="480" y="108" text-anchor="middle" font-size="11" fill="#9d174d">Receiving change / food</text>
-                <text x="480" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 非常謝謝</text>
+                <circle cx="445" cy="122" r="110" fill="#f9a8d4" fill-opacity="0.38" stroke="#db2777" stroke-width="2.5"/>
+                <text x="508" y="90" text-anchor="middle" font-size="16.5" font-weight="800" fill="#831843">💐 Warm Thanks</text>
+                <text x="508" y="113" text-anchor="middle" font-size="13" font-weight="600" fill="#9d174d">Receiving change / food</text>
+                <text x="508" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">🇹🇼 非常謝謝</text>
               </g>
 
               <g class="cursor-pointer" onclick="speakText('どうも すみません', 'ja-JP')">
-                <circle cx="340" cy="195" r="98" fill="#a5b4fc" fill-opacity="0.38" stroke="#4f46e5" stroke-width="2.5"/>
-                <text x="340" y="246" text-anchor="middle" font-size="14" font-weight="800" fill="#312e81">🙇 Excuse Me</text>
-                <text x="340" y="264" text-anchor="middle" font-size="11" fill="#3730a3">Stepping aside / Quick apology</text>
-                <text x="340" y="281" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 不好意思</text>
+                <circle cx="350" cy="206" r="110" fill="#a5b4fc" fill-opacity="0.38" stroke="#4f46e5" stroke-width="2.5"/>
+                <text x="350" y="256" text-anchor="middle" font-size="16.5" font-weight="800" fill="#312e81">🙇 Excuse Me</text>
+                <text x="350" y="277" text-anchor="middle" font-size="13" font-weight="600" fill="#3730a3">Stepping aside / Quick apology</text>
+                <text x="350" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">🇹🇼 不好意思</text>
               </g>
 
               <g class="cursor-pointer" onclick="speakText('どうも', 'ja-JP')">
-                <rect x="275" y="126" width="130" height="52" rx="14" fill="#ffffff" stroke="#9333ea" stroke-width="2.5"/>
-                <text x="340" y="149" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">どうも 🔊</text>
-                <text x="340" y="167" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">Doumo (+ Slight Bow)</text>
+                <rect x="266" y="134" width="168" height="58" rx="14" fill="#ffffff" stroke="#9333ea" stroke-width="2.5"/>
+                <text x="350" y="160" text-anchor="middle" font-size="18.5" font-weight="800" fill="#0f172a">どうも 🔊</text>
+                <text x="350" y="180" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4338ca">Doumo (+ Slight Bow)</text>
               </g>
             </svg>
           </div>
         </section>
 
         <!-- Diagram 4: 失礼します -->
-        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+        <section id="diagram-4" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
           <div class="flex flex-wrap items-center gap-2 mb-1">
             <span class="px-2.5 py-0.5 rounded-md bg-indigo-600 text-white text-xs font-bold">Diagram 4 🙇</span>
             <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">「失礼します (Shitsurei shimasu)」3-Scene Politeness Venn Diagram</h3>
@@ -2571,40 +2613,40 @@
           </p>
 
           <div class="bg-indigo-50/40 rounded-2xl border border-indigo-200/80 p-3 overflow-x-auto">
-            <svg viewBox="0 0 680 305" class="w-full min-w-[480px] max-w-2xl mx-auto h-auto">
+            <svg viewBox="0 0 700 328" class="w-full min-w-[540px] max-w-3xl mx-auto h-auto">
               <g class="cursor-pointer" onclick="speakText('すみません、失礼します', 'ja-JP')">
-                <circle cx="255" cy="118" r="100" fill="#bae6fd" fill-opacity="0.4" stroke="#0284c7" stroke-width="2.5"/>
-                <text x="195" y="86" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0c4a6e">🚶 Passing in Front</text>
-                <text x="195" y="105" text-anchor="middle" font-size="11" fill="#0369a1">Getting off a crowded train</text>
-                <text x="195" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 借過一下</text>
+                <circle cx="255" cy="124" r="112" fill="#bae6fd" fill-opacity="0.4" stroke="#0284c7" stroke-width="2.5"/>
+                <text x="188" y="88" text-anchor="middle" font-size="16" font-weight="800" fill="#0c4a6e">🚶 Passing in Front</text>
+                <text x="188" y="110" text-anchor="middle" font-size="13" font-weight="600" fill="#0369a1">Getting off a crowded train</text>
+                <text x="188" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">🇹🇼 借過一下</text>
               </g>
 
               <g class="cursor-pointer" onclick="speakText('失礼します', 'ja-JP')">
-                <circle cx="425" cy="118" r="100" fill="#c7d2fe" fill-opacity="0.4" stroke="#4f46e5" stroke-width="2.5"/>
-                <text x="485" y="86" text-anchor="middle" font-size="13.5" font-weight="800" fill="#312e81">🚪 Entering a Room</text>
-                <text x="485" y="105" text-anchor="middle" font-size="11" fill="#3730a3">Tatami room / Clinic</text>
-                <text x="485" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 打擾了</text>
+                <circle cx="445" cy="124" r="112" fill="#c7d2fe" fill-opacity="0.4" stroke="#4f46e5" stroke-width="2.5"/>
+                <text x="512" y="88" text-anchor="middle" font-size="16" font-weight="800" fill="#312e81">🚪 Entering a Room</text>
+                <text x="512" y="110" text-anchor="middle" font-size="13" font-weight="600" fill="#3730a3">Tatami room / Clinic</text>
+                <text x="512" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">🇹🇼 打擾了</text>
               </g>
 
               <g class="cursor-pointer" onclick="speakText('お先に失礼します', 'ja-JP')">
-                <circle cx="340" cy="198" r="100" fill="#f5d0fe" fill-opacity="0.4" stroke="#c026d3" stroke-width="2.5"/>
-                <text x="340" y="250" text-anchor="middle" font-size="13.5" font-weight="800" fill="#701a75">👋 Leaving First</text>
-                <text x="340" y="268" text-anchor="middle" font-size="11" fill="#86198f">お先に失礼します (Osaki ni shitsurei shimasu)</text>
-                <text x="340" y="285" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 我先走了／先告辭了</text>
+                <circle cx="350" cy="208" r="112" fill="#f5d0fe" fill-opacity="0.4" stroke="#c026d3" stroke-width="2.5"/>
+                <text x="350" y="258" text-anchor="middle" font-size="16" font-weight="800" fill="#701a75">👋 Leaving First</text>
+                <text x="350" y="279" text-anchor="middle" font-size="13" font-weight="600" fill="#86198f">お先に失礼します (Osaki ni shitsurei shimasu)</text>
+                <text x="350" y="300" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">🇹🇼 我先走了／先告辭了</text>
               </g>
 
               <g class="cursor-pointer" onclick="speakText('失礼します', 'ja-JP')">
-                <rect x="258" y="128" width="164" height="56" rx="14" fill="#ffffff" stroke="#4f46e5" stroke-width="2.5"/>
-                <text x="340" y="149" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">失礼します 🔊</text>
-                <text x="340" y="164" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e11d48">しつれい します</text>
-                <text x="340" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4338ca">Shitsurei shimasu</text>
+                <rect x="260" y="132" width="180" height="66" rx="14" fill="#ffffff" stroke="#4f46e5" stroke-width="2.5"/>
+                <text x="350" y="156" text-anchor="middle" font-size="17.5" font-weight="800" fill="#0f172a">失礼します 🔊</text>
+                <text x="350" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#e11d48">しつれい します</text>
+                <text x="350" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#4338ca">Shitsurei shimasu</text>
               </g>
             </svg>
           </div>
         </section>
 
         <!-- Diagram 5: 〜をください vs 〜をお願いします -->
-        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+        <section id="diagram-5" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
           <div class="flex flex-wrap items-center gap-2 mb-1">
             <span class="px-2.5 py-0.5 rounded-md bg-teal-600 text-white text-xs font-bold">Diagram 5 🛍️</span>
             <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">「〜を ください (Kudasai)」vs「〜を お願いします (Onegaishimasu)」</h3>
@@ -2614,38 +2656,38 @@
           </p>
 
           <div class="bg-teal-50/40 rounded-2xl border border-teal-200/80 p-3 overflow-x-auto">
-            <svg viewBox="0 0 680 250" class="w-full min-w-[480px] max-w-2xl mx-auto h-auto">
+            <svg viewBox="0 0 700 270" class="w-full min-w-[540px] max-w-3xl mx-auto h-auto">
               <g class="cursor-pointer" onclick="speakText('お水を ください', 'ja-JP')">
-                <circle cx="240" cy="125" r="106" fill="#99f6e4" fill-opacity="0.4" stroke="#0d9488" stroke-width="2.5"/>
-                <text x="175" y="88" text-anchor="middle" font-size="13.5" font-weight="800" fill="#115e59">🎁 Physical Items</text>
-                <text x="175" y="110" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">〜を ください 🔊</text>
-                <text x="175" y="128" text-anchor="middle" font-size="11" fill="#134e4a">お水を ください (Water)</text>
-                <text x="175" y="145" text-anchor="middle" font-size="11" fill="#134e4a">お箸を ください (Chopsticks)</text>
-                <text x="175" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 請給我〜</text>
+                <circle cx="240" cy="135" r="118" fill="#99f6e4" fill-opacity="0.4" stroke="#0d9488" stroke-width="2.5"/>
+                <text x="168" y="90" text-anchor="middle" font-size="16" font-weight="800" fill="#115e59">🎁 Physical Items</text>
+                <text x="168" y="114" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">〜を ください 🔊</text>
+                <text x="168" y="135" text-anchor="middle" font-size="12.5" font-weight="600" fill="#134e4a">お水を ください (Water)</text>
+                <text x="168" y="154" text-anchor="middle" font-size="12.5" font-weight="600" fill="#134e4a">お箸を ください (Chopsticks)</text>
+                <text x="168" y="177" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">🇹🇼 請給我〜</text>
               </g>
 
               <g class="cursor-pointer" onclick="speakText('チェックイン お願いします', 'ja-JP')">
-                <circle cx="440" cy="125" r="106" fill="#c7d2fe" fill-opacity="0.4" stroke="#4f46e5" stroke-width="2.5"/>
-                <text x="505" y="88" text-anchor="middle" font-size="13.5" font-weight="800" fill="#312e81">🛎️ Services / Actions</text>
-                <text x="505" y="110" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">〜を お願いします 🔊</text>
-                <text x="505" y="128" text-anchor="middle" font-size="11" fill="#3730a3">チェックイン お願いします</text>
-                <text x="505" y="145" text-anchor="middle" font-size="11" fill="#3730a3">お会計 お願いします</text>
-                <text x="505" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 麻煩幫我〜</text>
+                <circle cx="460" cy="135" r="118" fill="#c7d2fe" fill-opacity="0.4" stroke="#4f46e5" stroke-width="2.5"/>
+                <text x="532" y="90" text-anchor="middle" font-size="16" font-weight="800" fill="#312e81">🛎️ Services / Actions</text>
+                <text x="532" y="114" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">〜を お願いします 🔊</text>
+                <text x="532" y="135" text-anchor="middle" font-size="12.5" font-weight="600" fill="#3730a3">チェックイン お願いします</text>
+                <text x="532" y="154" text-anchor="middle" font-size="12.5" font-weight="600" fill="#3730a3">お会計 お願いします</text>
+                <text x="532" y="177" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">🇹🇼 麻煩幫我〜</text>
               </g>
 
               <g class="cursor-pointer" onclick="speakText('ラーメンを お願いします', 'ja-JP')">
-                <rect x="268" y="88" width="144" height="76" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
-                <text x="340" y="109" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">🍜 BOTH OK!</text>
-                <text x="340" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Ordering Food & Drinks</text>
-                <text x="340" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">ラーメンを ください /</text>
-                <text x="340" y="157" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">お願いします 🔊</text>
+                <rect x="262" y="92" width="176" height="86" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+                <text x="350" y="115" text-anchor="middle" font-size="13.5" font-weight="800" fill="#b45309">🍜 BOTH OK!</text>
+                <text x="350" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Ordering Food & Drinks</text>
+                <text x="350" y="153" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4338ca">ラーメンを ください /</text>
+                <text x="350" y="169" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4338ca">お願いします 🔊</text>
               </g>
             </svg>
           </div>
         </section>
 
         <!-- Diagram 6: 方向・場所マップ -->
-        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+        <section id="diagram-6" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
           <div class="flex flex-wrap items-center gap-2 mb-1">
             <span class="px-2.5 py-0.5 rounded-md bg-blue-600 text-white text-xs font-bold">Diagram 6 🗺️</span>
             <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">「あそこ・あっち・こっち・右・左・奥」Direction & Location Map</h3>
@@ -2657,7 +2699,7 @@
         </section>
 
         <!-- Diagram 7: 1単語キャッチ術 & 旅行者の黄金ルール -->
-        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+        <section id="diagram-7" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
           <div class="flex flex-wrap items-center gap-2 mb-1">
             <span class="px-2.5 py-0.5 rounded-md bg-amber-500 text-amber-950 text-xs font-bold">Diagram 7 👂</span>
             <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">1単語キャッチ術（袋・温め）＆ 旅行者の黄金ルール</h3>
@@ -2666,6 +2708,231 @@
             Don't worry about long polite cashier sentences—just catch the <strong>1 core keyword</strong> in yellow!
           </p>
           ${renderKeywordRadarHtml("all")}
+        </section>
+
+        <!-- Diagram 8: 日本の YES / NO ジェスチャー図解 -->
+        <section id="diagram-8" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-md bg-rose-600 text-white text-xs font-bold">Diagram 8 🙆‍♂️🙅‍♀️</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">日本の YES / NO ジェスチャー図解 / Japanese YES & NO Gestures</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mb-5">
+            Combine simple Japanese gestures with short phrases—or recognize what Japanese staff mean when they signal <strong>⭕ (YES/OK)</strong> or <strong>❌ (NO/NG)</strong>! (Tap any card to hear audio!)
+          </p>
+
+          <!-- 🟢 YES ジェスチャー 3種類 -->
+          <div class="mb-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">⭕ YES・OK のジェスチャー（3選）</span>
+              <span class="text-xs font-semibold text-emerald-800">Agreeing / Saying "Yes, please"</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+              <!-- YES 1: うなずく -->
+              <button type="button" onclick="speakText('はい、大丈夫です', 'ja-JP', this)" class="text-left rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 hover:bg-emerald-50 p-4 transition flex flex-col justify-between shadow-2xs">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-extrabold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md">YES ① うなずく（お辞儀）</span>
+                    <span class="text-xs font-bold text-emerald-700">JP 🔊</span>
+                  </div>
+                  <div class="bg-white rounded-xl border border-emerald-200/70 p-2 mb-3">
+                    <svg viewBox="0 0 180 112" class="w-full h-24 mx-auto" role="img" aria-label="うなずくジェスチャー">
+                      <!-- 頭と笑顔 -->
+                      <circle cx="90" cy="54" r="30" fill="#fef3c7" stroke="#059669" stroke-width="2.5"/>
+                      <path d="M 78 48 Q 82 43 86 48" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+                      <path d="M 94 48 Q 98 43 102 48" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+                      <path d="M 81 61 Q 90 70 99 61" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/>
+                      <circle cx="74" cy="56" r="4" fill="#fda4af" opacity="0.7"/>
+                      <circle cx="106" cy="56" r="4" fill="#fda4af" opacity="0.7"/>
+                      <!-- 縦うなずき矢印 -->
+                      <path d="M 44 36 L 44 74" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+                      <polygon points="39,38 44,28 49,38" fill="#10b981"/>
+                      <polygon points="39,72 44,82 49,72" fill="#10b981"/>
+                      <path d="M 136 36 L 136 74" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+                      <polygon points="131,38 136,28 141,38" fill="#10b981"/>
+                      <polygon points="131,72 136,82 141,72" fill="#10b981"/>
+                      <text x="90" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Nod Head + Slight Bow</text>
+                    </svg>
+                  </div>
+                  <p class="text-base font-extrabold text-slate-900">はい、大丈夫 です</p>
+                  <p class="text-xs font-bold text-sakura-700">はい、だいじょうぶ です</p>
+                  <p class="text-xs font-semibold text-indigo-700">Hai, daijoubu desu • <span class="font-tc text-jade-800">🇹🇼 好的，沒問題</span></p>
+                </div>
+                <div class="text-[11px] text-slate-600 mt-2 pt-2 border-t border-emerald-200/60 space-y-1">
+                  <p>日本で一番自然な「はい・了解です」の合図。軽く頭を縦に振ります。</p>
+                  <p class="text-slate-500"><strong>EN:</strong> The most natural "Yes / Got it" in Japan—pair a light vertical nod with a smile.</p>
+                </div>
+              </button>
+
+              <!-- YES 2: 指でOKサイン -->
+              <button type="button" onclick="speakText('OKです！大丈夫です', 'ja-JP', this)" class="text-left rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 hover:bg-emerald-50 p-4 transition flex flex-col justify-between shadow-2xs">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-extrabold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md">YES ② 指でOKサイン</span>
+                    <span class="text-xs font-bold text-emerald-700">JP 🔊</span>
+                  </div>
+                  <div class="bg-white rounded-xl border border-emerald-200/70 p-2 mb-3">
+                    <svg viewBox="0 0 180 112" class="w-full h-24 mx-auto" role="img" aria-label="指でOKサインのイラスト">
+                      <!-- 3本の指 -->
+                      <rect x="82" y="16" width="9" height="34" rx="4.5" fill="#fde68a" stroke="#059669" stroke-width="2" transform="rotate(-12 86 33)"/>
+                      <rect x="95" y="14" width="9" height="36" rx="4.5" fill="#fde68a" stroke="#059669" stroke-width="2"/>
+                      <rect x="108" y="18" width="9" height="32" rx="4.5" fill="#fde68a" stroke="#059669" stroke-width="2" transform="rotate(14 112 34)"/>
+                      <!-- 手のひら -->
+                      <rect x="74" y="42" width="44" height="38" rx="16" fill="#fde68a" stroke="#059669" stroke-width="2.2"/>
+                      <!-- 親指と人差し指の丸 -->
+                      <circle cx="76" cy="56" r="14" fill="#ffffff" stroke="#059669" stroke-width="4.5"/>
+                      <!-- キラキラ線 -->
+                      <line x1="46" y1="36" x2="54" y2="42" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+                      <line x1="42" y1="56" x2="52" y2="56" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+                      <line x1="132" y1="38" x2="124" y2="44" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+                      <text x="90" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Finger OK Sign 👌</text>
+                    </svg>
+                  </div>
+                  <p class="text-base font-extrabold text-slate-900">OK です！</p>
+                  <p class="text-xs font-bold text-sakura-700">おーけー です！</p>
+                  <p class="text-xs font-semibold text-indigo-700">OK desu! • <span class="font-tc text-jade-800">🇹🇼 OK，沒問題！</span></p>
+                </div>
+                <div class="text-[11px] text-slate-600 mt-2 pt-2 border-t border-emerald-200/60 space-y-1">
+                  <p>騒がしい場所や写真撮影の合図など、声を出さずに「OK！」と伝えたい時に便利。</p>
+                  <p class="text-slate-500"><strong>EN:</strong> Handy in noisy spots or when signaling "OK!" silently (e.g. taking photos).</p>
+                </div>
+              </button>
+
+              <!-- YES 3: 両腕で大きな丸（⭕） -->
+              <button type="button" onclick="speakText('バッチリです！', 'ja-JP', this)" class="text-left rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 hover:bg-emerald-50 p-4 transition flex flex-col justify-between shadow-2xs">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-extrabold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md">YES ③ 両腕で大きな丸⭕</span>
+                    <span class="text-xs font-bold text-emerald-700">JP 🔊</span>
+                  </div>
+                  <div class="bg-white rounded-xl border border-emerald-200/70 p-2 mb-3">
+                    <svg viewBox="0 0 180 112" class="w-full h-24 mx-auto" role="img" aria-label="両腕で丸を作るイラスト">
+                      <!-- 大きな丸の腕 -->
+                      <circle cx="90" cy="48" r="34" fill="none" stroke="#10b981" stroke-width="6"/>
+                      <!-- 顔 -->
+                      <circle cx="90" cy="54" r="18" fill="#fef3c7" stroke="#059669" stroke-width="2"/>
+                      <circle cx="84" cy="51" r="2" fill="#1e293b"/>
+                      <circle cx="96" cy="51" r="2" fill="#1e293b"/>
+                      <path d="M 84 58 Q 90 64 96 58" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/>
+                      <text x="90" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Big Circle with Arms (Maru ⭕)</text>
+                    </svg>
+                  </div>
+                  <p class="text-base font-extrabold text-slate-900">バッチリ です！</p>
+                  <p class="text-xs font-bold text-sakura-700">ばっちり です！</p>
+                  <p class="text-xs font-semibold text-indigo-700">Bacchiri desu! • <span class="font-tc text-jade-800">🇹🇼 沒問題！完全正確！</span></p>
+                </div>
+                <div class="text-[11px] text-slate-600 mt-2 pt-2 border-t border-emerald-200/60 space-y-1">
+                  <p>離れた場所にいる同行者に「こっちで合ってるよ！」「席取れたよ！」と伝える日本のサイン。</p>
+                  <p class="text-slate-500"><strong>EN:</strong> Classic Japanese "Maru" sign used from afar to show "All good! / Over here!"</p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- 🔴 NO ジェスチャー 3種類 -->
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-extrabold">❌ NO・不要・NG のジェスチャー（3選）</span>
+              <span class="text-xs font-semibold text-rose-800">Polite refusal / Saying "No, thank you" or "Not allowed"</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+              <!-- NO 1: 顔の前で手を軽く振る -->
+              <button type="button" onclick="speakText('いいえ、大丈夫です', 'ja-JP', this)" class="text-left rounded-2xl border-2 border-rose-200 bg-rose-50/40 hover:bg-rose-50 p-4 transition flex flex-col justify-between shadow-2xs">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-extrabold text-rose-800 bg-rose-100 px-2 py-0.5 rounded-md">NO ① 顔の前で手を振る</span>
+                    <span class="text-xs font-bold text-rose-700">JP 🔊</span>
+                  </div>
+                  <div class="bg-white rounded-xl border border-rose-200/70 p-2 mb-3">
+                    <svg viewBox="0 0 180 112" class="w-full h-24 mx-auto" role="img" aria-label="顔の前で手を横に振るイラスト">
+                      <!-- 顔（左寄り） -->
+                      <circle cx="66" cy="52" r="24" fill="#fef3c7" stroke="#e11d48" stroke-width="2"/>
+                      <path d="M 57 48 Q 60 44 63 48" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                      <path d="M 69 48 Q 72 44 75 48" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                      <path d="M 60 58 Q 66 64 72 58" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/>
+                      <!-- 開いた手のひら（右寄り） -->
+                      <rect x="106" y="42" width="26" height="30" rx="10" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+                      <line x1="111" y1="26" x2="111" y2="43" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
+                      <line x1="119" y1="23" x2="119" y2="43" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
+                      <line x1="127" y1="26" x2="127" y2="43" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
+                      <!-- 左右に振るモーション線 -->
+                      <path d="M 94 34 Q 90 46 94 58" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round"/>
+                      <path d="M 142 34 Q 146 46 142 58" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round"/>
+                      <text x="90" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">Wave Hand Gently in Front</text>
+                    </svg>
+                  </div>
+                  <p class="text-base font-extrabold text-slate-900">いいえ、大丈夫 です</p>
+                  <p class="text-xs font-bold text-sakura-700">いいえ、だいじょうぶ です</p>
+                  <p class="text-xs font-semibold text-indigo-700">Iie, daijoubu desu • <span class="font-tc text-jade-800">🇹🇼 不用了，謝謝</span></p>
+                </div>
+                <div class="text-[11px] text-slate-600 mt-2 pt-2 border-t border-rose-200/60 space-y-1">
+                  <p><strong>日本人が一番使う上品なNO！</strong> 袋・ポイントカード・駐車券を断る時の定番ポーズ。</p>
+                  <p class="text-slate-500"><strong>EN:</strong> The politest Japanese "No thanks!"—wave your open hand gently near your face.</p>
+                </div>
+              </button>
+
+              <!-- NO 2: 首を横に振る -->
+              <button type="button" onclick="speakText('いいえ、違います', 'ja-JP', this)" class="text-left rounded-2xl border-2 border-rose-200 bg-rose-50/40 hover:bg-rose-50 p-4 transition flex flex-col justify-between shadow-2xs">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-extrabold text-rose-800 bg-rose-100 px-2 py-0.5 rounded-md">NO ② 首を横に振る</span>
+                    <span class="text-xs font-bold text-rose-700">JP 🔊</span>
+                  </div>
+                  <div class="bg-white rounded-xl border border-rose-200/70 p-2 mb-3">
+                    <svg viewBox="0 0 180 112" class="w-full h-24 mx-auto" role="img" aria-label="首を横に振るイラスト">
+                      <!-- 顔 -->
+                      <circle cx="90" cy="54" r="28" fill="#fef3c7" stroke="#e11d48" stroke-width="2.5"/>
+                      <circle cx="81" cy="49" r="2.5" fill="#1e293b"/>
+                      <circle cx="99" cy="49" r="2.5" fill="#1e293b"/>
+                      <path d="M 83 62 Q 90 59 97 62" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
+                      <!-- 左右矢印 -->
+                      <path d="M 32 54 L 54 54" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/>
+                      <polygon points="34,49 24,54 34,59" fill="#f43f5e"/>
+                      <path d="M 126 54 L 148 54" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/>
+                      <polygon points="146,49 156,54 146,59" fill="#f43f5e"/>
+                      <text x="90" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">Shake Head Side-to-Side</text>
+                    </svg>
+                  </div>
+                  <p class="text-base font-extrabold text-slate-900">いいえ、違います</p>
+                  <p class="text-xs font-bold text-sakura-700">いいえ、ちがいます</p>
+                  <p class="text-xs font-semibold text-indigo-700">Iie, chigaimasu • <span class="font-tc text-jade-800">🇹🇼 不是／不需要</span></p>
+                </div>
+                <div class="text-[11px] text-slate-600 mt-2 pt-2 border-t border-rose-200/60 space-y-1">
+                  <p>「〜をお探しですか？」と聞かれて違う時や、日本語がわからない時のシンプルな合図。</p>
+                  <p class="text-slate-500"><strong>EN:</strong> Simple head shake when something isn't what you're looking for or you don't understand.</p>
+                </div>
+              </button>
+
+              <!-- NO 3: 両腕・指でバツ（❌） -->
+              <button type="button" onclick="speakText('ダメです。できません', 'ja-JP', this)" class="text-left rounded-2xl border-2 border-rose-200 bg-rose-50/40 hover:bg-rose-50 p-4 transition flex flex-col justify-between shadow-2xs">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-extrabold text-rose-800 bg-rose-100 px-2 py-0.5 rounded-md">NO ③ 両腕でバツ❌（NG）</span>
+                    <span class="text-xs font-bold text-rose-700">JP 🔊</span>
+                  </div>
+                  <div class="bg-white rounded-xl border border-rose-200/70 p-2 mb-3">
+                    <svg viewBox="0 0 180 112" class="w-full h-24 mx-auto" role="img" aria-label="両腕でバツを作るイラスト">
+                      <!-- 顔 -->
+                      <circle cx="90" cy="30" r="16" fill="#fef3c7" stroke="#e11d48" stroke-width="2"/>
+                      <circle cx="85" cy="28" r="1.8" fill="#1e293b"/>
+                      <circle cx="95" cy="28" r="1.8" fill="#1e293b"/>
+                      <path d="M 85 36 Q 90 33 95 36" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round"/>
+                      <!-- クロスした腕（バツ） -->
+                      <line x1="64" y1="50" x2="116" y2="86" stroke="#e11d48" stroke-width="7" stroke-linecap="round"/>
+                      <line x1="116" y1="50" x2="64" y2="86" stroke="#e11d48" stroke-width="7" stroke-linecap="round"/>
+                      <text x="90" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">Crossed Arms = NG / Closed ❌</text>
+                    </svg>
+                  </div>
+                  <p class="text-base font-extrabold text-slate-900">ダメ です / できません</p>
+                  <p class="text-xs font-bold text-sakura-700">だめ です / できません</p>
+                  <p class="text-xs font-semibold text-indigo-700">Dame desu / Dekimasen • <span class="font-tc text-jade-800">🇹🇼 不行／不可以</span></p>
+                </div>
+                <div class="text-[11px] text-slate-600 mt-2 pt-2 border-t border-rose-200/60 space-y-1">
+                  <p>日本の店員さんが腕をクロスしたら<strong>「満席・売り切れ・撮影禁止・カード不可」</strong>の合図です！</p>
+                  <p class="text-slate-500"><strong>EN:</strong> "Batsu" sign—when staff cross arms/fingers, it means "Full / Sold out / No photos / Not allowed."</p>
+                </div>
+              </button>
+            </div>
+          </div>
         </section>
       `;
     }
