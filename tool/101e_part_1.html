@@ -69,8 +69,8 @@
       color: #ffffff !important;
       border-color: #e11d48 !important;
     }
-    /* スピーキング練習用目隠しスタイル */
-    .masked-content {
+    /* スピーキング練習用目隠しスタイル（masked-wrapperが付いている時のみぼかす） */
+    .masked-wrapper .masked-content {
       filter: blur(6px);
       user-select: none;
       transition: filter 0.2s ease;
@@ -78,6 +78,7 @@
     .masked-wrapper:hover .masked-content,
     .masked-wrapper.revealed .masked-content {
       filter: blur(0);
+      user-select: auto;
     }
   </style>
 </head>
@@ -1970,7 +1971,7 @@
               }">
                 <div class="flex items-start justify-between gap-3">
                   <div class="flex-1 min-w-0 ${isMasked ? "masked-wrapper cursor-pointer" : ""}" onclick="${isMasked ? "this.classList.toggle('revealed')" : ""}">
-                    <div class="masked-content space-y-1">
+                    <div class="${isMasked ? "masked-content " : ""}space-y-1">
                       ${state.showJa ? `<p class="text-lg sm:text-xl font-extrabold text-slate-900 leading-relaxed">${res.jaHtml}</p>` : ""}
                       ${state.showKana ? `<p class="text-sm font-medium text-sakura-700 leading-relaxed">${res.kanaHtml}</p>` : ""}
                       ${state.showRomaji ? `<p class="text-xs sm:text-sm font-semibold text-indigo-700">${res.romajiHtml}</p>` : ""}
