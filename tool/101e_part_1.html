@@ -79,6 +79,15 @@
       margin: 0 0.1rem;
       font-weight: 800;
     }
+    /* 連動する他言語（ひらがな・Romaji・英語・華語・Pinyin）のハイライト */
+    .swap-highlight-sub {
+      display: inline;
+      background-color: rgba(254, 243, 199, 0.75);
+      border-bottom: 1.5px dashed #f59e0b;
+      border-radius: 0.25rem;
+      padding: 0 0.2rem;
+      font-weight: 700;
+    }
     /* 音声再生中のカードアニメーション */
     @keyframes pulseBorder {
       0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.35); }
@@ -326,7 +335,7 @@
       speechPitch: 1.05,
       selectedJpVoiceURI: '',
       completedChapters: new Set(),
-      selectedSlots: {},      // key: "ch-d-l" -> chosen word string
+      selectedSlots: {},      // key: "ch-d-l" -> chosen slot index (number)
       quizAnswers: {},        // key: "ch-qIdx" -> chosen option index
       isPlayingSequence: false
     };
@@ -350,13 +359,19 @@
             lines: [
               {
                 role: "A",
-                jp: "すみません、【お水】を ください。",
-                hiragana: "すみません、おみずを ください。",
-                romaji: "Sumimasen, omizu o kudasai.",
-                en: "Excuse me, water please.",
-                tw: "不好意思，請給我水。",
-                pinyin: "Bù hǎoyìsi, qǐng gěi wǒ shuǐ.",
-                slots: ["お水", "メニュー", "おしぼり", "レシート", "袋"]
+                jp: "すみません、{slot}を ください。",
+                hiragana: "すみません、{slot}を ください。",
+                romaji: "Sumimasen, {slot} o kudasai.",
+                en: "Excuse me, {slot} please.",
+                tw: "不好意思，請給我{slot}。",
+                pinyin: "Bù hǎoyìsi, qǐng gěi wǒ {slot}.",
+                slots: [
+                  { jp: "お水", hiragana: "おみず", romaji: "omizu", en: "water", tw: "水", pinyin: "shuǐ" },
+                  { jp: "メニュー", hiragana: "めにゅー", romaji: "menyuu", en: "a menu", tw: "菜單", pinyin: "càidān" },
+                  { jp: "おしぼり", hiragana: "おしぼり", romaji: "oshibori", en: "a wet towel", tw: "濕紙巾", pinyin: "shīzhǐjīn" },
+                  { jp: "レシート", hiragana: "れしーと", romaji: "reshiito", en: "a receipt", tw: "收據", pinyin: "shōujù" },
+                  { jp: "袋", hiragana: "ふくろ", romaji: "fukuro", en: "a bag", tw: "袋子", pinyin: "dàizi" }
+                ]
               },
               {
                 role: "B",
@@ -369,13 +384,16 @@
               },
               {
                 role: "A",
-                jp: "いいえ、【大丈夫 です】。",
-                hiragana: "いいえ、だいじょうぶ です。",
-                romaji: "Iie, daijoubu desu.",
-                en: "No, I'm good (thank you).",
-                tw: "不用了，沒關係（謝謝）。",
-                pinyin: "Bùyòng le, méi guānxi (xièxie).",
-                slots: ["大丈夫 です", "持って いません"]
+                jp: "いいえ、{slot}。",
+                hiragana: "いいえ、{slot}。",
+                romaji: "Iie, {slot}.",
+                en: "No, {slot}.",
+                tw: "不用了，{slot}。",
+                pinyin: "Bùyòng le, {slot}.",
+                slots: [
+                  { jp: "大丈夫 です", hiragana: "だいじょうぶ です", romaji: "daijoubu desu", en: "I'm good (thank you)", tw: "沒關係（謝謝）", pinyin: "méi guānxi (xièxie)" },
+                  { jp: "持って いません", hiragana: "もって いません", romaji: "motte imasen", en: "I don't have one", tw: "我沒有帶", pinyin: "wǒ méiyǒu dài" }
+                ]
               }
             ]
           }
@@ -426,13 +444,19 @@
             lines: [
               {
                 role: "A",
-                jp: "こんにちは！ 【台湾】から 来ました。",
-                hiragana: "こんにちは！ たいわんから きました。",
-                romaji: "Konnichiwa! Taiwan kara kimashita.",
-                en: "Hello! I came from Taiwan.",
-                tw: "你好！我從台灣來的。",
-                pinyin: "Nǐ hǎo! Wǒ cóng Táiwān lái de.",
-                slots: ["台湾", "台北", "高雄", "台中", "香港"]
+                jp: "こんにちは！ {slot}から 来ました。",
+                hiragana: "こんにちは！ {slot}から きました。",
+                romaji: "Konnichiwa! {slot} kara kimashita.",
+                en: "Hello! I came from {slot}.",
+                tw: "你好！我從{slot}來的。",
+                pinyin: "Nǐ hǎo! Wǒ cóng {slot} lái de.",
+                slots: [
+                  { jp: "台湾", hiragana: "たいわん", romaji: "Taiwan", en: "Taiwan", tw: "台灣", pinyin: "Táiwān" },
+                  { jp: "台北", hiragana: "たいぺい", romaji: "Taipei", en: "Taipei", tw: "台北", pinyin: "Táiběi" },
+                  { jp: "高雄", hiragana: "たかお", romaji: "Kaohsiung", en: "Kaohsiung", tw: "高雄", pinyin: "Gāoxióng" },
+                  { jp: "台中", hiragana: "たいちゅう", romaji: "Taichung", en: "Taichung", tw: "台中", pinyin: "Táizhōng" },
+                  { jp: "香港", hiragana: "ほんこん", romaji: "Hong Kong", en: "Hong Kong", tw: "香港", pinyin: "Xiānggǎng" }
+                ]
               },
               {
                 role: "B",
@@ -442,6 +466,60 @@
                 en: "Welcome to Japan! Please enjoy your trip.",
                 tw: "歡迎來到日本！祝您旅途愉快。",
                 pinyin: "Huānyíng láidào Rìběn! Zhù nín lǚtú yúkuài."
+              },
+              {
+                role: "A",
+                jp: "ありがとう ございます！",
+                hiragana: "ありがとう ございます！",
+                romaji: "Arigatou gozaimasu!",
+                en: "Thank you very much!",
+                tw: "非常謝謝！",
+                pinyin: "Fēicháng xièxie!"
+              }
+            ]
+          },
+          {
+            title: "Dialogue 2: Asking Where Something Is / 場所を聞く",
+            subtitle: "Tap the direction map below to practice all 11 Japanese position words!",
+            showDirectionMap: true,
+            lines: [
+              {
+                role: "A",
+                jp: "すみません、{slot}は どこですか？",
+                hiragana: "すみません、{slot}は どこですか？",
+                romaji: "Sumimasen, {slot} wa doko desu ka?",
+                en: "Excuse me, where is {slot}?",
+                tw: "不好意思，請問{slot}在哪裡？",
+                pinyin: "Bù hǎoyìsi, qǐngwèn {slot} zài nǎlǐ?",
+                slots: [
+                  { jp: "トイレ", hiragana: "といれ", romaji: "toire", en: "the restroom", tw: "洗手間", pinyin: "xǐshǒujiān" },
+                  { jp: "駅", hiragana: "えき", romaji: "eki", en: "the station", tw: "車站", pinyin: "chēzhàn" },
+                  { jp: "エレベーター", hiragana: "えれべーたー", romaji: "erebeetaa", en: "the elevator", tw: "電梯", pinyin: "diàntī" },
+                  { jp: "出口", hiragana: "でぐち", romaji: "deguchi", en: "the exit", tw: "出口", pinyin: "chūkǒu" },
+                  { jp: "免税カウンター", hiragana: "めんぜいかうんたー", romaji: "menzei kauntaa", en: "the tax-free counter", tw: "退稅櫃檯", pinyin: "tuìshuì guìtái" }
+                ]
+              },
+              {
+                role: "B",
+                jp: "{slot}。 まっすぐ 行って ください。",
+                hiragana: "{slot}。 まっすぐ いって ください。",
+                romaji: "{slot}. Massugu itte kudasai.",
+                en: "{slot}. Please go straight.",
+                tw: "{slot}。請直走。",
+                pinyin: "{slot}. Qǐng zhízǒu.",
+                slots: [
+                  { jp: "あそこ です", hiragana: "あそこ です", romaji: "Asoko desu", en: "It's over there", tw: "在那邊", pinyin: "Zài nàbiān" },
+                  { jp: "あっち です", hiragana: "あっち です", romaji: "Acchi desu", en: "It's that way", tw: "往那邊", pinyin: "Wǎng nàbiān" },
+                  { jp: "向こう です", hiragana: "むこう です", romaji: "Mukou desu", en: "It's across / over there", tw: "在對面", pinyin: "Zài duìmiàn" },
+                  { jp: "奥 です", hiragana: "おく です", romaji: "Oku desu", en: "It's in the back", tw: "在最裡面", pinyin: "Zài zuì lǐmiàn" },
+                  { jp: "こっち です", hiragana: "こっち です", romaji: "Kocchi desu", en: "It's this way", tw: "在這邊", pinyin: "Zài zhèbiān" },
+                  { jp: "そっち です", hiragana: "そっち です", romaji: "Socchi desu", en: "It's that way (near you)", tw: "在你那邊", pinyin: "Zài nǐ nàbiān" },
+                  { jp: "そこ です", hiragana: "そこ です", romaji: "Soko desu", en: "It's right there", tw: "就在那裡", pinyin: "Jiù zài nàlǐ" },
+                  { jp: "右 です", hiragana: "みぎ です", romaji: "Migi desu", en: "It's on the right", tw: "在右邊", pinyin: "Zài yòubiān" },
+                  { jp: "左 です", hiragana: "ひだり です", romaji: "Hidari desu", en: "It's on the left", tw: "在左邊", pinyin: "Zài zuǒbiān" },
+                  { jp: "上 です", hiragana: "うえ です", romaji: "Ue desu", en: "It's upstairs", tw: "在樓上", pinyin: "Zài lóushàng" },
+                  { jp: "下 です", hiragana: "した です", romaji: "Shita desu", en: "It's downstairs", tw: "在樓下", pinyin: "Zài lóuxià" }
+                ]
               },
               {
                 role: "A",
@@ -537,13 +615,60 @@
             lines: [
               {
                 role: "A",
-                jp: "【チェックイン】 お願いします。",
-                hiragana: "ちぇっくいん おねがいします。",
-                romaji: "Chekkuin onegaishimasu.",
-                en: "Check-in, please.",
-                tw: "我要辦理入住。",
-                pinyin: "Wǒ yào bànlǐ rùzhù.",
-                slots: ["チェックイン", "チェックアウト", "荷物 預かり"]
+                jp: "{slot} お願いします。",
+                hiragana: "{slot} おねがいします。",
+                romaji: "{slot} onegaishimasu.",
+                en: "{slot}, please.",
+                tw: "我要辦理{slot}。",
+                pinyin: "Wǒ yào bànlǐ {slot}.",
+                slots: [
+                  { jp: "チェックイン", hiragana: "ちぇっくいん", romaji: "Chekkuin", en: "Check-in", tw: "入住", pinyin: "rùzhù" },
+                  { jp: "チェックアウト", hiragana: "ちぇっくあうと", romaji: "Chekkuauto", en: "Check-out", tw: "退房", pinyin: "tuìfáng" },
+                  { jp: "荷物 預かり", hiragana: "にもつ あずかり", romaji: "Nimotsu azukari", en: "Luggage storage", tw: "寄放行李", pinyin: "jìfàng xínglǐ" }
+                ]
+              },
+              {
+                role: "B",
+                jp: "お名前を お願いします。 パスポートを 見せて ください。",
+                hiragana: "おなまえを おねがいします。 ぱすぽーとを みせて ください。",
+                romaji: "Onamae o onegaishimasu. Pasupooto o misete kudasai.",
+                en: "Your name, please. Please show me your passport.",
+                tw: "請問您的大名。請出示護照。",
+                pinyin: "Qǐngwèn nín de dàmíng. Qǐng chūshì hùzhào."
+              },
+              {
+                role: "A",
+                jp: "はい、どうぞ。 {slot}を 預かって もらえますか？",
+                hiragana: "はい、どうぞ。 {slot}を あずかって もらえますか？",
+                romaji: "Hai, douzo. {slot} o azukatte moraemasu ka?",
+                en: "Here you go. Could you keep my {slot}?",
+                tw: "好的，給您。請問可以寄放{slot}嗎？",
+                pinyin: "Hǎo de, gěi nín. Qǐngwèn kěyǐ jìfàng {slot} ma?",
+                slots: [
+                  { jp: "荷物", hiragana: "にもつ", romaji: "nimotsu", en: "luggage", tw: "行李", pinyin: "xínglǐ" },
+                  { jp: "スーツケース", hiragana: "すーつけーす", romaji: "suutsukeesu", en: "suitcase", tw: "行李箱", pinyin: "xínglǐxiāng" },
+                  { jp: "傘", hiragana: "かさ", romaji: "kasa", en: "umbrella", tw: "雨傘", pinyin: "yǔsǎn" }
+                ]
+              }
+            ]
+          },
+          {
+            title: "Dialogue 2: Room Requests & Wi-Fi / 部屋のリクエスト",
+            subtitle: "Asking for Wi-Fi password or extra towels.",
+            lines: [
+              {
+                role: "A",
+                jp: "すみません、{slot}は どれですか？",
+                hiragana: "すみません、{slot}は どれですか？",
+                romaji: "Sumimasen, {slot} wa dore desu ka?",
+                en: "Excuse me, which one is {slot}?",
+                tw: "不好意思，請問{slot}是哪一個？",
+                pinyin: "Bù hǎoyìsi, qǐngwèn {slot} shì nǎ yī gè?",
+                slots: [
+                  { jp: "Wi-Fiの パスワード", hiragana: "わいふぁいの ぱすわーど", romaji: "Waifai no pasuwaado", en: "the Wi-Fi password", tw: "Wi-Fi密碼", pinyin: "Wi-Fi mìmǎ" },
+                  { jp: "朝食の 会場", hiragana: "ちょうしょくの かいじょう", romaji: "choushoku no kaijou", en: "the breakfast venue", tw: "早餐餐廳", pinyin: "zǎocān cāntīng" },
+                  { jp: "大浴場", hiragana: "だいよくじょう", romaji: "daiyokujou", en: "the public bath", tw: "大浴場", pinyin: "dàyùchǎng" }
+                ]
               },
               {
                 role: "B",
@@ -641,13 +766,18 @@
               },
               {
                 role: "A",
-                jp: "【2人】 です。 英語の メニューは ありますか？",
-                hiragana: "ふたり です。 えいごの めにゅーは ありますか？",
-                romaji: "Futari desu. Eigo no menyuu wa arimasu ka?",
-                en: "Two people. Do you have an English menu?",
-                tw: "兩位。請問有英文菜單嗎？",
-                pinyin: "Liǎng wèi. Qǐngwèn yǒu Yīngwén càidān ma?",
-                slots: ["1人", "2人", "3人", "4人"]
+                jp: "{slot} です。 英語の メニューは ありますか？",
+                hiragana: "{slot} です。 えいごの めにゅーは ありますか？",
+                romaji: "{slot} desu. Eigo no menyuu wa arimasu ka?",
+                en: "{slot}. Do you have an English menu?",
+                tw: "{slot}。請問有英文菜單嗎？",
+                pinyin: "{slot}. Qǐngwèn yǒu Yīngwén càidān ma?",
+                slots: [
+                  { jp: "1人", hiragana: "ひとり", romaji: "Hitori", en: "One person", tw: "一位", pinyin: "Yī wèi" },
+                  { jp: "2人", hiragana: "ふたり", romaji: "Futari", en: "Two people", tw: "兩位", pinyin: "Liǎng wèi" },
+                  { jp: "3人", hiragana: "さんにん", romaji: "Sannin", en: "Three people", tw: "三位", pinyin: "Sān wèi" },
+                  { jp: "4人", hiragana: "よにん", romaji: "Yonin", en: "Four people", tw: "四位", pinyin: "Sì wèi" }
+                ]
               },
               {
                 role: "B",
@@ -666,13 +796,18 @@
             lines: [
               {
                 role: "A",
-                jp: "すみません、【これ】を 【2つ】 お願いします。",
-                hiragana: "すみません、これを ふたつ おねがいします。",
-                romaji: "Sumimasen, kore o futatsu onegaishimasu.",
-                en: "Excuse me, two of this, please.",
-                tw: "不好意思，這個請給我兩份。",
-                pinyin: "Bù hǎoyìsi, zhège qǐng gěi wǒ liǎng fèn.",
-                slots: ["これ", "ラーメン", "生ビール", "おすすめ"]
+                jp: "すみません、{slot}を 2つ お願いします。",
+                hiragana: "すみません、{slot}を ふたつ おねがいします。",
+                romaji: "Sumimasen, {slot} o futatsu onegaishimasu.",
+                en: "Excuse me, two of {slot}, please.",
+                tw: "不好意思，{slot}請給我兩份。",
+                pinyin: "Bù hǎoyìsi, {slot} qǐng gěi wǒ liǎng fèn.",
+                slots: [
+                  { jp: "これ", hiragana: "これ", romaji: "kore", en: "this", tw: "這個", pinyin: "zhège" },
+                  { jp: "ラーメン", hiragana: "らーめん", romaji: "raamen", en: "ramen", tw: "拉麵", pinyin: "lāmiàn" },
+                  { jp: "生ビール", hiragana: "なまびーる", romaji: "namabiiru", en: "draft beer", tw: "生啤酒", pinyin: "shēngpíjiǔ" },
+                  { jp: "おすすめ", hiragana: "おすすめ", romaji: "osusume", en: "your recommendation", tw: "推薦餐點", pinyin: "tuījiàn cāndiǎn" }
+                ]
               },
               {
                 role: "A",
@@ -735,13 +870,19 @@
             lines: [
               {
                 role: "A",
-                jp: "すみません、【黒】色の 在庫は ありますか？",
-                hiragana: "すみません、くろいろの ざいこは ありますか？",
-                romaji: "Sumimasen, kuro-iro no zaiko wa arimasu ka?",
-                en: "Excuse me, do you have this in black in stock?",
-                tw: "不好意思，請問有黑色的庫存嗎？",
-                pinyin: "Bù hǎoyìsi, qǐngwèn yǒu hēisè de kùcún ma?",
-                slots: ["黒", "白", "青", "赤", "茶"]
+                jp: "すみません、{slot}色の 在庫は ありますか？",
+                hiragana: "すみません、{slot}いろの ざいこは ありますか？",
+                romaji: "Sumimasen, {slot}-iro no zaiko wa arimasu ka?",
+                en: "Excuse me, do you have this in {slot} in stock?",
+                tw: "不好意思，請問有{slot}色的庫存嗎？",
+                pinyin: "Bù hǎoyìsi, qǐngwèn yǒu {slot}sè de kùcún ma?",
+                slots: [
+                  { jp: "黒", hiragana: "くろ", romaji: "kuro", en: "black", tw: "黑", pinyin: "hēi" },
+                  { jp: "白", hiragana: "しろ", romaji: "shiro", en: "white", tw: "白", pinyin: "bái" },
+                  { jp: "青", hiragana: "あお", romaji: "ao", en: "blue", tw: "藍", pinyin: "lán" },
+                  { jp: "赤", hiragana: "あか", romaji: "aka", en: "red", tw: "紅", pinyin: "hóng" },
+                  { jp: "茶", hiragana: "ちゃ", romaji: "cha", en: "brown", tw: "咖", pinyin: "kā" }
+                ]
               },
               {
                 role: "B",
@@ -754,13 +895,61 @@
               },
               {
                 role: "A",
-                jp: "【靴を 履いて】 みても いいですか？",
-                hiragana: "くつを はいて みても いいですか？",
-                romaji: "Kutsu o haite mite mo ii desu ka?",
-                en: "May I try these shoes on?",
-                tw: "請問可以試穿這雙鞋嗎？",
-                pinyin: "Qǐngwèn kěyǐ shìchuān zhè shuāng xié ma?",
-                slots: ["靴を 履いて", "服を 着て", "試着 して", "帽子を かぶって"]
+                jp: "{slot} みても いいですか？",
+                hiragana: "{slot} みても いいですか？",
+                romaji: "{slot} mite mo ii desu ka?",
+                en: "May I try {slot}?",
+                tw: "請問可以{slot}嗎？",
+                pinyin: "Qǐngwèn kěyǐ {slot} ma?",
+                slots: [
+                  { jp: "靴を 履いて", hiragana: "くつを はいて", romaji: "Kutsu o haite", en: "these shoes on", tw: "試穿這雙鞋", pinyin: "shìchuān zhè shuāng xié" },
+                  { jp: "服を 着て", hiragana: "ふくを きて", romaji: "Fuku o kite", en: "these clothes on", tw: "試穿這件衣服", pinyin: "shìchuān zhè jiàn yīfú" },
+                  { jp: "試着 して", hiragana: "しちゃく して", romaji: "Shichaku shite", en: "this on", tw: "試穿看看", pinyin: "shìchuān kànkan" },
+                  { jp: "帽子を かぶって", hiragana: "ぼうしを かぶって", romaji: "Boushi o kabutte", en: "this hat on", tw: "試戴這頂帽子", pinyin: "shìdài zhè dǐng màozi" }
+                ]
+              }
+            ]
+          },
+          {
+            title: "Dialogue 2: Fit Feedback & Deciding / サイズ感・買う／やめる",
+            subtitle: "Express how it fits and decide whether to buy it or pass politely.",
+            lines: [
+              {
+                role: "A",
+                jp: "うーん、ちょっと {slot} です。 別の サイズは ありますか？",
+                hiragana: "うーん、ちょっと {slot} です。 べつの さいずは ありますか？",
+                romaji: "Uun, chotto {slot} desu. Betsu no saizu wa arimasu ka?",
+                en: "Hmm, it's a little {slot}. Do you have another size?",
+                tw: "嗯，有點太{slot}了。請問有其他尺寸嗎？",
+                pinyin: "Ǹg, yǒudiǎn tài {slot} le. Qǐngwèn yǒu qítā chǐcùn ma?",
+                slots: [
+                  { jp: "大きい", hiragana: "おおきい", romaji: "ookii", en: "big", tw: "大", pinyin: "dà" },
+                  { jp: "小さい", hiragana: "ちいさい", romaji: "chiisai", en: "small", tw: "小", pinyin: "xiǎo" },
+                  { jp: "長い", hiragana: "ながい", romaji: "nagai", en: "long", tw: "長", pinyin: "cháng" },
+                  { jp: "短い", hiragana: "みじかい", romaji: "mijikai", en: "short", tw: "短", pinyin: "duǎn" }
+                ]
+              },
+              {
+                role: "B",
+                jp: "こちらの サイズは いかが ですか？",
+                hiragana: "こちらの さいずは いかが ですか？",
+                romaji: "Kochira no saizu wa ikaga desu ka?",
+                en: "How about this size?",
+                tw: "請問這個尺寸如何呢？",
+                pinyin: "Qǐngwèn zhège chǐcùn rúhé ne?"
+              },
+              {
+                role: "A",
+                jp: "ぴったり です！ {slot}",
+                hiragana: "ぴったり です！ {slot}",
+                romaji: "Pittari desu! {slot}",
+                en: "It fits perfectly! {slot}",
+                tw: "剛剛好！{slot}",
+                pinyin: "Gānggānghǎo! {slot}",
+                slots: [
+                  { jp: "これに します！", hiragana: "これに します！", romaji: "Kore ni shimasu!", en: "I'll take this one!", tw: "我要買這個！", pinyin: "Wǒ yào mǎi zhège!" },
+                  { jp: "やっぱり やめて おきます。", hiragana: "やっぱり やめて おきます。", romaji: "Yappari yamete okimasu.", en: "Actually, I'll pass for now.", tw: "我還是先不買好了。", pinyin: "Wǒ háishì xiān bù mǎi hǎo le." }
+                ]
               }
             ]
           },
@@ -870,13 +1059,55 @@
             lines: [
               {
                 role: "A",
-                jp: "すみません、この 電車は 【新宿】に 行きますか？",
-                hiragana: "すみません、この でんしゃは しんじゅくに いきますか？",
-                romaji: "Sumimasen, kono densha wa Shinjuku ni ikimasu ka?",
-                en: "Excuse me, does this train go to Shinjuku?",
-                tw: "不好意思，請問這班電車有到新宿嗎？",
-                pinyin: "Bù hǎoyìsi, qǐngwèn zhè bān diànshì yǒu dào Xīnsù ma?",
-                slots: ["新宿", "渋谷", "東京駅", "空港", "京都"]
+                jp: "すみません、この 電車は {slot}に 行きますか？",
+                hiragana: "すみません、この でんしゃは {slot}に いきますか？",
+                romaji: "Sumimasen, kono densha wa {slot} ni ikimasu ka?",
+                en: "Excuse me, does this train go to {slot}?",
+                tw: "不好意思，請問這班電車有到{slot}嗎？",
+                pinyin: "Bù hǎoyìsi, qǐngwèn zhè bān diànchē yǒu dào {slot} ma?",
+                slots: [
+                  { jp: "新宿", hiragana: "しんじゅく", romaji: "Shinjuku", en: "Shinjuku", tw: "新宿", pinyin: "Xīnsù" },
+                  { jp: "渋谷", hiragana: "しぶや", romaji: "Shibuya", en: "Shibuya", tw: "澀谷", pinyin: "Sègǔ" },
+                  { jp: "東京駅", hiragana: "とうきょうえき", romaji: "Tokyo Station", en: "Tokyo Station", tw: "東京車站", pinyin: "Dōngjīng chēzhàn" },
+                  { jp: "空港", hiragana: "くうこう", romaji: "the airport", en: "the airport", tw: "機場", pinyin: "jīchǎng" },
+                  { jp: "京都", hiragana: "きょうと", romaji: "Kyoto", en: "Kyoto", tw: "京都", pinyin: "Jīngdū" }
+                ]
+              },
+              {
+                role: "B",
+                jp: "はい、行きますよ。 {slot} です。",
+                hiragana: "はい、いきますよ。 {slot} です。",
+                romaji: "Hai, ikimasu yo. {slot} desu.",
+                en: "Yes, it does. It's {slot}.",
+                tw: "有的，會到。在{slot}。",
+                pinyin: "Yǒu de, huì dào. Zài {slot}.",
+                slots: [
+                  { jp: "1番線", hiragana: "いちばんせん", romaji: "Ichi-bansen", en: "Platform 1", tw: "第1月台", pinyin: "dì 1 yuètái" },
+                  { jp: "2番線", hiragana: "にばんせん", romaji: "Ni-bansen", en: "Platform 2", tw: "第2月台", pinyin: "dì 2 yuètái" },
+                  { jp: "3番線", hiragana: "さんばんせん", romaji: "San-bansen", en: "Platform 3", tw: "第3月台", pinyin: "dì 3 yuètái" },
+                  { jp: "4番線", hiragana: "よんばんせん", romaji: "Yon-bansen", en: "Platform 4", tw: "第4月台", pinyin: "dì 4 yuètái" }
+                ]
+              }
+            ]
+          },
+          {
+            title: "Dialogue 2: Taking a Taxi / タクシーに乗る",
+            subtitle: "Show the address or map on your phone and say this phrase.",
+            lines: [
+              {
+                role: "A",
+                jp: "こんにちは。 {slot}まで お願いします。",
+                hiragana: "こんにちは。 {slot}まで おねがいします。",
+                romaji: "Konnichiwa. {slot} made onegaishimasu.",
+                en: "Hello. To {slot}, please.",
+                tw: "你好。麻煩請載我到{slot}。",
+                pinyin: "Nǐ hǎo. Máfan qǐng zài wǒ dào {slot}.",
+                slots: [
+                  { jp: "ここ", hiragana: "ここ", romaji: "Koko", en: "this place", tw: "這裡", pinyin: "zhèlǐ" },
+                  { jp: "この ホテル", hiragana: "この ほてる", romaji: "Kono hoteru", en: "this hotel", tw: "這間飯店", pinyin: "zhè jiān fàndiàn" },
+                  { jp: "駅", hiragana: "えき", romaji: "Eki", en: "the station", tw: "車站", pinyin: "chēzhàn" },
+                  { jp: "空港", hiragana: "くうこう", romaji: "Kuukou", en: "the airport", tw: "機場", pinyin: "jīchǎng" }
+                ]
               },
               {
                 role: "B",
@@ -956,23 +1187,32 @@
             lines: [
               {
                 role: "A",
-                jp: "すみません、助けて ください！ 【パスポート】を なくしました。",
-                hiragana: "すみません、たすけて ください！ ぱすぽーとを なくしました。",
-                romaji: "Sumimasen, tasukete kudasai! Pasupooto o nakushimashita.",
-                en: "Excuse me, please help! I lost my passport.",
-                tw: "不好意思，請幫幫我！我的護照弄丟了。",
-                pinyin: "Bù hǎoyìsi, qǐng bāngbāng wǒ! Wǒ de hùzhào nòngdiū le.",
-                slots: ["パスポート", "スマホ", "財布", "バッグ"]
+                jp: "すみません、助けて ください！ {slot}を なくしました。",
+                hiragana: "すみません、たすけて ください！ {slot}を なくしました。",
+                romaji: "Sumimasen, tasukete kudasai! {slot} o nakushimashita.",
+                en: "Excuse me, please help! I lost my {slot}.",
+                tw: "不好意思，請幫幫我！我的{slot}弄丟了。",
+                pinyin: "Bù hǎoyìsi, qǐng bāngbāng wǒ! Wǒ de {slot} nòngdiū le.",
+                slots: [
+                  { jp: "パスポート", hiragana: "ぱすぽーと", romaji: "Pasupooto", en: "passport", tw: "護照", pinyin: "hùzhào" },
+                  { jp: "スマホ", hiragana: "すまほ", romaji: "Sumaho", en: "smartphone", tw: "手機", pinyin: "shǒujī" },
+                  { jp: "財布", hiragana: "さいふ", romaji: "Saifu", en: "wallet", tw: "錢包", pinyin: "qiánbāo" },
+                  { jp: "バッグ", hiragana: "ばっぐ", romaji: "Baggu", en: "bag", tw: "包包", pinyin: "bāobao" }
+                ]
               },
               {
                 role: "A",
-                jp: "ちょっと 気分が 悪いです。 【病院】は どこですか？",
-                hiragana: "ちょっと きぶんが わるいです。 びょういんは どこですか？",
-                romaji: "Chotto kibun ga warui desu. Byouin wa doko desu ka?",
-                en: "I feel a bit sick. Where is the hospital?",
-                tw: "我有點不舒服。請問醫院在哪裡？",
-                pinyin: "Wǒ yǒudiǎn bù shūfu. Qǐngwèn yīyuàn zài nǎlǐ?",
-                slots: ["病院", "薬局", "交番"]
+                jp: "ちょっと 気分が 悪いです。 {slot}は どこですか？",
+                hiragana: "ちょっと きぶんが わるいです。 {slot}は どこですか？",
+                romaji: "Chotto kibun ga warui desu. {slot} wa doko desu ka?",
+                en: "I feel a bit sick. Where is {slot}?",
+                tw: "我有點不舒服。請問{slot}在哪裡？",
+                pinyin: "Wǒ yǒudiǎn bù shūfu. Qǐngwèn {slot} zài nǎlǐ?",
+                slots: [
+                  { jp: "病院", hiragana: "びょういん", romaji: "Byouin", en: "the hospital", tw: "醫院", pinyin: "yīyuàn" },
+                  { jp: "薬局", hiragana: "やっきょく", romaji: "Yakkyoku", en: "the pharmacy", tw: "藥局", pinyin: "yàojú" },
+                  { jp: "交番", hiragana: "こうばん", romaji: "Kouban", en: "the police box", tw: "派出所", pinyin: "pàichūsuǒ" }
+                ]
               },
               {
                 role: "B",
@@ -1035,23 +1275,31 @@
               },
               {
                 role: "A",
-                jp: "温め お願いします。 袋は 【大丈夫 です】。",
-                hiragana: "あたため おねがいします。 ふくろは だいじょうぶ です。",
-                romaji: "Atatame onegaishimasu. Fukuro wa daijoubu desu.",
-                en: "Please heat it up. I don't need a bag (I'm good).",
-                tw: "麻煩請幫我加熱。袋子不用了（謝謝）。",
-                pinyin: "Máfan qǐng bāng wǒ jiārè. Dàizi bùyòng le (xièxie).",
-                slots: ["大丈夫 です", "1枚 お願いします"]
+                jp: "温め お願いします。 袋は {slot}。",
+                hiragana: "あたため おねがいします。 ふくろは {slot}。",
+                romaji: "Atatame onegaishimasu. Fukuro wa {slot}.",
+                en: "Please heat it up. {slot}",
+                tw: "麻煩請幫我加熱。袋子{slot}。",
+                pinyin: "Máfan qǐng bāng wǒ jiārè. Dàizi {slot}.",
+                slots: [
+                  { jp: "大丈夫 です", hiragana: "だいじょうぶ です", romaji: "daijoubu desu", en: "I don't need a bag (I'm good).", tw: "不用了（謝謝）", pinyin: "bùyòng le (xièxie)" },
+                  { jp: "1枚 お願いします", hiragana: "いちまい おねがいします", romaji: "ichimai onegaishimasu", en: "One bag, please.", tw: "請給我一個", pinyin: "qǐng gěi wǒ yī gè" }
+                ]
               },
               {
                 role: "A",
-                jp: "あと、【お箸】を ください。",
-                hiragana: "あと、おはしを ください。",
-                romaji: "Ato, ohashi o kudasai.",
-                en: "Also, chopsticks please.",
-                tw: "另外，請給我筷子。",
-                pinyin: "Lìngwài, qǐng gěi wǒ kuàizi.",
-                slots: ["お箸", "スプーン", "フォーク", "ストロー"]
+                jp: "あと、{slot}を ください。",
+                hiragana: "あと、{slot}を ください。",
+                romaji: "Ato, {slot} o kudasai.",
+                en: "Also, {slot} please.",
+                tw: "另外，請給我{slot}。",
+                pinyin: "Lìngwài, qǐng gěi wǒ {slot}.",
+                slots: [
+                  { jp: "お箸", hiragana: "おはし", romaji: "ohashi", en: "chopsticks", tw: "筷子", pinyin: "kuàizi" },
+                  { jp: "スプーン", hiragana: "すぷーん", romaji: "supuun", en: "a spoon", tw: "湯匙", pinyin: "tāngchí" },
+                  { jp: "フォーク", hiragana: "ふぉーく", romaji: "fooku", en: "a fork", tw: "叉子", pinyin: "chāzi" },
+                  { jp: "ストロー", hiragana: "すとろー", romaji: "sutoroo", en: "a straw", tw: "吸管", pinyin: "xīguǎn" }
+                ]
               }
             ]
           }
@@ -1246,8 +1494,8 @@
         const line = dial.lines[i];
         const cardEl = document.getElementById(`line-card-${dIdx}-${i}`);
         if (cardEl) cardEl.classList.add('speaking-active');
-        const resolvedJp = getResolvedJp(ch.id, dIdx, i, line.jp);
-        const textToSpeak = lang.startsWith('ja') ? resolvedJp : line.tw;
+        const resolved = resolveLineAllLanguages(ch.id, dIdx, i, line);
+        const textToSpeak = lang.startsWith('ja') ? resolved.jpPlain : resolved.twPlain;
         i++;
         speakText(textToSpeak, lang, () => {
           setTimeout(nextLine, 350);
@@ -1284,25 +1532,49 @@
     }
 
     // ==========================================
-    // 5. 【 】入れ替え単語フォーマット
+    // 5. 【 】単語入れ替えの全言語リアルタイム連動
     // ==========================================
-    function getResolvedJp(chId, dIdx, lIdx, templateJp) {
+    function resolveLineAllLanguages(chId, dIdx, lIdx, line) {
+      if (!line.slots || !line.slots.length) {
+        return {
+          jpPlain: line.jp,
+          twPlain: line.tw,
+          jpHtml: line.jp,
+          hiraganaHtml: line.hiragana,
+          romajiHtml: line.romaji,
+          enHtml: line.en,
+          twHtml: line.tw,
+          pinyinHtml: line.pinyin
+        };
+      }
+
       const key = `${chId}-${dIdx}-${lIdx}`;
-      const chosen = state.selectedSlots[key];
-      if (!chosen) return templateJp;
-      return templateJp.replace(/【[^】]+】/, `【${chosen}】`);
+      const slotIdx = (state.selectedSlots[key] !== undefined) ? state.selectedSlots[key] : 0;
+      const chosen = line.slots[slotIdx] || line.slots[0];
+
+      return {
+        jpPlain: line.jp.replace('{slot}', chosen.jp),
+        twPlain: line.tw.replace('{slot}', chosen.tw),
+        jpHtml: line.jp.replace('{slot}', `<span class="swap-highlight">【${chosen.jp}】</span>`),
+        hiraganaHtml: line.hiragana.replace('{slot}', `<span class="swap-highlight-sub">${chosen.hiragana}</span>`),
+        romajiHtml: line.romaji.replace('{slot}', `<span class="swap-highlight-sub">${chosen.romaji}</span>`),
+        enHtml: line.en.replace('{slot}', `<span class="swap-highlight-sub">${chosen.en}</span>`),
+        twHtml: line.tw.replace('{slot}', `<span class="swap-highlight-sub">${chosen.tw}</span>`),
+        pinyinHtml: line.pinyin.replace('{slot}', `<span class="swap-highlight-sub">${chosen.pinyin}</span>`)
+      };
     }
 
-    function formatSwappableHtml(text) {
-      return text.replace(/【([^】]+)】/g, '<span class="swap-highlight">【$1】</span>');
-    }
-
-    function selectSlotWord(chId, dIdx, lIdx, word, templateJp) {
+    function selectSlotWord(chId, dIdx, lIdx, slotIdx) {
       const key = `${chId}-${dIdx}-${lIdx}`;
-      state.selectedSlots[key] = word;
+      state.selectedSlots[key] = slotIdx;
       renderAll();
-      const updated = templateJp.replace(/【[^】]+】/, word);
-      speakText(updated, 'ja-JP');
+
+      const ch = chaptersData.find(c => c.id === chId);
+      const line = ch?.dialogues?.[dIdx]?.lines?.[lIdx];
+      if (line) {
+        const resolved = resolveLineAllLanguages(chId, dIdx, lIdx, line);
+        speakText(resolved.jpPlain, 'ja-JP');
+      }
     }
 
     // ==========================================
@@ -1949,10 +2221,9 @@
             ${dial.lines.map((line, lIdx) => {
               const isA = line.role === 'A';
               const isMasked = (state.maskMode === line.role);
-              const resolvedJp = getResolvedJp(ch.id, dIdx, lIdx, line.jp);
-              const formattedJp = formatSwappableHtml(resolvedJp);
+              const resolved = resolveLineAllLanguages(ch.id, dIdx, lIdx, line);
               const key = `${ch.id}-${dIdx}-${lIdx}`;
-              const activeSlot = state.selectedSlots[key] || (line.slots ? line.slots[0] : '');
+              const activeSlotIdx = (state.selectedSlots[key] !== undefined) ? state.selectedSlots[key] : 0;
 
               return `
                 <div id="line-card-${dIdx}-${lIdx}" class="line-card rounded-2xl border ${isA ? 'bg-sakura-50/35 border-sakura-200/80 sm:ml-6' : 'bg-slate-50/70 border-slate-200 sm:mr-6'} p-4 transition">
@@ -1962,18 +2233,18 @@
                       ${line.role}
                     </div>
 
-                    <!-- セリフ本体 -->
+                    <!-- セリフ本体（全6言語リアルタイム連動） -->
                     <div onclick="if(this.classList.contains('mask-active')) this.classList.remove('mask-active')" class="flex-1 min-w-0 space-y-1.5 ${isMasked ? 'mask-active' : ''}">
-                      ${state.showJp ? `<div class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">${formattedJp}</div>` : ''}
-                      ${state.showHiragana ? `<div class="text-xs sm:text-sm font-bold text-sakura-600">${line.hiragana}</div>` : ''}
-                      ${state.showRomaji ? `<div class="text-xs sm:text-sm font-bold text-indigojp-600">${line.romaji}</div>` : ''}
+                      ${state.showJp ? `<div class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">${resolved.jpHtml}</div>` : ''}
+                      ${state.showHiragana ? `<div class="text-xs sm:text-sm font-bold text-sakura-600">${resolved.hiraganaHtml}</div>` : ''}
+                      ${state.showRomaji ? `<div class="text-xs sm:text-sm font-bold text-indigojp-600">${resolved.romajiHtml}</div>` : ''}
 
                       <div class="pt-1.5 border-t border-slate-200/70 space-y-1">
-                        <div class="text-xs sm:text-sm font-medium text-slate-700">${line.en}</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-700">${resolved.enHtml}</div>
                         ${state.showTw ? `
                           <div class="flex flex-wrap items-baseline gap-2">
-                            <span class="text-sm sm:text-base font-bold text-jade-700">${line.tw}</span>
-                            ${state.showPinyin ? `<span class="text-xs font-medium text-jade-600">${line.pinyin}</span>` : ''}
+                            <span class="text-sm sm:text-base font-bold text-jade-700">${resolved.twHtml}</span>
+                            ${state.showPinyin ? `<span class="text-xs font-medium text-jade-600">${resolved.pinyinHtml}</span>` : ''}
                           </div>
                         ` : ''}
                       </div>
@@ -1983,26 +2254,26 @@
 
                     <!-- 音声＆コピーボタン -->
                     <div class="flex flex-col gap-1.5 shrink-0">
-                      <button onclick="speakText('${resolvedJp.replace(/'/g, "\\'")}', 'ja-JP')" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-sakura-50 border border-sakura-200 text-sakura-700 text-xs font-extrabold transition flex items-center gap-1 shadow-xs">
+                      <button onclick="speakText('${resolved.jpPlain.replace(/'/g, "\\'")}', 'ja-JP')" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-sakura-50 border border-sakura-200 text-sakura-700 text-xs font-extrabold transition flex items-center gap-1 shadow-xs">
                         <span>JP</span><span>🔊</span>
                       </button>
-                      <button onclick="speakText('${line.tw.replace(/'/g, "\\'")}', 'zh-TW')" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-jade-50 border border-jade-200 text-jade-700 text-xs font-extrabold transition flex items-center gap-1 shadow-xs">
+                      <button onclick="speakText('${resolved.twPlain.replace(/'/g, "\\'")}', 'zh-TW')" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-jade-50 border border-jade-200 text-jade-700 text-xs font-extrabold transition flex items-center gap-1 shadow-xs">
                         <span>TW</span><span>🔊</span>
                       </button>
-                      <button onclick="copyText('${resolvedJp.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 text-xs font-bold transition flex items-center justify-center" title="日本語をコピー">
+                      <button onclick="copyText('${resolved.jpPlain.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 text-xs font-bold transition flex items-center justify-center" title="日本語をコピー">
                         📋
                       </button>
                     </div>
                   </div>
 
-                  <!-- 【 】単語入れ替えバー -->
+                  <!-- 【 】単語入れ替えバー（全言語連動） -->
                   ${line.slots && line.slots.length ? `
                     <div class="mt-3 pt-2.5 border-t border-slate-200/60 flex flex-wrap items-center gap-1.5">
-                      <span class="text-[11px] font-extrabold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md">🔄 【 】単語入れ替え:</span>
-                      ${line.slots.map(w => `
-                        <button onclick="selectSlotWord(${ch.id}, ${dIdx}, ${lIdx}, '${w}', '${line.jp.replace(/'/g, "\\'")}')"
-                          class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${activeSlot === w ? 'bg-amber-400 text-slate-900 border-amber-500 shadow-xs' : 'bg-white text-slate-700 border-slate-200 hover:bg-amber-50'}">
-                          ${w}
+                      <span class="text-[11px] font-extrabold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md">🔄 【 】単語入れ替え (全言語連動):</span>
+                      ${line.slots.map((slotObj, sIdx) => `
+                        <button onclick="selectSlotWord(${ch.id}, ${dIdx}, ${lIdx}, ${sIdx})"
+                          class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${activeSlotIdx === sIdx ? 'bg-amber-400 text-slate-900 border-amber-500 shadow-xs' : 'bg-white text-slate-700 border-slate-200 hover:bg-amber-50'}">
+                          ${slotObj.jp} <span class="text-[10px] opacity-75">(${slotObj.tw})</span>
                         </button>
                       `).join('')}
                     </div>
