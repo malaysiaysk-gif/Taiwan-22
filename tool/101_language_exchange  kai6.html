@@ -1,0 +1,2671 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>華語101 対話練習帳｜台湾華語 Language Exchange 教材</title>
+  <!-- Tailwind CSS の読み込み -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 繁体字(Noto Sans TC), 日本語(Noto Sans JP), 英数字(Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+            tc: ['"Noto Sans TC"', '"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            jade: {
+              50: '#f0fdf9',
+              100: '#ccfbef',
+              200: '#99f6e0',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            },
+            milk: {
+              50: '#fdfbf7',
+              100: '#f7f2e8',
+              200: '#ede2ce',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* スクロールバーのカスタマイズ（横スクロールメニュー用） */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* 音声再生中のアニメーション */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.5); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(13, 148, 136, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
+    }
+    .speaking-active {
+      animation: pulseRing 1.4s infinite;
+      background-color: #0d9488 !important;
+      color: #ffffff !important;
+    }
+    /* 目隠しモード用スタイル */
+    .masked-content {
+      filter: blur(6px);
+      user-select: none;
+      transition: filter 0.2s ease;
+    }
+    .masked-wrapper:hover .masked-content,
+    .masked-wrapper.revealed .masked-content {
+      filter: blur(0);
+    }
+  </style>
+</head>
+<body class="bg-milk-50 text-slate-800 font-sans antialiased selection:bg-jade-200 selection:text-jade-900">
+
+  <!-- モバイル・タブレット用コンパクトヘッダー（PC表示時は非表示にして右側コンテンツの隠れを防止） -->
+  <header class="lg:hidden bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="px-4 py-3 flex flex-col items-start gap-2.5">
+      <!-- ブランド・タイトル -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-jade-600 to-teal-700 text-white flex items-center justify-center font-tc font-bold text-base shadow-sm shrink-0">
+          華
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base font-bold text-slate-900 tracking-tight">Huayu101 対話練習帳</h1>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-jade-100 text-jade-800">zh-TW</span>
+          </div>
+          <p class="text-[11px] text-slate-500">English-Base Language Exchange Practice</p>
+        </div>
+      </div>
+
+      <!-- 表示・音声コントロールバー（すべて左寄せ） -->
+      <div class="flex flex-wrap items-center justify-start gap-1.5 w-full">
+        <button onclick="toggleSetting('showTc')" class="js-toggle-tc px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 bg-jade-600 text-white border-jade-600 shadow-sm">
+          <span>華語</span>
+          <span class="js-status-tc text-[10px] bg-white/20 px-1.5 rounded">ON</span>
+        </button>
+
+        <button onclick="toggleSetting('showPinyin')" class="js-toggle-pinyin px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 bg-jade-600 text-white border-jade-600 shadow-sm">
+          <span>Pinyin</span>
+          <span class="js-status-pinyin text-[10px] bg-white/20 px-1.5 rounded">ON</span>
+        </button>
+
+        <button onclick="toggleSetting('showJa')" class="js-toggle-ja px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 bg-jade-600 text-white border-jade-600 shadow-sm">
+          <span>日本語</span>
+          <span class="js-status-ja text-[10px] bg-white/20 px-1.5 rounded">ON</span>
+        </button>
+
+        <button onclick="cycleSpeechRate()" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 text-jade-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+          <span class="js-speed-label">速度: 標準</span>
+        </button>
+
+        <div class="relative">
+          <button onclick="toggleVoicePanel('mobileVoicePanel')" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-jade-300 bg-jade-50 text-jade-800 hover:bg-jade-100 transition flex items-center gap-1">
+            <span>🔊 音声設定</span>
+          </button>
+          <div id="mobileVoicePanel" class="hidden absolute left-0 mt-2 w-72 bg-white rounded-2xl border border-slate-200 shadow-xl p-4 z-50">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-800">台湾華語 (zh-TW) 音声設定</span>
+              <button onclick="toggleVoicePanel('mobileVoicePanel')" class="text-slate-400 hover:text-slate-600 text-xs">✕</button>
+            </div>
+            <label class="block text-[11px] text-slate-500 mb-1">使用する音声（端末内の中国語ボイス）:</label>
+            <select onchange="changeSelectedVoice(this.value)" class="js-voice-select w-full text-xs border border-slate-300 rounded-lg p-2 mb-3 bg-slate-50 text-slate-800 focus:outline-none focus:border-jade-500">
+              <option value="">自動選択（台湾華語優先）</option>
+            </select>
+            <button onclick="testTaiwanVoice()" class="w-full py-2 px-3 rounded-xl bg-jade-600 text-white text-xs font-semibold hover:bg-jade-700 transition flex items-center justify-center gap-1.5 shadow-sm">
+              <span>▶ テスト再生（你好，很高興認識你！）</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- モバイル用 横スクロール章ナビゲーション -->
+    <nav id="mobileChapterNav" class="flex overflow-x-auto no-scrollbar border-t border-slate-100 bg-white px-3 py-2 gap-2">
+      <!-- JSで動的生成 -->
+    </nav>
+  </header>
+
+  <!-- メインコンテナ -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 lg:py-6 flex flex-col lg:flex-row gap-6">
+    
+    <!-- 左サイドバー（PC用：タイトル・全設定ボタン・全14章目次をすべて左側に集約） -->
+    <aside class="hidden lg:block w-80 shrink-0">
+      <div class="sticky top-4 space-y-3">
+        <!-- 左上コントロールカード（タイトル＋設定ボタン群をすべて左寄せ配置） -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4">
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-jade-600 to-teal-700 text-white flex items-center justify-center font-tc font-bold text-base shadow-sm shrink-0">
+              華
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <h1 class="text-base font-bold text-slate-900 tracking-tight">Huayu101 対話練習帳</h1>
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-jade-100 text-jade-800">zh-TW</span>
+              </div>
+              <p class="text-[11px] text-slate-500 truncate">Language Exchange Practice</p>
+            </div>
+          </div>
+
+          <!-- 表示・音声コントロール（すべて左寄せ） -->
+          <div class="flex flex-wrap items-center justify-start gap-1.5 pt-2.5 border-t border-slate-100">
+            <button onclick="toggleSetting('showTc')" class="js-toggle-tc px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 bg-jade-600 text-white border-jade-600 shadow-sm">
+              <span>華語</span>
+              <span class="js-status-tc text-[10px] bg-white/20 px-1 rounded">ON</span>
+            </button>
+
+            <button onclick="toggleSetting('showPinyin')" class="js-toggle-pinyin px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 bg-jade-600 text-white border-jade-600 shadow-sm">
+              <span>Pinyin</span>
+              <span class="js-status-pinyin text-[10px] bg-white/20 px-1 rounded">ON</span>
+            </button>
+
+            <button onclick="toggleSetting('showJa')" class="js-toggle-ja px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 bg-jade-600 text-white border-jade-600 shadow-sm">
+              <span>日本語</span>
+              <span class="js-status-ja text-[10px] bg-white/20 px-1 rounded">ON</span>
+            </button>
+
+            <button onclick="cycleSpeechRate()" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition flex items-center gap-1" title="読み上げ速度を変更">
+              <svg class="w-3.5 h-3.5 text-jade-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+              <span class="js-speed-label">速度: 標準</span>
+            </button>
+
+            <div class="relative">
+              <button onclick="toggleVoicePanel('desktopVoicePanel')" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-jade-300 bg-jade-50 text-jade-800 hover:bg-jade-100 transition flex items-center gap-1" title="台湾華語の音声テスト・話者選択">
+                <span>🔊 音声設定</span>
+              </button>
+              <div id="desktopVoicePanel" class="hidden absolute left-0 mt-2 w-72 bg-white rounded-2xl border border-slate-200 shadow-xl p-4 z-50">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-slate-800">台湾華語 (zh-TW) 音声設定</span>
+                  <button onclick="toggleVoicePanel('desktopVoicePanel')" class="text-slate-400 hover:text-slate-600 text-xs">✕</button>
+                </div>
+                <label class="block text-[11px] text-slate-500 mb-1">使用する音声（端末内の中国語ボイス）:</label>
+                <select onchange="changeSelectedVoice(this.value)" class="js-voice-select w-full text-xs border border-slate-300 rounded-lg p-2 mb-3 bg-slate-50 text-slate-800 focus:outline-none focus:border-jade-500">
+                  <option value="">自動選択（台湾華語優先）</option>
+                </select>
+                <button onclick="testTaiwanVoice()" class="w-full py-2 px-3 rounded-xl bg-jade-600 text-white text-xs font-semibold hover:bg-jade-700 transition flex items-center justify-center gap-1.5 shadow-sm">
+                  <span>▶ テスト再生（你好，很高興認識你！）</span>
+                </button>
+                <p class="text-[10px] text-slate-400 mt-2 leading-relaxed">
+                  ※ブラウザ内蔵の音声合成を使用しています。音が出ない場合は端末の音量をご確認ください。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 学習シナリオ目次カード -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4">
+          <div class="flex items-center justify-between mb-2.5 px-2">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">学習シナリオ（全14章）</h2>
+            <span id="totalProgressBadge" class="text-xs font-semibold text-jade-700 bg-jade-50 px-2 py-0.5 rounded-full">0 / 14 完了</span>
+          </div>
+          <div id="desktopChapterNav" class="space-y-1 max-h-[calc(100vh-16.5rem)] overflow-y-auto pr-1">
+            <!-- JSで動的生成 -->
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- メインコンテンツエリア -->
+    <main class="flex-1 min-w-0">
+      
+      <!-- 章ヘッダー＆モード切替タブ -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span id="chapterBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-jade-100 text-jade-800">Chapter 1</span>
+              <span id="chapterTcTitle" class="text-sm font-tc font-medium text-slate-500">基本問候</span>
+            </div>
+            <h2 id="chapterTitle" class="text-2xl sm:text-3xl font-bold text-slate-900">Greetings / あいさつ</h2>
+            <p id="chapterEnDesc" class="text-sm font-medium text-slate-700 mt-1">Basic greetings, self-introduction, thanks, apologies, and asking locations.</p>
+            <p id="chapterDesc" class="text-xs text-slate-500 mt-0.5">初対面の自己紹介、お礼、謝罪、場所の確認など基本のやりとりを練習します。</p>
+          </div>
+
+          <!-- 章の完了チェックボタン -->
+          <button id="completeChapterBtn" onclick="toggleChapterComplete()" class="self-start sm:self-center px-4 py-2.5 rounded-xl text-sm font-semibold border transition flex items-center gap-2 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+            <span id="completeChapterText">この章を学習済みにする</span>
+          </button>
+        </div>
+
+        <!-- ツール＆モードバー（対話モード / クイズモード / ロールプレイ目隠し） -->
+        <div class="pt-4 flex flex-wrap items-center justify-between gap-3">
+          <!-- モード切替 -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1">
+            <button id="modeDialogueBtn" onclick="switchMode('dialogue')" class="px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm transition">
+              💬 対話練習モード
+            </button>
+            <button id="modeQuizBtn" onclick="switchMode('quiz')" class="px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+              🎯 4択確認クイズ
+            </button>
+          </div>
+
+          <!-- ロールプレイ目隠し設定（対話モード時のみ表示） -->
+          <div id="roleMaskControls" class="flex items-center gap-1.5 text-xs">
+            <span class="text-slate-500 font-medium mr-1 hidden sm:inline">ロールプレイ練習:</span>
+            <button onclick="setMaskMode('none')" id="maskNoneBtn" class="px-2.5 py-1.5 rounded-lg font-medium bg-jade-50 text-jade-700 border border-jade-200 transition">すべて表示</button>
+            <button onclick="setMaskMode('A')" id="maskABtn" class="px-2.5 py-1.5 rounded-lg font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">A(自分)を隠す</button>
+            <button onclick="setMaskMode('B')" id="maskBBtn" class="px-2.5 py-1.5 rounded-lg font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">B(相手)を隠す</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 対話コンテンツ表示領域 -->
+      <div id="dialogueContainer" class="space-y-6">
+        <!-- JSで対話シーンカードを動的生成 -->
+      </div>
+
+      <!-- クイズコンテンツ表示領域（初期非表示） -->
+      <div id="quizContainer" class="hidden">
+        <!-- JSで4択クイズを生成 -->
+      </div>
+
+      <!-- 前後の章へ移動ボタン -->
+      <div class="mt-8 flex items-center justify-between gap-4 pt-4 border-t border-slate-200">
+        <button id="prevChapterBtn" onclick="navigateChapter(-1)" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-2">
+          <span>← 前の章へ</span>
+        </button>
+        <span id="footerChapterIndicator" class="text-xs font-medium text-slate-500">1 / 14</span>
+        <button id="nextChapterBtn" onclick="navigateChapter(1)" class="px-4 py-2.5 rounded-xl bg-jade-600 text-white text-sm font-semibold hover:bg-jade-700 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-2 shadow-sm">
+          <span>次の章へ →</span>
+        </button>
+      </div>
+
+      <!-- 出典クレジット -->
+      <footer class="mt-10 pb-8 text-center text-xs text-slate-400 space-y-1">
+        <p>引用元：臺灣華語教育資源中心（Taiwan Mandarin Educational Resources Center）「華語101 (Huayu101)」</p>
+        <p>Language Exchangeでの実践会話練習用に、引用フレーズを対話形式・単語入替形式に再構成しています。</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- トースト通知（コピー完了や音声案内用） -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5">
+      <span id="toastIcon">✅</span>
+      <span id="toastMessage">コピーしました</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 華語101（Huayu101）全14章 対話・語彙・発音回避言い換えデータセット
+     * - 第1章〜第12章：華語101の全例文を1文ずつ細かく分割して対話形式化
+     * - 第13章：スモールトーク（日常閒聊・全16パターン＋短いリアクション表現）
+     * - 第14章：コンビニ・スーパー・パン屋（値札シール・お会計・砂糖/氷調整含む）
+     * - 全章に「日本人初心者向け：発音しにくい表現の回避・言い換えガイド」を収録
+     * =========================================================================
+     */
+    const chaptersData = [
+      {
+        id: 1,
+        enTitle: "Greetings",
+        title: "あいさつ",
+        tcTitle: "基本問候",
+        icon: "👋",
+        enDesc: "Basic greetings, self-introductions, thanks, apologies, and asking locations.",
+        desc: "初対面の自己紹介、感謝とお詫び、場所の尋ね方など基本のコミュニケーション。",
+        dialogues: [
+          {
+            title: "Dialogue 1: First Meeting & Name / 初対面のあいさつ・自己紹介",
+            context: "Warm-up greeting at the start of a Language Exchange session.",
+            lines: [
+              { speaker: "A", tc: "你好！", py: "Nǐ hǎo!", en: "Hello!", ja: "こんにちは！" },
+              { speaker: "A", tc: "你叫什麼名字？", py: "Nǐ jiào shénme míngzi?", en: "What is your name?", ja: "お名前は何ですか？" },
+              { speaker: "B", tc: "你好！我叫小美。", py: "Nǐ hǎo! Wǒ jiào Xiǎoměi.", en: "Hello! My name is Xiaomei.", ja: "こんにちは！シャオメイと言います。" },
+              { speaker: "B", tc: "很高興認識你！", py: "Hěn gāoxìng rènshí nǐ!", en: "Nice to meet you!", ja: "お会いできて嬉しいです！" },
+              {
+                speaker: "A",
+                tcTemplate: "{slot}，我叫田中。",
+                pyTemplate: "{slot}, wǒ jiào Tiánzhōng.",
+                enTemplate: "{slot}, my name is Tanaka.",
+                jaTemplate: "{slot}、田中と申します。",
+                slotLabel: "Nationality / 出身・自己紹介（そり舌音回避あり）",
+                options: [
+                  { tc: "我從日本來", py: "Wǒ cóng Rìběn lái", en: "I'm from Japan (easier r-sound)", ja: "日本から来ました（💡日本人より発音しやすい）" },
+                  { tc: "我是日本人", py: "Wǒ shì Rìběnrén", en: "I am Japanese", ja: "私は日本人です" },
+                  { tc: "我在學中文", py: "Wǒ zài xué Zhōngwén", en: "I'm learning Mandarin", ja: "中国語を勉強しています" }
+                ]
+              }
+            ]
+          },
+          {
+            title: "Dialogue 2: Thanks & Apologies / お礼と謝罪",
+            context: "Expressing gratitude or apologizing when late or making a small mistake.",
+            lines: [
+              {
+                speaker: "A",
+                tcTemplate: "{slot}，我遲到了。",
+                pyTemplate: "{slot}, wǒ chídào le.",
+                enTemplate: "{slot}, I'm late.",
+                jaTemplate: "{slot}、遅刻しました。",
+                slotLabel: "Apology / お詫びの表現（発音しやすい表現あり）",
+                options: [
+                  { tc: "不好意思", py: "Bù hǎoyìsi", en: "Excuse me / Sorry (very Taiwanese & easy)", ja: "すみません（💡對不起より発音しやすく超頻出）" },
+                  { tc: "對不起", py: "Duìbùqǐ", en: "I'm sorry", ja: "すみません（ごめんなさい）" }
+                ]
+              },
+              { speaker: "A", tc: "謝謝你等我！", py: "Xièxie nǐ děng wǒ!", en: "Thank you for waiting for me!", ja: "待っていてくれてありがとうございます！" },
+              { speaker: "B", tc: "沒關係！", py: "Méiguānxi!", en: "No problem / It's okay!", ja: "大丈夫ですよ！" },
+              { speaker: "B", tc: "不客氣！", py: "Bú kèqi!", en: "You're welcome!", ja: "どういたしまして！" }
+            ]
+          },
+          {
+            title: "Dialogue 3: Asking Locations & Parting / 場所の確認と別れのあいさつ",
+            context: "Asking where the restroom/station is and wrapping up the conversation.",
+            lines: [
+              {
+                speaker: "A",
+                tcTemplate: "請問{slot}在哪裡？",
+                pyTemplate: "Qǐngwèn {slot} zài nǎlǐ?",
+                enTemplate: "Excuse me, where is the {slot}?",
+                jaTemplate: "すみません、{slot}はどこにありますか？",
+                slotLabel: "Location / 探している場所（そり舌音回避あり）",
+                options: [
+                  { tc: "廁所", py: "cèsuǒ", en: "restroom / toilet (easier)", ja: "トイレ（💡洗手間より発音しやすい）" },
+                  { tc: "洗手間", py: "xǐshǒujiān", en: "washroom / restroom", ja: "お手洗い" },
+                  { tc: "捷運站", py: "jiéyùnzhàn", en: "MRT station", ja: "MRT駅" }
+                ]
+              },
+              { speaker: "B", tc: "在那邊。", py: "Zài nàbiān.", en: "It's over there.", ja: "あちらにありますよ。" },
+              { speaker: "B", tc: "我們下次見！", py: "Wǒmen xià cì jiàn!", en: "See you next time!", ja: "また次回会いましょう！" },
+              { speaker: "A", tc: "再見！", py: "Zàijiàn!", en: "Goodbye!", ja: "さようなら！" }
+            ]
+          },
+          {
+            title: "Dialogue 4: Language Exchange Useful Phrases / 語学交換の便利フレーズ",
+            context: "Asking your partner to repeat, slow down, or explain a word in Taiwanese Mandarin.",
+            lines: [
+              { speaker: "A", tc: "不好意思，我聽不懂。", py: "Bù hǎoyìsi, wǒ tīng bù dǒng.", en: "Sorry, I don't understand (what I heard).", ja: "すみません、聞き取れませんでした。" },
+              { speaker: "A", tc: "可以請你再說一次嗎？", py: "Kěyǐ qǐng nǐ zài shuō yí cì ma?", en: "Could you please say it one more time?", ja: "もう一度言ってもらえますか？" },
+              { speaker: "B", tc: "沒問題，我說慢一點。", py: "Méi wèntí, wǒ shuō màn yìdiǎn.", en: "No problem, I'll speak a bit slower.", ja: "大丈夫ですよ、もう少しゆっくり話しますね。" },
+              { speaker: "A", tc: "請問「這個」中文怎麼說？", py: "Qǐngwèn 'zhège' Zhōngwén zěnme shuō?", en: "How do you say 'this' in Mandarin?", ja: "「これ」は中国語で何と言いますか？" },
+              { speaker: "B", tc: "這個叫做「珍珠奶茶」。", py: "Zhège jiàozuò 'zhēnzhū nǎichá'.", en: "This is called 'bubble milk tea'.", ja: "これは「タピオカミルクティー」と言います。" }
+            ]
+          }
+        ],
+        pronunciationTips: [
+          { hard: "我是日本人 (Wǒ shì Rìběnrén)", easy: "我從日本來 (Wǒ cóng Rìběn lái)", note: "「是(shì)」「日(rì)」「人(rén)」とそり舌音が3連続するため日本人には難関です。「我從日本來（日本から来ました）」ならそり舌音が「日」1つだけになりスッと通じます！" },
+          { hard: "對不起 (Duìbùqǐ)", easy: "不好意思 (Bù hǎoyìsi)", note: "軽い謝罪や呼びかけなら「不好意思」が台湾で圧倒的に使われ、発音も平易です。" },
+          { hard: "洗手間 (xǐshǒujiān)", easy: "廁所 (cèsuǒ)", note: "「手(shǒu)」のそり舌音を避け、「廁所（トイレ）」と言うとクリアに伝わります。" }
+        ],
+        vocabNotes: [
+          { tc: "你好", py: "Nǐ hǎo", en: "Hello", ja: "こんにちは" },
+          { tc: "再見", py: "Zàijiàn", en: "Goodbye", ja: "さようなら" },
+          { tc: "謝謝", py: "Xièxie", en: "Thank you", ja: "ありがとう" },
+          { tc: "不客氣", py: "Bú kèqi", en: "You're welcome", ja: "どういたしまして" },
+          { tc: "對不起", py: "Duìbùqǐ", en: "I'm sorry", ja: "すみません（ごめんなさい）" },
+          { tc: "沒關係", py: "Méiguānxi", en: "It's okay / Never mind", ja: "大丈夫です（気にしないで）" },
+          { tc: "你叫什麼名字？", py: "Nǐ jiào shénme míngzi?", en: "What is your name?", ja: "お名前は何ですか？" },
+          { tc: "在哪裡？", py: "Zài nǎlǐ?", en: "Where is it?", ja: "どこにありますか？" }
+        ]
+      },
+      {
+        id: 2,
+        enTitle: "Accommodation",
+        title: "宿泊施設",
+        tcTitle: "住宿",
+        icon: "🏨",
+        enDesc: "Hotel check-in, room requests, amenities, AC trouble, and checkout.",
+        desc: "ホテルのチェックイン、部屋のリクエスト、設備確認、トラブル対応、チェックアウト。",
+        dialogues: [
+          {
+            title: "Dialogue 1: Check-in & Room Preferences / チェックイン・部屋のリクエスト",
+            context: "Checking in at the hotel front desk and requesting a preferred room type.",
+            lines: [
+              { speaker: "A", tc: "你好，我要check in。", py: "Nǐhǎo, wǒ yào check in.", en: "Hello, I'd like to check in.", ja: "こんにちは、チェックインをお願いします。" },
+              {
+                speaker: "A",
+                tcTemplate: "這是我的{slot}。",
+                pyTemplate: "Zhè shì wǒ de {slot}.",
+                enTemplate: "Here is my {slot}.",
+                jaTemplate: "これが私の{slot}です。",
+                slotLabel: "Documents / 提示するもの",
+                options: [
+                  { tc: "護照", py: "hùzhào", en: "passport", ja: "パスポート" },
+                  { tc: "預約號碼", py: "yùyuē hàomǎ", en: "reservation number", ja: "予約番号" }
+                ]
+              },
+              { speaker: "B", tc: "好的，請問有什麼特別需求嗎？", py: "Hǎo de, qǐngwèn yǒu shénme tèbié xūqiú ma?", en: "Certainly. Do you have any special requests?", ja: "かしこまりました。何か特別なご希望はありますか？" },
+              {
+                speaker: "A",
+                tcTemplate: "請問有{slot}的房間嗎？",
+                pyTemplate: "Qǐngwèn yǒu {slot} de fángjiān ma?",
+                enTemplate: "Do you have a {slot} room?",
+                jaTemplate: "{slot}の部屋はありますか？",
+                slotLabel: "Room Preference / 部屋の希望",
+                options: [
+                  { tc: "安靜", py: "ānjìng", en: "quiet", ja: "静か" },
+                  { tc: "高樓層", py: "gāo lóucéng", en: "high-floor", ja: "高層階" },
+                  { tc: "面海", py: "miàn hǎi", en: "ocean-view", ja: "海側" }
+                ]
+              }
+            ]
+          },
+          {
+            title: "Dialogue 2: Facilities, Breakfast & Language / 館内設備・朝食・言語の確認",
+            context: "Asking about breakfast hours, gym/business center, and Japanese/English-speaking staff.",
+            lines: [
+              { speaker: "A", tc: "請問早餐幾點開始？", py: "Qǐngwèn zǎocān jǐ diǎn kāishǐ?", en: "What time does breakfast start?", ja: "朝食は何時からですか？" },
+              { speaker: "B", tc: "早餐七點開始。", py: "Zǎocān qī diǎn kāishǐ.", en: "Breakfast starts at 7:00 AM.", ja: "朝食は7時から始まります。" },
+              {
+                speaker: "A",
+                tcTemplate: "請問有{slot}嗎？",
+                pyTemplate: "Qǐngwèn yǒu {slot} ma?",
+                enTemplate: "Do you have a {slot}?",
+                jaTemplate: "{slot}はありますか？",
+                slotLabel: "Facility / 館内設備",
+                options: [
+                  { tc: "健身房", py: "jiànshēnfáng", en: "gym / fitness center", ja: "ジム" },
+                  { tc: "商務中心", py: "shāngwùzhōngxīn", en: "business center", ja: "ビジネスセンター" }
+                ]
+              },
+              {
+                speaker: "A",
+                tcTemplate: "請問有會{slot}的人嗎？",
+                pyTemplate: "Qǐngwèn yǒu huì {slot} de rén ma?",
+                enTemplate: "Is there anyone who speaks {slot}?",
+                jaTemplate: "{slot}が話せる方はいますか？",
+                slotLabel: "Language / 対応言語",
+                options: [
+                  { tc: "日語", py: "Rìyǔ", en: "Japanese", ja: "日本語" },
+                  { tc: "英語", py: "Yīngyǔ", en: "English", ja: "英語" }
+                ]
+              }
+            ]
+          },
+          {
+            title: "Dialogue 3: Room Issues, Amenities & Extension / 部屋のトラブル・アメニティ・延泊",
+            context: "Requesting towels, reporting a broken AC, or extending your stay.",
+            lines: [
+              { speaker: "A", tc: "你好，我的房間是401，我需要毛巾。", py: "Nǐ hǎo, wǒ de fángjiān shì 401, wǒ xūyào máojīn.", en: "Hello, my room is 401, and I need towels.", ja: "こんにちは、401号室ですが、タオルが必要です。" },
+              { speaker: "A", tc: "你好，毛巾還沒來。", py: "Nǐ hǎo, máojīn hái méi lái.", en: "Hello, the towels haven't arrived yet.", ja: "こんにちは、タオルがまだ届いていません。" },
+              { speaker: "A", tc: "我需要換房間，因為冷氣壞了。", py: "Wǒ xūyào huàn fángjiān, yīnwèi lěngqì huàile.", en: "I need to change rooms because the AC is broken.", ja: "エアコンが壊れているので部屋を替えてほしいです。" },
+              { speaker: "B", tc: "非常抱歉，馬上幫您處理！", py: "Fēicháng bàoqiàn, mǎshàng bāng nín chǔlǐ!", en: "We're very sorry, we'll take care of it right away!", ja: "大変申し訳ございません、すぐに対応いたします！" },
+              {
+                speaker: "A",
+                tcTemplate: "{slot}",
+                pyTemplate: "{slot}",
+                enTemplate: "{slot}",
+                jaTemplate: "{slot}",
+                slotLabel: "Stay Request / 宿泊変更の連絡",
+                options: [
+                  { tc: "我想要再住一天。", py: "Wǒ xiǎngyào zài zhù yìtiān.", en: "I would like to stay one more day.", ja: "もう1泊したいです。" },
+                  { tc: "你好，我會晚到，請保留房間。", py: "Nǐhǎo, wǒ huì wǎn dào, qǐng bǎoliú fángjiān.", en: "Hello, I will arrive late, please hold my room.", ja: "こんにちは、到着が遅れるので部屋をキープしてください。" }
+                ]
+              }
+            ]
+          },
+          {
+            title: "Dialogue 4: Checkout, Luggage & Taxi / チェックアウト・忘れ物・移動手配",
+            context: "Checking charges, storing luggage, retrieving forgotten items, and calling a taxi.",
+            lines: [
+              { speaker: "A", tc: "這個是什麼費用？", py: "Zhège shì shénme fèiyòng?", en: "What is this charge for?", ja: "これは何の料金ですか？" },
+              { speaker: "B", tc: "這是礦泉水的費用。", py: "Zhè shì kuàngquánshuǐ de fèiyòng.", en: "That's the charge for bottled water.", ja: "ミネラルウォーターの料金です。" },
+              { speaker: "A", tc: "請幫我保管行李。", py: "Qǐng bāng wǒ bǎoguǎn xínglǐ.", en: "Please keep my luggage for me.", ja: "荷物を預かってもらえますか。" },
+              { speaker: "A", tc: "我的東西忘在房間了。", py: "Wǒ de dōngxi wàng zài fángjiān le.", en: "I left my things in the room.", ja: "部屋に忘れ物をしました。" },
+              { speaker: "A", tc: "請給我飯店的名片。", py: "Qǐng gěi wǒ fàndiàn de míngpiàn.", en: "Please give me the hotel's business card.", ja: "ホテルの名刺をください。" },
+              { speaker: "A", tc: "請問到車站要多久？", py: "Qǐngwèn dào chēzhàn yào duōjiǔ?", en: "How long does it take to get to the station?", ja: "駅までどのくらいかかりますか？" },
+              { speaker: "A", tc: "請幫我叫計程車，我要去車站。", py: "Qǐng bāng wǒ jiào jìchéngchē, wǒ yào qù chēzhàn.", en: "Please call a taxi for me, I want to go to the station.", ja: "タクシーを呼んでください、駅に行きたいです。" }
+            ]
+          }
+        ],
+        pronunciationTips: [
+          { hard: "需要 (xūyào)", easy: "我要 (wǒ yào)", note: "「需（xū）」はü音を含むため、シンプルに「我要毛巾（タオルがほしいです）」「我要換房間（部屋を替えたいです）」と言い換えるととても自然で発音しやすくなります。" },
+          { hard: "日語 (Rìyǔ)", easy: "日文 (Rìwén)", note: "「語（yǔ）」のü音を避けて「日文（日本語）」と言うと台湾ではより日常的で発音もラクになります。" }
+        ],
+        vocabNotes: [
+          { tc: "你好，我要check in。", py: "Nǐhǎo, wǒ yào check in.", en: "Hello, I'd like to check in.", ja: "こんにちは、チェックインをお願いします。" },
+          { tc: "冷氣壞了", py: "Lěngqì huàile", en: "The air conditioner is broken", ja: "エアコンが壊れています" },
+          { tc: "請幫我保管行李。", py: "Qǐng bāng wǒ bǎoguǎn xínglǐ.", en: "Please store my luggage.", ja: "荷物を預かってもらえますか。" },
+          { tc: "請給我飯店的名片。", py: "Qǐng gěi wǒ fàndiàn de míngpiàn.", en: "Please give me the hotel's card.", ja: "ホテルの名刺をください。" }
+        ]
+      },
+      {
+        id: 3,
+        enTitle: "Ordering Food",
+        title: "注文",
+        tcTitle: "點餐",
+        icon: "🍜",
+        enDesc: "Entering restaurants, ordering Taiwanese dishes, spice levels, utensils, and paying.",
+        desc: "入店時の席確認、台湾グルメの注文、辛さ調整、調味料・カトラリー依頼、お会計。",
+        dialogues: [
+          {
+            title: "Dialogue 1: Entering & Seating / 入店・席の案内",
+            context: "Checking table availability, wait time, and shared seating (併桌) at a local eatery.",
+            lines: [
+              { speaker: "B", tc: "歡迎光臨！請問幾位？", py: "Huānyíng guānglín! Qǐngwèn jǐ wèi?", en: "Welcome! How many people?", ja: "いらっしゃいませ！何名様ですか？" },
+              { speaker: "A", tc: "請問有位子嗎？", py: "Qǐngwèn yǒu wèizi ma?", en: "Do you have a table available?", ja: "席はありますか？" },
+              { speaker: "A", tc: "請問要等多久？", py: "Qǐngwèn yào děng duōjiǔ?", en: "How long is the wait?", ja: "どのくらい待ちますか？" },
+              { speaker: "B", tc: "請稍等一下。", py: "Qǐng shāo děng yíxià.", en: "Please wait a moment.", ja: "少々お待ちください。" },
+              { speaker: "B", tc: "這邊請。可以併桌嗎？", py: "Zhè biān qǐng. Kěyǐ bìng zhuō ma?", en: "This way please. Is sharing a table okay?", ja: "こちらへどうぞ。相席でもよろしいですか？" }
+            ]
+          },
+          {
+            title: "Dialogue 2: Menu & Ordering Taiwanese Food / メニュー確認・注文",
+            context: "Asking for menus, recommendations, ordering dishes, and dine-in vs. takeout.",
+            lines: [
+              {
+                speaker: "A",
+                tcTemplate: "請問有{slot}菜單嗎？",
+                pyTemplate: "Qǐngwèn yǒu {slot} càidān ma?",
+                enTemplate: "Do you have a {slot} menu?",
+                jaTemplate: "{slot}のメニューはありますか？",
+                slotLabel: "Menu Language / メニュー言語",
+                options: [
+                  { tc: "日文", py: "rìwén", en: "Japanese", ja: "日本語" },
+                  { tc: "英文", py: "yīngwén", en: "English", ja: "英語" }
+                ]
+              },
+              {
+                speaker: "A",
+                tcTemplate: "{slot}",
+                pyTemplate: "{slot}",
+                enTemplate: "{slot}",
+                jaTemplate: "{slot}",
+                slotLabel: "Asking Recommendations / おすすめの聞き方（発音回避あり）",
+                options: [
+                  { tc: "請問有什麼招牌菜？", py: "Qǐngwèn yǒu shénme zhāopáicài?", en: "What are your signature dishes? (easier)", ja: "看板料理は何ですか？（💡推薦のü音回避）" },
+                  { tc: "請問有哪些推薦的菜？", py: "Qǐngwèn yǒu nǎxiē tuījiàn de cài?", en: "What dishes do you recommend?", ja: "おすすめの料理は何ですか？" }
+                ]
+              },
+              {
+                speaker: "A",
+                tcTemplate: "我要{slot}。",
+                pyTemplate: "Wǒ yào {slot}.",
+                enTemplate: "I would like {slot}.",
+                jaTemplate: "{slot}をください。",
+                slotLabel: "Taiwanese Classics / 台湾グルメ12選",
+                options: [
+                  { tc: "小籠包", py: "xiǎo lóng bāo", en: "soup dumplings (Xiaolongbao)", ja: "小籠包" },
+                  { tc: "牛肉麵", py: "niúròu miàn", en: "beef noodle soup", ja: "牛肉麺" },
+                  { tc: "滷肉飯", py: "lǔròu fàn", en: "braised pork rice", ja: "ルーローハン" },
+                  { tc: "蚵仔煎", py: "ézǐ jiān / oh-ā jiān", en: "oyster omelet", ja: "牡蠣オムレツ" },
+                  { tc: "珍珠奶茶", py: "zhēnzhū nǎichá", en: "bubble milk tea", ja: "タピオカミルクティー" },
+                  { tc: "火鍋", py: "huǒguō", en: "hot pot", ja: "鍋料理" },
+                  { tc: "蔥抓餅", py: "cōng zhuā bǐng", en: "scallion pancake", ja: "ネギパイ" },
+                  { tc: "刈包", py: "guà bāo", en: "Taiwanese pork belly bun", ja: "台湾式角煮バーガー" },
+                  { tc: "生煎包", py: "shēng jiān bāo", en: "pan-fried pork buns", ja: "焼き小籠包" },
+                  { tc: "擔仔麵", py: "dān zǐ miàn", en: "Tainan danzai noodles", ja: "タンツーメン" },
+                  { tc: "虱目魚", py: "shī mù yú", en: "milkfish", ja: "サバヒー" },
+                  { tc: "鐵蛋", py: "tiě dàn", en: "iron eggs (Tamsui specialty)", ja: "鉄卵" }
+                ]
+              },
+              { speaker: "A", tc: "我要這個。", py: "Wǒ yào zhège.", en: "I want this one.", ja: "これをください。" },
+              { speaker: "A", tc: "我要跟那個一樣的。", py: "Wǒ yào gēn nàgè yīyàng de.", en: "I'll have the same as that one.", ja: "あれと同じものをください。" },
+              { speaker: "A", tc: "不要辣。", py: "Búyào là.", en: "No spicy, please.", ja: "辛くしないでください。" },
+              { speaker: "A", tc: "對不起，我要取消滷肉飯。", py: "Duìbùqǐ, wǒ yào qǔxiāo lǔròu fàn.", en: "Sorry, I'd like to cancel the braised pork rice.", ja: "すみません、ルーローハンはキャンセルします。" },
+              { speaker: "B", tc: "這裡吃還是帶走？", py: "Zhèlǐ chī háishì dàizǒu?", en: "For here or to go?", ja: "店内でお召し上がりですか、お持ち帰りですか？" }
+            ]
+          },
+          {
+            title: "Dialogue 3: How to Eat, Utensils & Paying / 食べ方・カトラリー・お会計",
+            context: "Asking how to eat local food, requesting utensils/condiments, and paying the bill.",
+            lines: [
+              { speaker: "A", tc: "請問這個怎麼吃？", py: "Qǐngwèn zhège zěnme chī?", en: "Excuse me, how do you eat this?", ja: "すみません、これはどうやって食べますか？" },
+              {
+                speaker: "A",
+                tcTemplate: "請給我{slot}。",
+                pyTemplate: "Qǐng gěi wǒ {slot}.",
+                enTemplate: "Please give me {slot}.",
+                jaTemplate: "{slot}をください。",
+                slotLabel: "Utensils & Condiments / カトラリー・調味料9種",
+                options: [
+                  { tc: "筷子", py: "kuàizi", en: "chopsticks", ja: "お箸" },
+                  { tc: "湯匙", py: "tāngchí", en: "spoon", ja: "レンゲ・スプーン" },
+                  { tc: "叉子", py: "chāzi", en: "fork", ja: "フォーク" },
+                  { tc: "刀子", py: "dāozi", en: "knife", ja: "ナイフ" },
+                  { tc: "碗", py: "wǎn", en: "a bowl", ja: "お椀" },
+                  { tc: "醬油", py: "jiàngyóu", en: "soy sauce", ja: "醤油" },
+                  { tc: "醋", py: "cù", en: "vinegar", ja: "お酢" },
+                  { tc: "胡椒", py: "hújiāo", en: "pepper", ja: "コショウ" },
+                  { tc: "番茄醬", py: "fānqié jiàng", en: "ketchup", ja: "ケチャップ" }
+                ]
+              },
+              { speaker: "A", tc: "請問一共多少錢？", py: "Qǐngwèn yígòng duōshǎo qián?", en: "How much is the total?", ja: "全部でいくらですか？" },
+              {
+                speaker: "A",
+                tcTemplate: "{slot}",
+                pyTemplate: "{slot}",
+                enTemplate: "{slot}",
+                jaTemplate: "{slot}",
+                slotLabel: "Card Payment / クレジットカード確認（発音回避あり）",
+                options: [
+                  { tc: "請問可以刷卡嗎？", py: "Qǐngwèn kěyǐ shuākǎ ma?", en: "Can I pay by card? (super natural)", ja: "カード払いはできますか？（💡信用卡より短くて簡単）" },
+                  { tc: "請問可以用信用卡嗎？", py: "Qǐngwèn kěyǐ yòng xìnyòngkǎ ma?", en: "Can I use a credit card?", ja: "クレジットカードは使えますか？" }
+                ]
+              }
+            ]
+          }
+        ],
+        pronunciationTips: [
+          { hard: "推薦 (tuījiàn)", easy: "招牌菜 (zhāopáicài)", note: "「推(tuī)」の二重母音や「薦(jiàn)」が発音しづらい時は、「招牌菜（看板料理）」を使うとネイティブらしくスマートに伝わります。" },
+          { hard: "用信用卡 (yòng xìnyòngkǎ)", easy: "刷卡 (shuākǎ)", note: "台湾のお店では「可以刷卡嗎？（カード切れますか？）」と言うのが一般的で、音節も短く圧倒的に通じやすいです。" }
+        ],
+        vocabNotes: [
+          { tc: "歡迎光臨", py: "Huānyíng guānglín", en: "Welcome!", ja: "いらっしゃいませ" },
+          { tc: "這裡吃還是帶走？", py: "Zhèlǐ chī háishì dàizǒu?", en: "For here or to go?", ja: "店内でお召し上がりですか、お持ち帰りですか？" },
+          { tc: "不要辣。", py: "Búyào là.", en: "No spicy.", ja: "辛くしないでください。" },
+          { tc: "請問一共多少錢？", py: "Qǐngwèn yígòng duōshǎo qián?", en: "How much in total?", ja: "全部でいくらですか？" }
+        ]
+      },
+      {
+        id: 4,
+        enTitle: "Shopping",
+        title: "ショッピング",
+        tcTitle: "購物",
+        icon: "🛍️",
+        enDesc: "Checking stock, colors/sizes, trying items, discounts, tax refund, and checkout.",
+        desc: "在庫・色・サイズの確認、試着・試食、値引き交渉、免税手続き、レジでのやりとり。",
+        dialogues: [
+          {
+            title: "Dialogue 1: Stock, Variations & Trying Items / 在庫確認・色やサイズ・お試し",
+            context: "Asking for colors, sizes, or trying on clothes / tasting food samples.",
+            lines: [
+              { speaker: "A", tc: "請問有這個嗎？", py: "Qǐngwèn yǒu zhège ma?", en: "Excuse me, do you have this?", ja: "すみません、これはありますか？" },
+              {
+                speaker: "A",
+                tcTemplate: "請問有其他{slot}嗎？",
+                pyTemplate: "Qǐngwèn yǒu qítā {slot} ma?",
+                enTemplate: "Do you have other {slot}?",
+                jaTemplate: "他の{slot}はありますか？",
+                slotLabel: "Variation / 他のバリエーション",
+                options: [
+                  { tc: "顏色", py: "yánsè", en: "colors", ja: "色" },
+                  { tc: "尺寸", py: "chǐcùn", en: "sizes", ja: "サイズ" },
+                  { tc: "款式", py: "kuǎnshì", en: "styles / designs", ja: "デザイン" }
+                ]
+              },
+              {
+                speaker: "A",
+                tcTemplate: "請問可以{slot}嗎？",
+                pyTemplate: "Qǐngwèn kěyǐ {slot} ma?",
+                enTemplate: "May I {slot}?",
+                jaTemplate: "{slot}してもいいですか？",
+                slotLabel: "Try Action / お試し6種（そり舌音回避あり）",
+                options: [
+                  { tc: "穿看看", py: "chuān kànkan", en: "try it on (easier)", ja: "着てみる（💡試穿のshì回避）" },
+                  { tc: "吃看看", py: "chī kànkan", en: "taste a sample (easier)", ja: "食べてみる（💡試吃のshì回避）" },
+                  { tc: "試穿", py: "shì chuān", en: "try on (clothes)", ja: "試着" },
+                  { tc: "試吃", py: "shìchī", en: "try a food sample", ja: "試食" },
+                  { tc: "試喝", py: "shì hē", en: "try a drink sample", ja: "試飲" },
+                  { tc: "試聞", py: "shì wén", en: "smell a sample", ja: "香りの試し嗅ぎ" },
+                  { tc: "試聽", py: "shìtīng", en: "listen to a sample", ja: "試聴" },
+                  { tc: "試用", py: "shì yòng", en: "test / try using", ja: "お試し" }
+                ]
+              }
+            ]
+          },
+          {
+            title: "Dialogue 2: Price, Discounts & Promotions / 価格・割引・セール表示",
+            context: "Checking prices, asking for discounts, and understanding clearance/BOGO signs.",
+            lines: [
+              { speaker: "A", tc: "請問這個多少錢？", py: "Qǐngwèn zhège duōshǎo qián?", en: "How much is this?", ja: "これはいくらですか？" },
+              { speaker: "A", tc: "請問有折扣嗎？", py: "Qǐngwèn yǒu zhékòu ma?", en: "Is there any discount?", ja: "割引はありますか？" },
+              { speaker: "A", tc: "請問可以便宜一點嗎？", py: "Qǐngwèn kěyǐ piányi yìdiǎn ma?", en: "Could you make it a little cheaper?", ja: "もう少し安くしてもらえますか？" },
+              { speaker: "B", tc: "這區正在出清，而且買三送一！", py: "Zhè qū zhèngzài chū qīng, érqiě mǎi sān sòng yī!", en: "This section is on clearance, plus buy 3 get 1 free!", ja: "このコーナーはクリアランス中で、さらに3つ買うと1つ無料（買三送一）です！" }
+            ]
+          },
+          {
+            title: "Dialogue 3: Tax Refund & Register Checkout / 免税・レジでのやりとり",
+            context: "Asking about tax refunds and answering cashier questions.",
+            lines: [
+              { speaker: "A", tc: "請問可以退稅嗎？", py: "Qǐngwèn kěyǐ tuìshuì ma?", en: "Can I get a tax refund?", ja: "免税手続きはできますか？" },
+              { speaker: "B", tc: "(請問)有會員卡嗎？", py: "(Qǐngwèn) yǒu huìyuán kǎ ma?", en: "Do you have a membership card?", ja: "ポイントカードはお持ちですか？" },
+              { speaker: "B", tc: "要塑膠袋嗎？", py: "Yào sùjiāodài ma?", en: "Do you want a plastic bag?", ja: "レジ袋はいりますか？" },
+              { speaker: "B", tc: "還需要其他的嗎？", py: "Hái xūyào qítā de ma?", en: "Do you need anything else?", ja: "他に何か必要ですか？" },
+              { speaker: "B", tc: "一共500元。", py: "Yígòng 500 yuán.", en: "That's 500 NTD in total.", ja: "全部で500元です。" }
+            ]
+          }
+        ],
+        pronunciationTips: [
+          { hard: "試穿 / 試吃 (shì chuān / shìchī)", easy: "穿看看 / 吃看看 (chuān kànkan / chī kànkan)", note: "「試（shì）」のそり舌音が苦手な場合、動詞の後ろに「看看（〜してみる）」をつけると台湾らしい優しい響きで簡単に通じます。" },
+          { hard: "退稅 (tuìshuì)", easy: "辦退稅 (bàn tuìshuì)", note: "「稅（shuì）」は唇を丸めるそり舌音です。「辦（bàn）」を頭につけると口の形が作りやすくなります。" }
+        ],
+        vocabNotes: [
+          { tc: "買三送一", py: "Mǎi sān sòng yī", en: "Buy 3 get 1 free", ja: "3つ買うと1つ無料" },
+          { tc: "出清", py: "Chū qīng", en: "Clearance sale", ja: "在庫処分・クリアランス" },
+          { tc: "退稅", py: "Tuìshuì", en: "Tax refund", ja: "免税" },
+          { tc: "塑膠袋", py: "Sùjiāodài", en: "Plastic bag", ja: "レジ袋" }
+        ]
+      },
+      {
+        id: 5,
+        enTitle: "Transportation",
+        title: "交通機関",
+        tcTitle: "交通",
+        icon: "🚄",
+        enDesc: "Asking directions, buying train/bus tickets, schedules, and checking destinations.",
+        desc: "駅やバス停への道順、切符の購入、発車時刻、行き先や座席の確認。",
+        dialogues: [
+          {
+            title: "Dialogue 1: Directions to Station / 駅やバス停への道順",
+            context: "Finding the nearest MRT or bus station and following turn-by-turn directions.",
+            lines: [
+              {
+                speaker: "A",
+                tcTemplate: "請問最近的{slot}在哪裡？",
+                pyTemplate: "Qǐngwèn zuìjìn de {slot} zài nǎlǐ?",
+                enTemplate: "Where is the nearest {slot}?",
+                jaTemplate: "一番近い{slot}はどこですか？",
+                slotLabel: "Station / 駅・バス停",
+                options: [
+                  { tc: "捷運站", py: "jiéyùnzhàn", en: "MRT station", ja: "MRT駅" },
+                  { tc: "公車站", py: "gōngchēzhàn", en: "bus stop", ja: "バス停" }
+                ]
+              },
+              {
+                speaker: "A",
+                tcTemplate: "請問{slot}怎麼走？",
+                pyTemplate: "Qǐngwèn {slot} zěnme zǒu?",
+                enTemplate: "How do I get to the {slot}?",
+                jaTemplate: "{slot}へはどう行けばいいですか？",
+                slotLabel: "Destination / 目的地",
+                options: [
+                  { tc: "車站", py: "chēzhàn", en: "train station", ja: "駅" },
+                  { tc: "公車站", py: "gōngchēzhàn", en: "bus stop", ja: "バス停" },
+                  { tc: "捷運站", py: "jiéyùnzhàn", en: "MRT station", ja: "MRT駅" }
+                ]
+              },
+              { speaker: "B", tc: "直走。", py: "Zhí zǒu.", en: "Go straight.", ja: "まっすぐ行ってください。" },
+              { speaker: "B", tc: "往右(轉)。", py: "Wǎng yòu (zhuǎn).", en: "Turn right.", ja: "右に曲がってください。" },
+              { speaker: "B", tc: "往左(轉)。", py: "Wǎng zuǒ (zhuǎn).", en: "Turn left.", ja: "左に曲がってください。" }
+            ]
+          },
+          {
+            title: "Dialogue 2: Buying Tickets & Schedules / 切符の購入・発車時刻",
+            context: "Buying one-way or round-trip tickets to major Taiwanese cities.",
+            lines: [
+              { speaker: "A", tc: "請問在哪裡買票？", py: "Qǐngwèn zài nǎlǐ mǎi piào?", en: "Where can I buy tickets?", ja: "どこで切符を買いますか？" },
+              { speaker: "A", tc: "請問自動售票機在哪裡？", py: "Qǐngwèn zìdòng shòupiào jī zài nǎlǐ?", en: "Where is the ticket vending machine?", ja: "自動券売機はどこにありますか？" },
+              {
+                speaker: "A",
+                tcTemplate: "(請給我)一張單程票到{slot}。",
+                pyTemplate: "(Qǐng gěi wǒ) yīzhāng dānchéng piào dào {slot}.",
+                enTemplate: "One single ticket to {slot}, please.",
+                jaTemplate: "{slot}までの片道切符を1枚ください。",
+                slotLabel: "City / 台湾の主要都市",
+                options: [
+                  { tc: "台中", py: "Táizhōng", en: "Taichung", ja: "台中" },
+                  { tc: "台南", py: "Táinán", en: "Tainan", ja: "台南" },
+                  { tc: "高雄", py: "Gāoxióng", en: "Kaohsiung", ja: "高雄" },
+                  { tc: "花蓮", py: "Huālián", en: "Hualien", ja: "花蓮" },
+                  { tc: "台東", py: "Táidōng", en: "Taitung", ja: "台東" }
+                ]
+              },
+              {
+                speaker: "A",
+                tcTemplate: "(請給我)一張來回票到{slot}。",
+                pyTemplate: "(Qǐng gěi wǒ) yìzhāng láihuí piào dào {slot}.",
+                enTemplate: "One round-trip ticket to {slot}, please.",
+                jaTemplate: "{slot}までの往復切符を1枚ください。",
+                slotLabel: "City / 往復の目的地",
+                options: [
+                  { tc: "台中", py: "Táizhōng", en: "Taichung", ja: "台中" },
+                  { tc: "台南", py: "Táinán", en: "Tainan", ja: "台南" },
+                  { tc: "高雄", py: "Gāoxióng", en: "Kaohsiung", ja: "高雄" },
+                  { tc: "花蓮", py: "Huālián", en: "Hualien", ja: "花蓮" },
+                  { tc: "台東", py: "Táidōng", en: "Taitung", ja: "台東" }
+                ]
+              },
+              { speaker: "A", tc: "下一班車什麼時候開？", py: "Xià yì bānchē shénme shíhòu kāi?", en: "When does the next train/bus depart?", ja: "次の列車（バス）は何時に出発しますか？" },
+              { speaker: "A", tc: "到目的地要多久？", py: "Dào mùdìdì yào duōjiǔ?", en: "How long does it take to reach the destination?", ja: "目的地までどのくらいかかりますか？" }
+            ]
+          },
+          {
+            title: "Dialogue 3: On Board & Stops / 車内・バス車内での確認",
+            context: "Confirming direction, asking to sit, and asking the driver/passenger to alert you at your stop.",
+            lines: [
+              {
+                speaker: "A",
+                tcTemplate: "這是往{slot}的車嗎？",
+                pyTemplate: "Zhè shì wǎng {slot} de chē ma?",
+                enTemplate: "Is this train/bus going to {slot}?",
+                jaTemplate: "これは{slot}行きの車（バス）ですか？",
+                slotLabel: "Destination / 行き先",
+                options: [
+                  { tc: "高雄", py: "Gāoxióng", en: "Kaohsiung", ja: "高雄" },
+                  { tc: "台中", py: "Táizhōng", en: "Taichung", ja: "台中" },
+                  { tc: "台南", py: "Táinán", en: "Tainan", ja: "台南" },
+                  { tc: "花蓮", py: "Huālián", en: "Hualien", ja: "花蓮" },
+                  { tc: "台東", py: "Táidōng", en: "Taitung", ja: "台東" }
+                ]
+              },
+              { speaker: "A", tc: "(請問)可以坐嗎？", py: "(Qǐngwèn) kěyǐ zuò ma?", en: "May I sit here?", ja: "座ってもいいですか？" },
+              { speaker: "A", tc: "到高雄請告訴我。", py: "Dào Gāoxióng qǐng gàosù wǒ.", en: "Please let me know when we arrive at Kaohsiung.", ja: "高雄に着いたら教えてください。" },
+              { speaker: "A", tc: "這是哪裡？", py: "Zhè shì nǎlǐ?", en: "Where are we right now?", ja: "ここはどこですか？" }
+            ]
+          }
+        ],
+        pronunciationTips: [
+          { hard: "直走 (Zhí zǒu)", easy: "往前走 (Wǎng qián zǒu)", note: "「直（zhí）」はそり舌音＋iなので難しい音です。「往前走（前へ進む）」と言い換えるとそり舌音なしで通じます。" },
+          { hard: "單程票 (dānchéng piào)", easy: "一張票 (yì zhāng piào)", note: "窓口や券売機で片道1枚だけ買う時は「一張到台中的票」と言えば「程（chéng）」のそり舌音を避けられます。" }
+        ],
+        vocabNotes: [
+          { tc: "直走", py: "Zhí zǒu", en: "Go straight", ja: "まっすぐ進む" },
+          { tc: "往左(轉) / 往右(轉)", py: "Wǎng zuǒ (zhuǎn) / Wǎng yòu (zhuǎn)", en: "Turn left / Turn right", ja: "左に曲がる／右に曲がる" },
+          { tc: "單程票 / 來回票", py: "Dānchéng piào / Láihuí piào", en: "One-way / Round-trip ticket", ja: "片道切符／往復切符" }
+        ]
+      },
+      {
+        id: 6,
+        enTitle: "Asking for Help",
+        title: "急難救助",
+        tcTitle: "急難救助",
+        icon: "🆘",
+        enDesc: "Emergency calls, lost items, reporting to the police, and requesting translation.",
+        desc: "緊急時の呼びかけ、紛失・盗難の相談、警察・救急の手配、通訳の依頼。",
+        dialogues: [
+          {
+            title: "Dialogue 1: Lost Items & Police Station / 紛失・盗難・警察署での相談",
+            context: "Reporting a lost passport, wallet, phone, or credit card and asking for help.",
+            lines: [
+              { speaker: "A", tc: "請問最近的警察局在哪裡？", py: "Qǐngwèn zuìjìn de jǐngchájú zài nǎlǐ?", en: "Where is the nearest police station?", ja: "一番近い警察署はどこですか？" },
+              {
+                speaker: "A",
+                tcTemplate: "我的{slot}不見了。",
+                pyTemplate: "Wǒ de {slot} bùjiàn le.",
+                enTemplate: "My {slot} is missing / lost.",
+                jaTemplate: "私の{slot}がなくなりました。",
+                slotLabel: "Lost Item / 紛失したもの",
+                options: [
+                  { tc: "護照", py: "hùzhào", en: "passport", ja: "パスポート" },
+                  { tc: "錢包", py: "qiánbāo", en: "wallet", ja: "財布" },
+                  { tc: "手機", py: "shǒujī", en: "mobile phone", ja: "スマホ" },
+                  { tc: "信用卡", py: "xìnyòngkǎ", en: "credit card", ja: "クレジットカード" }
+                ]
+              },
+              { speaker: "A", tc: "我不會說中文，有翻譯（人員）嗎？", py: "Wǒ bú huì shuō zhōngwén, yǒu fānyì (rényuán) ma?", en: "I don't speak Chinese, is there an interpreter?", ja: "中国語が話せません、通訳（スタッフ）はいますか？" },
+              { speaker: "A", tc: "請連絡大使館，我需要他們的幫忙。", py: "Qǐng liánluò dàshǐguǎn, wǒ xūyào tāmen de bāngmáng.", en: "Please contact the embassy, I need their help.", ja: "大使館（日本の窓口）に連絡してください、助けが必要です。" }
+            ]
+          },
+          {
+            title: "Dialogue 2: Traffic Accident & Emergency / 交通事故・救急通報",
+            context: "Reporting an accident and calling police (110) or ambulance (119).",
+            lines: [
+              { speaker: "A", tc: "我出車禍了。", py: "Wǒ chūchēhuò le.", en: "I was in a traffic accident.", ja: "交通事故に遭いました。" },
+              { speaker: "A", tc: "叫警察！", py: "Jiào jǐngchá!", en: "Call the police!", ja: "警察を呼んで！" },
+              { speaker: "A", tc: "叫救護車！", py: "Jiào jiùhùchē!", en: "Call an ambulance!", ja: "救急車を呼んで！" }
+            ]
+          }
+        ],
+        pronunciationTips: [
+          { hard: "我不會說中文 (Wǒ bú huì shuō zhōngwén)", easy: "我只會說日文 (Wǒ zhǐ huì shuō Rìwén)", note: "「說(shuō)」「中(zhōng)」のそり舌音が連続する時は、「我不會中文（中国語ができません）」と「說」を省略しても100%通じます！" }
+        ],
+        vocabNotes: [
+          { tc: "救命！", py: "Jiùmìng!", en: "Help!", ja: "助けて！" },
+          { tc: "住手！", py: "Zhùshǒu!", en: "Stop it!", ja: "やめろ！" },
+          { tc: "危險！", py: "Wéixiǎn!", en: "Danger!", ja: "危ない！" },
+          { tc: "走開！", py: "Zǒukāi!", en: "Go away!", ja: "あっちへ行け！" },
+          { tc: "抓住他！", py: "Zhuāzhù tā!", en: "Catch him!", ja: "彼を捕まえて！" }
+        ]
+      },
+      {
+        id: 7,
+        enTitle: "City Tour",
+        title: "都市の観光",
+        tcTitle: "城市遊覽",
+        icon: "🗼",
+        enDesc: "Tourist info centers, Taipei landmarks, audio guides, souvenirs, and taking photos.",
+        desc: "観光案内所での地図入手、台北の有名スポットへの行き方、音声ガイド、写真撮影。",
+        dialogues: [
+          {
+            title: "Dialogue 1: Tourist Info & Landmarks / 観光案内所で地図と行き方を聞く",
+            context: "Getting a tourist map and checking the direction to Taipei landmarks.",
+            lines: [
+              { speaker: "A", tc: "請問「旅遊服務中心」在哪裡？", py: "Qǐngwèn 'lǚyóu fúwù zhōngxīn' zài nálǐ?", en: "Where is the Tourist Information Center?", ja: "「観光案内所」はどこですか？" },
+              { speaker: "A", tc: "請給我一份「旅遊地圖」。", py: "Qǐng géi wǒ yí fèn 'lǚyóu dìtú'.", en: "Please give me a tourist map.", ja: "「観光マップ」を1部ください。" },
+              {
+                speaker: "A",
+                tcTemplate: "請問這是去「{slot}」的方向嗎？",
+                pyTemplate: "Qǐngwèn zhè shì qù '{slot}' de fāngxiàng ma?",
+                enTemplate: "Is this the right direction to '{slot}'?",
+                jaTemplate: "これは「{slot}」へ行く方向ですか？",
+                slotLabel: "Taipei Landmark / 観光スポット10選",
+                options: [
+                  { tc: "臺北101", py: "táiběi 101", en: "Taipei 101", ja: "台北101" },
+                  { tc: "士林夜市", py: "shì lín yèshì", en: "Shilin Night Market", ja: "士林夜市" },
+                  { tc: "故宮博物院", py: "gùgōng bówùyuàn", en: "National Palace Museum", ja: "故宮博物院" },
+                  { tc: "中正紀念堂", py: "zhōngzhèng jìniàn táng", en: "Chiang Kai-shek Memorial Hall", ja: "中正紀念堂" },
+                  { tc: "西門町", py: "xīmén tīng", en: "Ximending", ja: "西門町" },
+                  { tc: "龍山寺", py: "lóng shānsì", en: "Longshan Temple", ja: "龍山寺" },
+                  { tc: "永康街", py: "yǒngkāng jiē", en: "Yongkang Street", ja: "永康街" },
+                  { tc: "總統府", py: "zóngtóng fǔ", en: "Presidential Office Building", ja: "総統府" },
+                  { tc: "行天宮", py: "xíng tiāngōng", en: "Xingtian Temple", ja: "行天宮" },
+                  { tc: "霞海城隍廟", py: "xiá hǎi chénghuángmiào", en: "Xiahai City God Temple", ja: "霞海城隍廟" }
+                ]
+              },
+              { speaker: "A", tc: "請告訴我在地圖的哪裡。", py: "Qǐng gàosù wǒ zài dìtú de nálǐ.", en: "Please show me where it is on the map.", ja: "地図のどこにあるか教えてください。" },
+              { speaker: "A", tc: "到那裡要走多久？", py: "Dào nàlǐ yào zǒu duōjiǔ?", en: "How long does it take to walk there?", ja: "そこまで歩いてどのくらいかかりますか？" }
+            ]
+          },
+          {
+            title: "Dialogue 2: Tickets, Audio Guide & Souvenirs / チケット・音声ガイド・お土産",
+            context: "Finding the ticket counter, renting an audio guide, and shopping for souvenirs.",
+            lines: [
+              { speaker: "A", tc: "請問售票口在哪裡？", py: "Qǐngwèn shòupiào kǒu zài nálǐ?", en: "Where is the ticket counter?", ja: "チケット売り場はどこですか？" },
+              { speaker: "A", tc: "在這裡排隊嗎？", py: "Zài zhèlǐ páiduì ma?", en: "Do I line up here?", ja: "ここに並びますか？" },
+              { speaker: "A", tc: "請給我一張票。", py: "Qǐng géi wǒ yī zhāng piào.", en: "One ticket, please.", ja: "チケットを1枚ください。" },
+              {
+                speaker: "A",
+                tcTemplate: "我要租借「{slot}」的語音導覽。",
+                pyTemplate: "Wǒ yào zūjiè '{slot}' de yǔyīn dǎo lǎn.",
+                enTemplate: "I'd like to rent the '{slot}' audio guide.",
+                jaTemplate: "「{slot}」の音声ガイドを借りたいです。",
+                slotLabel: "Audio Guide Language / 音声ガイド言語",
+                options: [
+                  { tc: "日文版", py: "rìwén bǎn", en: "Japanese version", ja: "日本語版" },
+                  { tc: "英文版", py: "English / yīngwén bǎn", en: "English version", ja: "英語版" },
+                  { tc: "韓文版", py: "hánwén bǎn", en: "Korean version", ja: "韓国語版" }
+                ]
+              },
+              { speaker: "A", tc: "哪個紀念品賣得最好？", py: "Nǎge jìniànpǐn mài de zuì hǎo?", en: "Which souvenir sells the best?", ja: "どのお土産が一番売れていますか？" },
+              { speaker: "A", tc: "我不需要。", py: "Wǒ bù xūyào.", en: "I don't need it, thank you.", ja: "（袋やレシート等は）結構です。" }
+            ]
+          },
+          {
+            title: "Dialogue 3: Taking Photos / 観光スポットでの写真撮影",
+            context: "Checking photo rules and asking passersby to take a photo for you.",
+            lines: [
+              { speaker: "A", tc: "這裡可以拍照嗎？", py: "Zhèlǐ kéyǐ pāizhào ma?", en: "Can I take photos here?", ja: "ここは写真を撮ってもいいですか？" },
+              { speaker: "B", tc: "可以喔！", py: "Kěyǐ ō!", en: "Yes, you can!", ja: "いいですよ！" },
+              {
+                speaker: "A",
+                tcTemplate: "可以幫{slot}拍照嗎？",
+                pyTemplate: "Kéyǐ bāng {slot} pāizhào ma?",
+                enTemplate: "Could you take a photo for {slot}?",
+                jaTemplate: "{slot}の写真を撮ってもらえますか？",
+                slotLabel: "Subject / 撮影対象",
+                options: [
+                  { tc: "我", py: "wǒ", en: "me", ja: "私" },
+                  { tc: "我們", py: "wǒmen", en: "us", ja: "私たち" }
+                ]
+              }
+            ]
+          }
+        ],
+        pronunciationTips: [
+          { hard: "旅遊服務中心 (lǚyóu fúwù zhōngxīn)", easy: "服務台 (fúwùtái)", note: "「旅（lǚ）」はü音なので少し難しいです。駅や施設内では「服務台（インフォメーションカウンター）」と言うと一瞬で伝わります。" }
+        ],
+        vocabNotes: [
+          { tc: "在這裡排隊嗎？", py: "Zài zhèlǐ páiduì ma?", en: "Do I line up here?", ja: "ここに並びますか？" },
+          { tc: "可以幫我拍照嗎？", py: "Kéyǐ bāng wǒ pāizhào ma?", en: "Can you take a photo for me?", ja: "私の写真を撮ってもらえますか？" },
+          { tc: "哪個紀念品賣得最好？", py: "Nǎge jìniànpǐn mài de zuì hǎo?", en: "Which souvenir is most popular?", ja: "どのお土産が一番売れていますか？" }
+        ]
+      },
+      {
+        id: 8,
+        enTitle: "Arts & Culture",
+        title: "芸術文化活動",
+        tcTitle: "藝文活動",
+        icon: "🎨",
+        enDesc: "Museums, cultural creative parks, opening hours, student discounts, and accessibility.",
+        desc: "美術館・博物館や文創園区の話題、開館時間、学生割引、バリアフリー確認。",
+        dialogues: [
+          {
+            title: "Dialogue 1: Talking About Exhibitions & Museums / おすすめの美術館・文創園区",
+            context: "Chatting with your partner about favorite museums and creative parks in Taiwan.",
+            lines: [
+              { speaker: "A", tc: "我喜歡看展覽。", py: "Wǒ xǐhuān kàn zhǎnlǎn.", en: "I like seeing exhibitions.", ja: "展示を見るのが好きなんです。" },
+              { speaker: "A", tc: "請問附近有博物館嗎？", py: "Qǐngwèn fùjìn yǒu bówùguǎn ma?", en: "Is there a museum nearby?", ja: "近くに博物館はありますか？" },
+              { speaker: "A", tc: "你推薦哪個展覽呢？", py: "Nǐ tuījiàn nǎge zhǎnlǎn ne?", en: "Which exhibition do you recommend?", ja: "どの展示がおすすめですか？" },
+              {
+                speaker: "A",
+                tcTemplate: "我覺得{slot}很棒！",
+                pyTemplate: "Wǒ juéde {slot} hěn bàng!",
+                enTemplate: "I think {slot} is awesome!",
+                jaTemplate: "{slot}がとても素晴らしいと思いました！",
+                slotLabel: "Taiwan Museums & Parks / 台湾の文化スポット20選",
+                options: [
+                  { tc: "國立故宮博物院", py: "guólì gùgōng bówùyuàn", en: "National Palace Museum", ja: "国立故宮博物院" },
+                  { tc: "華山文創園區", py: "huàshān wénchuàng yuánqū", en: "Huashan 1914 Creative Park", ja: "華山文創園区" },
+                  { tc: "松山文創園區", py: "sōngshān wénchuàng yuánqū", en: "Songshan Cultural and Creative Park", ja: "松山文創園区" },
+                  { tc: "奇美博物館", py: "qíměi bówùyuàn", en: "Chimei Museum (Tainan)", ja: "奇美博物館" },
+                  { tc: "駁二藝術特區", py: "bó èr yìshù tèqū", en: "Pier-2 Art Center (Kaohsiung)", ja: "駁二芸術特区" },
+                  { tc: "臺中國家歌劇院", py: "táizhōng guójiā gējù yuàn", en: "National Taichung Theater", ja: "台中国家歌劇院" },
+                  { tc: "國立海洋生物博物館", py: "guólì hǎiyáng shēngwù bówùguǎn", en: "National Museum of Marine Biology", ja: "国立海洋生物博物館" },
+                  { tc: "蘭陽博物館", py: "lányáng bówùguǎn", en: "Lanyang Museum (Yilan)", ja: "蘭陽博物館" },
+                  { tc: "臺北市立美術館", py: "táiběi shìlì měishùguǎn", en: "Taipei Fine Arts Museum", ja: "台北市立美術館" },
+                  { tc: "剝皮寮歷史街區", py: "bāo pí liáo lìshǐ jiēqū", en: "Bopiliao Historic Block", ja: "剝皮寮歴史街区" }
+                ]
+              }
+            ]
+          },
+          {
+            title: "Dialogue 2: Hours, Tickets & Accessibility / 営業時間・チケット・バリアフリー確認",
+            context: "Checking opening hours, Sunday schedules, student discounts, and elevators.",
+            lines: [
+              { speaker: "A", tc: "請問開放時間是？", py: "Qǐngwèn kāifàng shíjiān shì?", en: "What are the opening hours?", ja: "開館時間は何時から何時までですか？" },
+              { speaker: "A", tc: "這邊週日休息嗎？", py: "Zhè biān zhōurì xiūxí ma?", en: "Are you closed on Sundays?", ja: "こちらは日曜日は休みですか？" },
+              { speaker: "A", tc: "請問這個展覽要買票嗎？", py: "Qǐngwèn zhège zhǎnlǎn yāo mǎi piào ma?", en: "Do I need to buy a ticket for this exhibition?", ja: "この展示はチケットを買う必要がありますか？" },
+              { speaker: "A", tc: "學生有折扣嗎？", py: "Xuéshēng yǒu zhékòu ma?", en: "Is there a student discount?", ja: "学生割引はありますか？" },
+              { speaker: "A", tc: "請問有無障礙坡道嗎？", py: "Qǐngwèn yǒu wú zhàng ài pō dào ma?", en: "Is there a wheelchair ramp?", ja: "バリアフリーのスロープはありますか？" },
+              { speaker: "A", tc: "請問有電梯嗎？", py: "Qǐngwèn yǒu diàntī ma?", en: "Is there an elevator?", ja: "エレベーターはありますか？" },
+              {
+                speaker: "B",
+                tcTemplate: "請從{slot}進入展覽會場。",
+                pyTemplate: "Qǐng cóng {slot} jìnrù zhǎnlǎn huìchǎng.",
+                enTemplate: "Please enter the exhibition hall from the {slot}.",
+                jaTemplate: "{slot}から展示会場にお入りください。",
+                slotLabel: "Entrance Side / 入場方向",
+                options: [
+                  { tc: "右邊", py: "yòubiān", en: "right side", ja: "右側" },
+                  { tc: "左邊", py: "zuǒbiān", en: "left side", ja: "左側" }
+                ]
+              }
+            ]
+          }
+        ],
+        pronunciationTips: [
+          { hard: "這區 / 園區 (zhè qū / yuánqū)", easy: "這裡 (zhèlǐ)", note: "「區（qū）」はü音です。場所を指す時は「這裡（ここ）」を使うと発音がとてもスムーズになります。" }
+        ],
+        vocabNotes: [
+          { tc: "我喜歡看展覽。", py: "Wǒ xǐhuān kàn zhǎnlǎn.", en: "I like visiting exhibitions.", ja: "展示を見るのが好きです。" },
+          { tc: "學生有折扣嗎？", py: "Xuéshēng yǒu zhékòu ma?", en: "Is there a student discount?", ja: "学生割引はありますか？" },
+          { tc: "請問有電梯嗎？", py: "Qǐngwèn yǒu diàntī ma?", en: "Is there an elevator?", ja: "エレベーターはありますか？" }
+        ]
+      },
+      {
+        id: 9,
+        enTitle: "Call & Reservation",
+        title: "電話・予約",
+        tcTitle: "電話與預約",
+        icon: "📞",
+        enDesc: "Phone calls, asking to speak slower, making/canceling restaurant or clinic reservations.",
+        desc: "電話の取り次ぎ、ゆっくり話してもらう依頼、お店や病院の予約・キャンセル。",
+        dialogues: [
+          {
+            title: "Dialogue 1: Phone Transfer & Clarification / 電話の取り次ぎ・聞き返し",
+            context: "Calling someone, asking to speak slowly, or handling a wrong number.",
+            lines: [
+              { speaker: "A", tc: "你好！我是家豪。", py: "Nǐ hǎo! Wǒ shì jiāháo.", en: "Hello! This is Jiahao.", ja: "もしもし！家豪（ジャーハオ）と申します。" },
+              { speaker: "A", tc: "我可以跟「張先生」通話嗎？", py: "Wǒ kéyǐ gēn 'zhāng xiānshēng' tōnghuà ma?", en: "May I speak with Mr. Zhang?", ja: "「張さん」とお話しできますか？" },
+              { speaker: "B", tc: "請稍等一下。", py: "Qǐng shāo děng yīxià.", en: "Please hold on a moment.", ja: "少々お待ちください。" },
+              {
+                speaker: "B",
+                tcTemplate: "{slot}。",
+                pyTemplate: "{slot}.",
+                enTemplate: "{slot}.",
+                jaTemplate: "{slot}。",
+                slotLabel: "Availability Status / 相手の状況",
+                options: [
+                  { tc: "他現在電話中", py: "Tā xiànzài diànhuà zhōng", en: "He is on another call right now", ja: "ただいま他の電話に出ております" },
+                  { tc: "他正在開會", py: "Tā zhèngzài kāihuì", en: "He is in a meeting right now", ja: "ただいま会議中です" },
+                  { tc: "他現在不在位置上", py: "Tā xiànzài búzài wèizhì shàng", en: "He is away from his desk right now", ja: "ただいま席を外しております" }
+                ]
+              },
+              { speaker: "A", tc: "可以說慢一點嗎？", py: "Kéyǐ shuō màn yīdiǎn ma?", en: "Could you speak a little slower?", ja: "もう少しゆっくり話していただけますか？" },
+              { speaker: "A", tc: "請再說一次。", py: "Qǐng zàishuō yīcì.", en: "Please say that again.", ja: "もう一度おっしゃってください。" },
+              { speaker: "A", tc: "對不起，我打錯電話了。", py: "Duìbùqǐ, wǒ dǎ cuò diànhuàle.", en: "Sorry, I dialed the wrong number.", ja: "すみません、間違い電話でした。" }
+            ]
+          },
+          {
+            title: "Dialogue 2: Making & Canceling Reservations / 予約とキャンセル",
+            context: "Booking a table or canceling a reservation by phone.",
+            lines: [
+              {
+                speaker: "A",
+                tcTemplate: "{slot}。",
+                pyTemplate: "{slot}.",
+                enTemplate: "{slot}.",
+                jaTemplate: "{slot}。",
+                slotLabel: "Reservation Action / 予約・キャンセル（ü音回避あり）",
+                options: [
+                  { tc: "我要訂位", py: "Wǒ yào dìngwèi", en: "I'd like to book a table (easier)", ja: "席を予約したいです（💡預約のü音連続を回避）" },
+                  { tc: "我要預約", py: "Wǒ yào yùyuē", en: "I'd like to make a reservation", ja: "予約したいです" },
+                  { tc: "我要取消預約", py: "Wǒ yào qǔxiāo yùyuē", en: "I'd like to cancel my reservation", ja: "予約をキャンセルしたいです" }
+                ]
+              },
+              { speaker: "A", tc: "我叫田中，電話是0900123456。", py: "Wǒ jiào Tiánzhōng, diànhuà shì 0900123456.", en: "My name is Tanaka, my phone number is 0900123456.", ja: "田中と申します、電話番号は0900123456です。" },
+              { speaker: "A", tc: "請問怎麼去？", py: "Qǐngwèn zěnme qù?", en: "How do I get there?", ja: "どうやって行けばいいですか？" }
+            ]
+          }
+        ],
+        pronunciationTips: [
+          { hard: "預約 (yùyuē)", easy: "訂位 (dìngwèi)", note: "「預約（yùyuē）」はü音が2回連続するため日本人にとって最難関の一つです。レストラン予約なら「我要訂位（席を予約したいです）」が台湾でも超定番で発音も非常に簡単です！" }
+        ],
+        vocabNotes: [
+          { tc: "可以說慢一點嗎？", py: "Kéyǐ shuō màn yīdiǎn ma?", en: "Could you speak slower?", ja: "もう少しゆっくり話していただけますか？" },
+          { tc: "請再說一次。", py: "Qǐng zàishuō yīcì.", en: "Please say it again.", ja: "もう一度おっしゃってください。" },
+          { tc: "對不起，我打錯電話了。", py: "Duìbùqǐ, wǒ dǎ cuò diànhuàle.", en: "Sorry, wrong number.", ja: "すみません、間違い電話でした。" }
+        ]
+      },
+      {
+        id: 10,
+        enTitle: "Currency Exchange",
+        title: "両替",
+        tcTitle: "換鈔",
+        icon: "💱",
+        enDesc: "Exchange rates, service fees, specifying bill denominations, and breaking large bills.",
+        desc: "為替レート・手数料の確認、紙幣の金種指定、1000元札のくずし方。",
+        dialogues: [
+          {
+            title: "Dialogue 1: Rates, Fees & Denominations / 両替カウンターでのやりとり",
+            context: "Checking rates and fees, exchanging JPY/USD/KRW to NTD, and choosing bill sizes.",
+            lines: [
+              { speaker: "A", tc: "請問換匯櫃台在哪裡？", py: "Qǐngwèn huàn huì guìtái zài nálǐ?", en: "Where is the currency exchange counter?", ja: "両替カウンターはどこですか？" },
+              { speaker: "A", tc: "請問現在匯率多少？", py: "Qǐngwèn xiànzài huìlǜ duōshǎo?", en: "What is the current exchange rate?", ja: "今の為替レートはいくらですか？" },
+              { speaker: "A", tc: "請問有手續費嗎？", py: "Qǐngwèn yǒu shǒuxù fèi ma?", en: "Is there any handling fee?", ja: "手数料はかかりますか？" },
+              { speaker: "B", tc: "請問你要換多少錢？", py: "Qǐngwèn nǐ yào huàn duōshǎo qián?", en: "How much money would you like to exchange?", ja: "いくら両替されますか？" },
+              {
+                speaker: "A",
+                tcTemplate: "我想要把{slot}換成新台幣。",
+                pyTemplate: "Wǒ xiǎng yào bǎ {slot} huàn chéng xīn táibì.",
+                enTemplate: "I'd like to exchange {slot} into New Taiwan Dollars.",
+                jaTemplate: "{slot}を台湾ドルに両替したいです。",
+                slotLabel: "Currency / 両替元の通貨",
+                options: [
+                  { tc: "日幣", py: "rìbì", en: "Japanese Yen", ja: "日本円" },
+                  { tc: "美元", py: "měiyuán", en: "US Dollars", ja: "米ドル" },
+                  { tc: "韓元", py: "hányuán", en: "Korean Won", ja: "韓国ウォン" }
+                ]
+              },
+              { speaker: "B", tc: "什麼面額？", py: "Shénme miàn'é?", en: "What denominations would you like?", ja: "どの紙幣（額面）をご希望ですか？" },
+              {
+                speaker: "A",
+                tcTemplate: "{slot}",
+                pyTemplate: "{slot}",
+                enTemplate: "{slot}",
+                jaTemplate: "{slot}",
+                slotLabel: "Bill Preference / 紙幣の希望",
+                options: [
+                  { tc: "請給我2張1000元、2張500元、10張100元，其他都零錢。", py: "Qǐng gěi wǒ 2 zhāng 1000 yuán, 2 zhāng 500 yuán, 10 zhāng 100 yuán, qítā dōu língqián.", en: "2x 1000, 2x 500, 10x 100 bills, and the rest in coins.", ja: "1000元札2枚、500元札2枚、100元札10枚、残りは全部小銭でください。" },
+                  { tc: "全部都換成1000元的鈔票。", py: "Quánbù dōu huàn chéng 1000 yuán de chāopiào.", en: "Change all into 1000-dollar bills.", ja: "全部1000元札にしてください。" },
+                  { tc: "我想要小面額的鈔票。", py: "Wǒ xiǎng yào xiǎo miàn'é de chāopiào.", en: "I'd like small-denomination bills.", ja: "少額紙幣がほしいです。" }
+                ]
+              },
+              { speaker: "B", tc: "請在換匯單上簽名。", py: "Qǐng zài huàn huì dān shàng qiānmíng.", en: "Please sign on the exchange form.", ja: "両替申込書にサインをお願いします。" }
+            ]
+          },
+          {
+            title: "Dialogue 2: Breaking a 1000 NTD Bill / 友人やお店での両替・くずし",
+            context: "Asking a friend or shopkeeper to break a 1000 NTD bill into smaller bills or coins.",
+            lines: [
+              { speaker: "A", tc: "我可以跟你換錢嗎？", py: "Wǒ kéyǐ gēn nǐ huànqián ma?", en: "Can I exchange money with you?", ja: "お金を両替してもらえますか？" },
+              { speaker: "A", tc: "我想把這張1000元換開。", py: "Wǒ xiǎng bǎ zhè zhāng 1000 yuán huàn kāi.", en: "I'd like to break this 1000-dollar bill.", ja: "この1000元札をくずしたいんです。" },
+              { speaker: "A", tc: "我想要換成零錢。", py: "Wǒ xiǎng yào huàn chéng língqián.", en: "I want to change it into coins/small change.", ja: "小銭に替えたいです。" }
+            ]
+          }
+        ],
+        pronunciationTips: [
+          { hard: "換成新台幣 (huàn chéng xīn táibì)", easy: "換台幣 (huàn Táibì)", note: "日常会話では「新」を省いて「換台幣（台湾ドルに両替する）」と言う方が自然で短く発音できます。" }
+        ],
+        vocabNotes: [
+          { tc: "匯率 / 手續費", py: "Huìlǜ / Shǒuxù fèi", en: "Exchange rate / Handling fee", ja: "為替レート／手数料" },
+          { tc: "零錢 / 鈔票", py: "Língqián / Chāopiào", en: "Coins (small change) / Banknotes", ja: "小銭／紙幣" },
+          { tc: "把這張1000元換開", py: "Bǎ zhè zhāng 1000 yuán huàn kāi", en: "Break this 1000 NTD bill", ja: "この1000元札をくずす" }
+        ]
+      },
+      {
+        id: 11,
+        enTitle: "Making Friends",
+        title: "友達作り",
+        tcTitle: "認識朋友",
+        icon: "🤝",
+        enDesc: "Sharing seats, offering drinks/food, taking photos together, exchanging LINE/IG, and meetups.",
+        desc: "相席や自己紹介、飲み物の誘い、記念写真、LINE/IG交換、次の約束の取り付け。",
+        dialogues: [
+          {
+            title: "Dialogue 1: Meeting & Getting to Know Each Other / 初めての対面・自己紹介",
+            context: "Asking to sit together and sharing why you are in Taiwan.",
+            lines: [
+              { speaker: "A", tc: "我可以坐這裡嗎？", py: "Wǒ kéyǐ zuò zhèlǐ ma?", en: "May I sit here?", ja: "ここに座ってもいいですか？" },
+              { speaker: "B", tc: "你先請！很高興見到你。", py: "Nǐ xiān qǐng! Hěn gāoxìng jiàn dào nǐ.", en: "After you! Nice to see you.", ja: "お先にどうぞ！お会いできて嬉しいです。" },
+              { speaker: "A", tc: "很高興認識你。", py: "Hěn gāoxìng rènshí nǐ.", en: "Nice to meet you.", ja: "お知り合いになれて嬉しいです。" },
+              {
+                speaker: "A",
+                tcTemplate: "{slot}。",
+                pyTemplate: "{slot}.",
+                enTemplate: "{slot}.",
+                jaTemplate: "{slot}。",
+                slotLabel: "Purpose of Stay / 滞在の目的",
+                options: [
+                  { tc: "我來這裡工作", py: "Wǒ lái zhèlǐ gōngzuò", en: "I came here to work", ja: "仕事でこちらに来ました" },
+                  { tc: "我來這裡渡假", py: "Wǒ lái zhèlǐ dù jià", en: "I came here on vacation", ja: "休暇でこちらに来ました" }
+                ]
+              }
+            ]
+          },
+          {
+            title: "Dialogue 2: Offering Drinks/Food & Social Media / 誘い方・SNS交換・次の約束",
+            context: "Inviting for food/drinks, taking a selfie, adding LINE/Instagram, and planning the next meetup.",
+            lines: [
+              { speaker: "B", tc: "要不要喝點什麼？", py: "Yào búyào hē diǎn shénme?", en: "Would you like something to drink?", ja: "何か飲みませんか？" },
+              { speaker: "B", tc: "要不要吃點什麼？", py: "Yào búyào chī diǎn shénme?", en: "Would you like something to eat?", ja: "何か食べませんか？" },
+              {
+                speaker: "A",
+                tcTemplate: "{slot}。",
+                pyTemplate: "{slot}.",
+                enTemplate: "{slot}.",
+                jaTemplate: "{slot}。",
+                slotLabel: "Accepting or Declining / 返答",
+                options: [
+                  { tc: "我很樂意", py: "Wǒ hěn lèyì", en: "I'd love to / Gladly", ja: "ぜひ（喜んで）" },
+                  { tc: "先不了", py: "Xiān bù le", en: "Not right now, thanks", ja: "今は結構です" }
+                ]
+              },
+              { speaker: "A", tc: "一起拍照吧！", py: "Yìqǐ pāizhào ba!", en: "Let's take a photo together!", ja: "一緒に写真を撮りましょう！" },
+              {
+                speaker: "A",
+                tcTemplate: "我可以加你的「{slot}」嗎？",
+                pyTemplate: "Wǒ kéyǐ jiā nǐ de '{slot}' ma?",
+                enTemplate: "Can I add your '{slot}'?",
+                jaTemplate: "あなたの「{slot}」を追加してもいいですか？",
+                slotLabel: "Contact App / 連絡先・SNS",
+                options: [
+                  { tc: "LINE", py: "line", en: "LINE", ja: "LINE" },
+                  { tc: "Instagram", py: "Instagram / IG", en: "Instagram", ja: "Instagram" },
+                  { tc: "facebook", py: "facebook", en: "Facebook", ja: "Facebook" },
+                  { tc: "電話", py: "diànhuà", en: "phone number", ja: "電話番号" },
+                  { tc: "kakaotalk", py: "kakaotalk", en: "KakaoTalk", ja: "KakaoTalk" }
+                ]
+              },
+              { speaker: "B", tc: "我們明天可以見面嗎？", py: "Wǒmen míngtiān kéyǐ jiànmiàn ma?", en: "Can we meet tomorrow?", ja: "明日も会えるかな？" },
+              { speaker: "A", tc: "看你方便。", py: "Kàn nǐ fāngbiàn.", en: "Whenever is convenient for you.", ja: "あなたの都合に合わせるよ。" },
+              { speaker: "A", tc: "幾點碰面？", py: "Jí diǎn pèngmiàn?", en: "What time shall we meet?", ja: "何時に会う？" },
+              { speaker: "A", tc: "在哪裡碰面？", py: "Zài nálǐ pèngmiàn?", en: "Where shall we meet?", ja: "どこで会う？" },
+              { speaker: "B", tc: "下次見！", py: "Xià cì jiàn!", en: "See you next time!", ja: "また次回！" }
+            ]
+          }
+        ],
+        pronunciationTips: [
+          { hard: "認識你 (rènshí nǐ)", easy: "見到你 (jiàndào nǐ)", note: "「認（rèn）」「識（shí）」は両方そり舌音です。「很高興見到你（お会いできて嬉しいです）」ならそり舌音ゼロで発音できます！" }
+        ],
+        vocabNotes: [
+          { tc: "我很樂意。", py: "Wǒ hěn lèyì.", en: "I'd love to.", ja: "ぜひ（喜んで）。" },
+          { tc: "先不了。", py: "Xiān bù le.", en: "Not right now.", ja: "今は結構です。" },
+          { tc: "看你方便。", py: "Kàn nǐ fāngbiàn.", en: "Up to your schedule / Whenever works for you.", ja: "あなたの都合に合わせます。" },
+          { tc: "幾點碰面？ / 在哪裡碰面？", py: "Jí diǎn pèngmiàn? / Zài nálǐ pèngmiàn?", en: "What time / Where shall we meet?", ja: "何時に会う？／どこで会う？" }
+        ]
+      },
+      {
+        id: 12,
+        enTitle: "Hospital & Post Office",
+        title: "病院・郵便局",
+        tcTitle: "看病及郵寄",
+        icon: "🏥",
+        enDesc: "Describing medical symptoms, drug allergies, and asking international shipping postage.",
+        desc: "病院での症状説明、薬アレルギーの確認、郵便局での海外発送料金の確認。",
+        dialogues: [
+          {
+            title: "Dialogue 1: Clinic Visit & Symptoms / 病院での診察（症状・アレルギーの確認）",
+            context: "Telling a doctor your symptoms and confirming whether you have drug allergies.",
+            lines: [
+              { speaker: "B", tc: "你哪裡不舒服？", py: "Nǐ nálǐ bú shūfú?", en: "Where do you feel unwell / what's bothering you?", ja: "どこが具合が悪いですか？" },
+              {
+                speaker: "A",
+                tcTemplate: "{slot}。",
+                pyTemplate: "{slot}.",
+                enTemplate: "{slot}.",
+                jaTemplate: "{slot}。",
+                slotLabel: "Medical Symptoms / 症状12パターン",
+                options: [
+                  { tc: "我發燒了", py: "Wǒ fāshāole", en: "I have a fever", ja: "熱があります" },
+                  { tc: "我頭痛", py: "Wǒ tóutòng", en: "I have a headache", ja: "頭が痛いです" },
+                  { tc: "我喉嚨痛", py: "Wǒ hóulóng tòng", en: "I have a sore throat", ja: "喉が痛いです" },
+                  { tc: "我肚子痛", py: "Wǒ dùzi tòng", en: "I have a stomachache", ja: "お腹が痛いです" },
+                  { tc: "我牙齒痛", py: "Wǒ yáchǐ tòng", en: "I have a toothache", ja: "歯が痛いです" },
+                  { tc: "我流鼻涕", py: "Wǒ liú bítì", en: "I have a runny nose", ja: "鼻水が出ます" },
+                  { tc: "我覺得冷", py: "Wǒ juédé lěng", en: "I feel cold / have chills", ja: "寒気がします" },
+                  { tc: "我手扭到了", py: "Wǒ shǒu niǔ dàole", en: "I sprained my hand/wrist", ja: "手を捻挫しました" },
+                  { tc: "我腳扭到了", py: "Wǒ jiǎo niǔ dàole", en: "I sprained my ankle/foot", ja: "足を捻挫しました" },
+                  { tc: "我昨天吐了", py: "Wǒ zuótiān tùle", en: "I threw up yesterday", ja: "昨日吐きました" },
+                  { tc: "我昨天拉肚子", py: "Wǒ zuótiān lādùzi", en: "I had diarrhea yesterday", ja: "昨日下痢をしました" },
+                  { tc: "我便秘", py: "Wǒ biànmì", en: "I'm constipated", ja: "便秘です" }
+                ]
+              },
+              { speaker: "B", tc: "你對藥物過敏嗎？", py: "Nǐ duì yàowù guòmǐn ma?", en: "Are you allergic to any medication?", ja: "薬のアレルギーはありますか？" },
+              { speaker: "A", tc: "沒有，我對藥物沒有過敏。", py: "Méiyǒu, wǒ duì yàowù méiyǒu guòmǐn.", en: "No, I have no drug allergies.", ja: "いいえ、薬のアレルギーはありません。" }
+            ]
+          },
+          {
+            title: "Dialogue 2: Post Office Shipping / 郵便局で海外発送",
+            context: "Asking international shipping postage rates to Japan and other countries.",
+            lines: [
+              {
+                speaker: "A",
+                tcTemplate: "請問寄到{slot}要多少錢？",
+                pyTemplate: "Qǐngwèn jì dào {slot} yào duōshǎo qián?",
+                enTemplate: "How much does it cost to mail this to {slot}?",
+                jaTemplate: "{slot}まで送るといくらですか？",
+                slotLabel: "Destination Country / 発送先の国",
+                options: [
+                  { tc: "日本", py: "Rìběn", en: "Japan", ja: "日本" },
+                  { tc: "韓國", py: "Hánguó", en: "South Korea", ja: "韓国" },
+                  { tc: "美國", py: "Měiguó", en: "the USA", ja: "アメリカ" },
+                  { tc: "德國", py: "Déguó", en: "Germany", ja: "ドイツ" },
+                  { tc: "英國", py: "Yīngguó", en: "the UK", ja: "イギリス" },
+                  { tc: "澳洲", py: "Àozhōu", en: "Australia", ja: "オーストラリア" }
+                ]
+              },
+              { speaker: "B", tc: "請先放上秤重，寄到日本大約三百元。", py: "Qǐng xiān fàng shàng chèngzhòng, jì dào Rìběn dàyuē sānbǎi yuán.", en: "Please put it on the scale first; to Japan is around 300 NTD.", ja: "まず秤に乗せてください、日本まではだいたい300元です。" }
+            ]
+          }
+        ],
+        pronunciationTips: [
+          { hard: "不舒服 (bù shūfú)", easy: "感冒了 (gǎnmào le)", note: "風邪症状の時は「我感冒了（風邪をひきました）」と言うと「舒(shū)」のそり舌音を避けられ、症状も一発で伝わります。" }
+        ],
+        vocabNotes: [
+          { tc: "你哪裡不舒服？", py: "Nǐ nálǐ bú shūfú?", en: "Where do you feel unwell?", ja: "どこが具合が悪いですか？" },
+          { tc: "你對藥物過敏嗎？", py: "Nǐ duì yàowù guòmǐn ma?", en: "Are you allergic to any medicine?", ja: "薬のアレルギーはありますか？" },
+          { tc: "請問寄到日本要多少錢？", py: "Qǐngwèn jì dào Rìběn yào duōshǎo qián?", en: "How much to ship to Japan?", ja: "日本まで送るといくらですか？" }
+        ]
+      },
+      {
+        id: 13,
+        enTitle: "Small Talk",
+        title: "スモールトーク",
+        tcTitle: "日常閒聊",
+        icon: "☕",
+        enDesc: "16 essential icebreakers: weather, wind/sun/rain, hobbies, weekends, daily life, and spicy food.",
+        desc: "会話のきっかけに使える16パターンの日常雑談（天気・風・日差し・趣味・休日・近況・辛いもの）。",
+        dialogues: [
+          {
+            title: "Dialogue 1: Weather & Climate Icebreakers / 天気・気温のあいさつ（パターン1〜6）",
+            context: "Starting a conversation with weather comments, including short Taiwanese reactions without '今天'.",
+            lines: [
+              {
+                speaker: "A",
+                tcTemplate: "{slot}！",
+                pyTemplate: "{slot}!",
+                enTemplate: "{slot}!",
+                jaTemplate: "{slot}！",
+                slotLabel: "Weather Icebreakers / 天気・気温フレーズ10選",
+                options: [
+                  { tc: "今天風好大喔", py: "Jīntiān fēng hǎo dà o", en: "It's so windy today!", ja: "今日は風が強いですね！" },
+                  { tc: "風好大", py: "Fēng hǎo dà", en: "So windy! (short reaction without 'today')", ja: "風すごっ！（強い！）（💡今天を省略）" },
+                  { tc: "風超大", py: "Fēng chāo dà", en: "Super windy! (Taiwanese slang 'chāo', easy tone)", ja: "風めっちゃ強い！（💡第3声なしで簡単・台湾定番）" },
+                  { tc: "今天風很大", py: "Jīntiān fēng hěn dà", en: "It's very windy today", ja: "今日風が強い（💡基本の「很」で言いやすい）" },
+                  { tc: "今天雨很大", py: "Jīntiān yǔ hěn dà", en: "It's raining heavily today", ja: "今日雨が多い／強い（💡「雨很大」でOK）" },
+                  { tc: "今天太陽很大", py: "Jīntiān tàiyáng hěn dà", en: "The sun is very strong today", ja: "今日日差しが強い（💡「太陽很大」が定番表現）" },
+                  { tc: "今天好冷喔", py: "Jīntiān hǎo lěng o", en: "It's so cold today!", ja: "今日は寒いですね！" },
+                  { tc: "今天好熱喔", py: "Jīntiān hǎo rè o", en: "It's so hot today!", ja: "今日は暑いですね！" },
+                  { tc: "今天天氣真好", py: "Jīntiān tiānqì zhēn hǎo", en: "The weather is really nice today!", ja: "今日は本当にいい天気ですね！" },
+                  { tc: "外面好像下雨了", py: "Wàimiàn hǎoxiàng xiàyǔ le", en: "It looks like it started raining outside", ja: "外は雨が降ってきたみたいです" }
+                ]
+              },
+              { speaker: "B", tc: "對啊！最近天氣變化很大，你要多穿一點喔。", py: "Duì a! Zuìjìn tiānqì biànhuà hěn dà, nǐ yào duō chuān yìdiǎn o.", en: "Right! The weather has been changing a lot lately, dress warmly!", ja: "そうだね！最近天気の変化が大きいから、暖かくしてね。" },
+              { speaker: "A", tc: "謝謝！台灣冬天也這麼冷嗎？", py: "Xièxie! Táiwān dōngtiān yě zhème lěng ma?", en: "Thanks! Is winter in Taiwan usually this cold too?", ja: "ありがとう！台湾の冬もこんなに寒いんですか？" },
+              { speaker: "B", tc: "風大的時候體感溫度會比較低。", py: "Fēng dà de shíhòu tǐgǎn wēndù huì bǐjiào dī.", en: "When it's windy, the wind chill makes it feel colder.", ja: "風が強い時は体感温度が低くなるんだよ。" }
+            ]
+          },
+          {
+            title: "Dialogue 2: Hobbies & Free Time / 趣味・休日の過ごし方（パターン7〜10）",
+            context: "Asking about hobbies (with easier pronunciation alternatives) and weekend routines.",
+            lines: [
+              {
+                speaker: "A",
+                tcTemplate: "{slot}？",
+                pyTemplate: "{slot}?",
+                enTemplate: "{slot}?",
+                jaTemplate: "{slot}？",
+                slotLabel: "Asking Hobbies / 趣味の聞き方（ü音回避あり）",
+                options: [
+                  { tc: "你放假喜歡做什麼", py: "Nǐ fàngjià xǐhuān zuò shénme", en: "What do you like doing on days off? (easier)", ja: "休みの日は何をするのが好きですか？（💡興趣のü音回避）" },
+                  { tc: "你平常有什麼興趣", py: "Nǐ píngcháng yǒu shénme xìngqù", en: "What are your hobbies usually?", ja: "普段どんな趣味がありますか？" }
+                ]
+              },
+              {
+                speaker: "B",
+                tcTemplate: "我喜歡{slot}，你呢？",
+                pyTemplate: "Wǒ xǐhuān {slot}, nǐ ne?",
+                enTemplate: "I like {slot}, how about you?",
+                jaTemplate: "私は{slot}が好きです、あなたは？",
+                slotLabel: "Hobbies / 趣味のバリエーション",
+                options: [
+                  { tc: "旅遊和拍照", py: "lǚyóu hé pāizhào", en: "traveling and taking photos", ja: "旅行と写真撮影" },
+                  { tc: "看電影和追劇", py: "kàn diànyǐng hé zhuījù", en: "watching movies and binge-watching dramas", ja: "映画鑑賞とドラマ鑑賞（追劇）" },
+                  { tc: "去咖啡廳看書", py: "qù kāfēitīng kànshū", en: "going to cafes to read", ja: "カフェに行って読書すること" },
+                  { tc: "爬山和運動", py: "páshān hé yùndòng", en: "hiking and exercising", ja: "登山と運動" }
+                ]
+              },
+              { speaker: "A", tc: "我喜歡學語言，也喜歡吃美食！", py: "Wǒ xǐhuān xué yǔyán, yě xǐhuān chī měishí!", en: "I like learning languages and eating good food!", ja: "語学の勉強と美味しいものを食べるのが好きです！" },
+              { speaker: "A", tc: "你放假的時候通常做什麼？", py: "Nǐ fàngjià de shíhòu tōngcháng zuò shénme?", en: "What do you usually do when you have days off?", ja: "休みの日はいつも何をしていますか？" }
+            ]
+          },
+          {
+            title: "Dialogue 3: Catching Up & Daily Life / 近況・忙しさの雑談（パターン11〜13）",
+            context: "Checking in on how busy your partner has been lately.",
+            lines: [
+              { speaker: "A", tc: "你最近忙嗎？", py: "Nǐ zuìjìn máng ma?", en: "Have you been busy lately?", ja: "最近忙しいですか？" },
+              {
+                speaker: "B",
+                tcTemplate: "{slot}。",
+                pyTemplate: "{slot}.",
+                enTemplate: "{slot}.",
+                jaTemplate: "{slot}。",
+                slotLabel: "Recent Status / 近況の返答",
+                options: [
+                  { tc: "最近工作有點忙", py: "Zuìjìn gōngzuò yǒudiǎn máng", en: "Work has been a bit busy lately", ja: "最近仕事が少し忙しいです" },
+                  { tc: "還好，跟平常一樣", py: "Hái hǎo, gēn píngcháng yíyàng", en: "Not bad, same as usual", ja: "まあまあ、いつも通りです" },
+                  { tc: "有點累，但是很充實", py: "Yǒudiǎn lèi, dànshì hěn chōngshí", en: "A little tired, but very fulfilling", ja: "少し疲れますが、とても充実しています" }
+                ]
+              },
+              { speaker: "A", tc: "不要太累喔，要記得休息！", py: "Búyào tài lèi o, yào jìde xiūxí!", en: "Don't work yourself too hard, remember to rest!", ja: "無理しすぎないで、ちゃんと休んでね！" }
+            ]
+          },
+          {
+            title: "Dialogue 4: Food Preferences & Weekend Plans / 食の好み・週末の予定（パターン14〜16）",
+            context: "Asking about spicy food tolerance (very common in Taiwan!) and weekend plans.",
+            lines: [
+              { speaker: "B", tc: "你敢吃辣嗎？", py: "Nǐ gǎn chī là ma?", en: "Can you handle spicy food?", ja: "辛いものは食べられますか？" },
+              {
+                speaker: "A",
+                tcTemplate: "{slot}。",
+                pyTemplate: "{slot}.",
+                enTemplate: "{slot}.",
+                jaTemplate: "{slot}。",
+                slotLabel: "Spice Tolerance / 辛さの好み",
+                options: [
+                  { tc: "我只敢吃微辣", py: "Wǒ zhǐ gǎn chī wéilà", en: "I can only eat mild spicy", ja: "ピリ辛（微辣）だけ食べられます" },
+                  { tc: "我很喜歡吃辣", py: "Wǒ hěn xǐhuān chī là", en: "I really love spicy food", ja: "辛いものが大好きです" },
+                  { tc: "我完全不敢吃辣", py: "Wǒ wánquán bù gǎn chī là", en: "I can't eat spicy food at all", ja: "辛いものは全く食べられません" }
+                ]
+              },
+              { speaker: "A", tc: "你這個週末有什麼計畫嗎？", py: "Nǐ zhège zhōumò yǒu shénme jìhuà ma?", en: "Do you have any plans for this weekend?", ja: "今週末は何か予定がありますか？" },
+              { speaker: "B", tc: "還沒決定，我們可以一起去逛夜市！", py: "Hái méi juédìng, wǒmen kěyǐ yìqǐ qù guàng yèshì!", en: "Not decided yet, we could go stroll through a night market together!", ja: "まだ決めてないよ、一緒に夜市をぶらぶらしようか！" }
+            ]
+          }
+        ],
+        pronunciationTips: [
+          { hard: "今天風好大喔 (Jīntiān fēng hǎo dà o)", easy: "風好大 (Fēng hǎo dà) / 風超大 (Fēng chāo dà)", note: "外に出た瞬間や相槌なら主語の「今天」を省略できます！特に「風超大！（ㄈㄥ ㄔㄠ ㄉㄚˋ！／風めっちゃ強い！）」は台湾の日常会話で超頻出の「超（chāo＝第1声）」を使うため、第3声なしでスッと発音できます。" },
+          { hard: "風刮得很大 / 陽光很強烈", easy: "今天風很大 / 今天雨很大 / 今天太陽很大", note: "難しい動詞や書き言葉を使わず、「主語（風・雨・太陽）＋很大」の形だけで、風が強い・雨が強い・日差しが強いを全部自然かつ簡単に表現できます！" },
+          { hard: "興趣 (xìngqù)", easy: "喜歡做什麼 (xǐhuān zuò shénme)", note: "「趣（qù）」はü音なので、「你放假喜歡做什麼？（休みの日は何をするのが好き？）」と言い換えるとそり舌音・ü音なしで自然に会話が広がります。" },
+          { hard: "追劇 (zhuījù)", easy: "看電視劇 (kàn diànshìjù)", note: "「追（zhuī）」はそり舌音、「劇（jù）」はü音です。「看電影（映画を見る）」や「看YouTube」にすると発音がとてもラクです。" }
+        ],
+        vocabNotes: [
+          { tc: "風好大！ / 風超大！", py: "Fēng hǎo dà! / Fēng chāo dà!", en: "So windy! / Super windy!", ja: "風すごっ！／風めっちゃ強い！（今天を省略した短いリアクション）" },
+          { tc: "今天風很大 / 今天雨很大 / 今天太陽很大", py: "Jīntiān fēng hěn dà / yǔ hěn dà / tàiyáng hěn dà", en: "Very windy / heavy rain / strong sun today", ja: "今日風が強い／今日雨が多い／今日日差しが強い" },
+          { tc: "今天好冷喔！ / 今天好熱喔！", py: "Jīntiān hǎo lěng o! / Jīntiān hǎo rè o!", en: "It's so cold / hot today!", ja: "今日は寒いですね！／今日は暑いですね！" },
+          { tc: "你平常有什麼興趣？", py: "Nǐ píngcháng yǒu shénme xìngqù?", en: "What are your hobbies?", ja: "普段どんな趣味がありますか？" },
+          { tc: "你最近忙嗎？", py: "Nǐ zuìjìn máng ma?", en: "Have you been busy lately?", ja: "最近忙しいですか？" },
+          { tc: "你敢吃辣嗎？", py: "Nǐ gǎn chī là ma?", en: "Can you eat spicy food?", ja: "辛いものは食べられますか？" }
+        ]
+      },
+      {
+        id: 14,
+        enTitle: "Convenience Store, Supermarket & Bakery",
+        title: "コンビニ・スーパー・パン屋",
+        tcTitle: "超商・超市・麵包店",
+        icon: "🏪",
+        enDesc: "Bags, microwaving, membership, contactless payment, receipt barcodes, sugar/ice levels, and bakery price tags.",
+        desc: "レジ袋・温め・会員確認、タッチ決済、レシート（載具）、砂糖・氷調整、パン屋の値札シール＆お会計。",
+        dialogues: [
+          {
+            title: "Dialogue 1: The Big 3 Cashier Questions / レジでの定番3点セット（袋・温め・会員）",
+            context: "The 3 rapid questions cashiers ask at 7-Eleven, FamilyMart, and PX Mart in Taiwan.",
+            lines: [
+              { speaker: "B", tc: "你好，需要袋子嗎？", py: "Nǐ hǎo, xūyào dàizi ma?", en: "Hello, do you need a bag?", ja: "こんにちは、袋はいりますか？" },
+              {
+                speaker: "A",
+                tcTemplate: "{slot}。",
+                pyTemplate: "{slot}.",
+                enTemplate: "{slot}.",
+                jaTemplate: "{slot}。",
+                slotLabel: "Bag Response / レジ袋の返答",
+                options: [
+                  { tc: "不用，我有帶袋子", py: "Búyòng, wǒ yǒu dài dàizi", en: "No thanks, I brought my own bag", ja: "いいえ、マイバッグを持っています" },
+                  { tc: "要，請給我一個小袋子", py: "Yào, qǐng gěi wǒ yí gè xiǎo dàizi", en: "Yes, please give me a small bag", ja: "はい、小さい袋を1枚ください" }
+                ]
+              },
+              { speaker: "B", tc: "這個需要微波嗎？", py: "Zhège xūyào wéibō ma?", en: "Do you need this microwaved?", ja: "こちらはレンジで温めますか？" },
+              {
+                speaker: "A",
+                tcTemplate: "{slot}。",
+                pyTemplate: "{slot}.",
+                enTemplate: "{slot}.",
+                jaTemplate: "{slot}。",
+                slotLabel: "Microwave Response / 温めの返答",
+                options: [
+                  { tc: "好，麻煩幫我微波", py: "Hǎo, máfan bāng wǒ wéibō", en: "Yes, please microwave it for me", ja: "はい、温めをお願いします" },
+                  { tc: "不用，謝謝", py: "Búyòng, xièxie", en: "No need, thank you", ja: "大丈夫です、ありがとうございます" }
+                ]
+              },
+              { speaker: "B", tc: "請問有會員嗎？", py: "Qǐngwèn yǒu huìyuán ma?", en: "Do you have a membership?", ja: "会員（ポイントカード）はありますか？" },
+              {
+                speaker: "A",
+                tcTemplate: "{slot}。",
+                pyTemplate: "{slot}.",
+                enTemplate: "{slot}.",
+                jaTemplate: "{slot}。",
+                slotLabel: "Membership Response / 会員の返答",
+                options: [
+                  { tc: "沒有，謝謝", py: "Méiyǒu, xièxie", en: "No, thank you", ja: "ありません、ありがとう" },
+                  { tc: "有，我報電話號碼", py: "Yǒu, wǒ bào diànhuà hàomǎ", en: "Yes, let me tell you my phone number", ja: "はい、電話番号を伝えます" }
+                ]
+              }
+            ]
+          },
+          {
+            title: "Dialogue 2: Payment, Tap-to-Pay & Receipt / お会計・支払い・レシート（發票）",
+            context: "Paying with EasyCard, LINE Pay, or cash, and handling Taiwan's electronic receipt (載具).",
+            lines: [
+              { speaker: "B", tc: "一共一百二十五元。", py: "Yígòng yìbǎi èrshíwǔ yuán.", en: "That's 125 NTD in total.", ja: "全部で125元です。" },
+              {
+                speaker: "A",
+                tcTemplate: "我用{slot}付款。",
+                pyTemplate: "Wǒ yòng {slot} fùkuǎn.",
+                enTemplate: "I'll pay with {slot}.",
+                jaTemplate: "{slot}で支払います。",
+                slotLabel: "Payment Method / 支払い方法",
+                options: [
+                  { tc: "悠遊卡", py: "Yōuyóukǎ", en: "EasyCard", ja: "悠遊カード（交通系IC）" },
+                  { tc: "LINE Pay", py: "LINE Pay", en: "LINE Pay", ja: "LINE Pay" },
+                  { tc: "信用卡", py: "xìnyòngkǎ", en: "credit card", ja: "クレジットカード" },
+                  { tc: "現金", py: "xiànjīn", en: "cash", ja: "現金" }
+                ]
+              },
+              {
+                speaker: "B",
+                tcTemplate: "{slot}",
+                pyTemplate: "{slot}",
+                enTemplate: "{slot}",
+                jaTemplate: "{slot}",
+                slotLabel: "Tap Card Instruction / タッチ決済の案内",
+                options: [
+                  { tc: "請感應這邊。", py: "Qǐng gǎnyìng zhè biān.", en: "Please tap here.", ja: "こちらにタッチしてください。" },
+                  { tc: "請把卡片放在這邊感應。", py: "Qǐng bǎ kǎpiàn fàng zài zhè biān gǎnyìng.", en: "Please place your card here to tap.", ja: "カードをこちらに置いてタッチしてください。" }
+                ]
+              },
+              { speaker: "B", tc: "發票存載具嗎？", py: "Fāpiào cún zàijù ma?", en: "Save the receipt to your mobile barcode (載具)?", ja: "レシートはスマホのバーコード（載具）に保存しますか？" },
+              {
+                speaker: "A",
+                tcTemplate: "{slot}。",
+                pyTemplate: "{slot}.",
+                enTemplate: "{slot}.",
+                jaTemplate: "{slot}。",
+                slotLabel: "Receipt Response / レシートの返答",
+                options: [
+                  { tc: "好，刷載具", py: "Hǎo, shuā zàijù", en: "Yes, scan my barcode please", ja: "はい、バーコードを読み取ってください" },
+                  { tc: "不用，印出來就好", py: "Búyòng, yìn chūlái jiù hǎo", en: "No, just print it out please", ja: "いいえ、紙で印刷してください" }
+                ]
+              }
+            ]
+          },
+          {
+            title: "Dialogue 3: Convenience Store Coffee & Drink Customization / コーヒー・ドリンク注文（甘さ・氷の量調整）",
+            context: "Ordering City Cafe / Let's Café or bubble tea with detailed sugar (甜度) and ice (冰塊) levels.",
+            lines: [
+              {
+                speaker: "A",
+                tcTemplate: "你好，我要一杯{slot}。",
+                pyTemplate: "Nǐ hǎo, wǒ yào yì bēi {slot}.",
+                enTemplate: "Hello, I'd like a cup of {slot}.",
+                jaTemplate: "こんにちは、{slot}を1杯ください。",
+                slotLabel: "Drinks / コンビニ・スタンドドリンク",
+                options: [
+                  { tc: "冰美式咖啡", py: "bīng měishì kāfēi", en: "iced Americano", ja: "アイスアメリカーノ" },
+                  { tc: "熱拿鐵", py: "rè nátiě", en: "hot latte", ja: "ホットラテ" },
+                  { tc: "冰拿鐵", py: "bīng nátiě", en: "iced latte", ja: "アイスラテ" },
+                  { tc: "珍珠奶茶", py: "zhēnzhū nǎichá", en: "bubble milk tea", ja: "タピオカミルクティー" }
+                ]
+              },
+              { speaker: "B", tc: "請問甜度冰塊怎麼調整？", py: "Qǐngwèn tiándù bīngkuài zěnme tiáozhěng?", en: "How would you like your sugar and ice level?", ja: "甘さと氷はどう調整しますか？" },
+              {
+                speaker: "A",
+                tcTemplate: "甜度要{slot}。",
+                pyTemplate: "Tiándù yào {slot}.",
+                enTemplate: "For sugar level, I'd like {slot}.",
+                jaTemplate: "砂糖の量は{slot}で。",
+                slotLabel: "Sugar Level / 砂糖の量（100%フル → 0%完全なし）",
+                options: [
+                  { tc: "正常糖", py: "zhèngchángtáng", en: "100% regular sugar (full)", ja: "正常糖（100%・フル／ぜんつぁんたん）" },
+                  { tc: "少糖", py: "shǎotáng", en: "70% sugar (slightly less)", ja: "少糖（70%・少し控えめ／さおたん）" },
+                  { tc: "半糖", py: "bàntáng", en: "50% sugar (half sweet)", ja: "半糖（50%・半分／ばんたん）" },
+                  { tc: "微糖", py: "wéitáng", en: "30% sugar (less sweet)", ja: "微糖（30%・少なめ／うぇいたん）" },
+                  { tc: "一分糖", py: "yìfēntáng", en: "10% sugar (hint of sweet)", ja: "一分糖（10%・ほんの少し／いーふぇんたん）" },
+                  { tc: "無糖", py: "wútáng", en: "0% sugar (completely unsweetened)", ja: "無糖（0%・完全なし／うーたん）" }
+                ]
+              },
+              {
+                speaker: "A",
+                tcTemplate: "冰塊要{slot}，謝謝。",
+                pyTemplate: "Bīngkuài yào {slot}, xièxie.",
+                enTemplate: "And for ice, {slot}, thank you.",
+                jaTemplate: "氷の量は{slot}でお願いします。",
+                slotLabel: "Ice Level / 氷の量（100%フル → 0%完全なし）",
+                options: [
+                  { tc: "正常冰", py: "zhèngchángbīng", en: "100% regular ice (full)", ja: "正常冰（100%・フル／ぜんつぁんびん）" },
+                  { tc: "少冰", py: "shǎobīng", en: "70% less ice", ja: "少冰（70%・氷少なめ／さおびん）" },
+                  { tc: "微冰", py: "wéibīng", en: "30% light ice", ja: "微冰（30%・氷ほんの少し／うぇいびん）" },
+                  { tc: "去冰", py: "qùbīng", en: "0% no ice (chilled)", ja: "去冰（0%・氷なし／ちゅーびん）" },
+                  { tc: "完全去冰", py: "wánquán qùbīng", en: "0% completely ice-free", ja: "完全去冰（0%・完全氷なし／わんちゅえん ちゅーびん）" },
+                  { tc: "不要冰塊", py: "búyào bīngkuài", en: "0% no ice cubes (easier ü-avoidance)", ja: "不要冰塊（0%・氷なし／💡qùのü音回避）" }
+                ]
+              },
+              {
+                speaker: "A",
+                tcTemplate: "{slot}，謝謝。",
+                pyTemplate: "{slot}, xièxie.",
+                enTemplate: "{slot}, thank you. (Quick combo phrase)",
+                jaTemplate: "（まとめて注文）{slot}、ありがとうございます。",
+                slotLabel: "Quick Combos / まとめて言う定番セット（フル → 完全なし）",
+                options: [
+                  { tc: "正常糖正常冰", py: "Zhèngchángtáng zhèngchángbīng", en: "100% sugar, 100% ice (full)", ja: "正常糖・正常冰（100%フル／ぜんつぁんたん ぜんつぁんびん）" },
+                  { tc: "少糖少冰", py: "Shǎotáng shǎobīng", en: "70% sugar, 70% ice", ja: "少糖・少冰（70%控えめ／さおたん さおびん）" },
+                  { tc: "半糖微冰", py: "Bàntáng wéibīng", en: "50% sugar, 30% ice", ja: "半糖・微冰（50%・30%／ばんたん うぇいびん）" },
+                  { tc: "微糖少冰", py: "Wéitáng shǎobīng", en: "30% sugar, 70% ice", ja: "微糖・少冰（30%・70%／うぇいたん さおびん）" },
+                  { tc: "無糖去冰", py: "Wútáng qùbīng", en: "0% sugar, 0% ice", ja: "無糖・去冰（0%なし／うーたん ちゅーびん）" },
+                  { tc: "無糖完全去冰", py: "Wútáng wánquán qùbīng", en: "0% sugar, completely 0% ice", ja: "無糖・完全去冰（完全なし／うーたん わんちゅえん ちゅーびん）" },
+                  { tc: "無糖、不要冰塊", py: "Wútáng, búyào bīngkuài", en: "0% sugar, no ice cubes (easier)", ja: "無糖・氷なし（完全なし／💡ü音回避で確実）" }
+                ]
+              },
+              { speaker: "B", tc: "請問需要筷子或吸管嗎？", py: "Qǐngwèn xūyào kuàizi huò xīguǎn ma?", en: "Do you need chopsticks or a straw?", ja: "お箸やストローはいりますか？" },
+              { speaker: "A", tc: "請給我一雙筷子，不用吸管。", py: "Qǐng gěi wǒ yì shuāng kuàizi, búyòng xīguǎn.", en: "Please give me a pair of chopsticks, no straw needed.", ja: "お箸を1膳ください、ストローはいりません。" }
+            ]
+          },
+          {
+            title: "Dialogue 4: Supermarket Aisles & EasyCard Top-Up / 売り場確認・チャージ",
+            context: "Finding aisles at PX Mart / Carrefour and topping up EasyCard at the register.",
+            lines: [
+              {
+                speaker: "A",
+                tcTemplate: "不好意思，請問{slot}在哪一區？",
+                pyTemplate: "Bù hǎoyìsi, qǐngwèn {slot} zài nǎ yì qū?",
+                enTemplate: "Excuse me, which section/aisle are {slot} in?",
+                jaTemplate: "すみません、{slot}はどのコーナーにありますか？",
+                slotLabel: "Grocery Section / 探している商品",
+                options: [
+                  { tc: "零食", py: "língshí", en: "snacks", ja: "お菓子" },
+                  { tc: "飲料", py: "yǐnliào", en: "beverages", ja: "飲み物" },
+                  { tc: "泡麵", py: "pàomiàn", en: "instant noodles", ja: "インスタントラーメン" },
+                  { tc: "生活用品", py: "shēnghuó yòngpǐn", en: "daily necessities", ja: "日用品" }
+                ]
+              },
+              { speaker: "B", tc: "在第三排那邊，現在有買一送一喔！", py: "Zài dì sān pái nàbiān, xiànzài yǒu mǎi yī sòng yī ō!", en: "In aisle 3 over there—it's buy 1 get 1 free right now!", ja: "3列目のあちらにあります、今なら1つ買うと1つ無料（買一送一）ですよ！" },
+              { speaker: "A", tc: "謝謝！另外，請問這裡可以幫悠遊卡加值嗎？", py: "Xièxie! Lìngwài, qǐngwèn zhèlǐ kěyǐ bāng Yōuyóukǎ jiāzhí ma?", en: "Thanks! Also, can I top up my EasyCard here?", ja: "ありがとうございます！それと、ここで悠遊カードにチャージできますか？" },
+              { speaker: "B", tc: "可以，請問要加值多少？", py: "Kěyǐ, qǐngwèn yào jiāzhí duōshǎo?", en: "Yes, how much would you like to add?", ja: "できますよ、いくらチャージしますか？" },
+              { speaker: "A", tc: "我要加值五百元。", py: "Wǒ yào jiāzhí wǔbǎi yuán.", en: "I'd like to top up 500 NTD.", ja: "500元チャージしたいです。" }
+            ]
+          },
+          {
+            title: "Dialogue 5: Hot Snacks, Tea Eggs & Time-Sale / おでん・茶葉蛋・御飯糰・割引確認",
+            context: "Buying iconic Taiwanese convenience store snacks (茶葉蛋, 御飯糰, 關東煮) and checking time-sale stickers.",
+            lines: [
+              {
+                speaker: "A",
+                tcTemplate: "我要{slot}。",
+                pyTemplate: "Wǒ yào {slot}.",
+                enTemplate: "I'd like {slot}.",
+                jaTemplate: "{slot}をください。",
+                slotLabel: "Convenience Store Snacks / レジ横グルメ・おにぎり",
+                options: [
+                  { tc: "一顆茶葉蛋", py: "yì kē cháyèdàn", en: "one tea egg (cháyèdàn)", ja: "茶葉蛋（台湾風煮卵・ちゃーいえだん）を1個" },
+                  { tc: "一個御飯糰", py: "yí gè yùfàntuán", en: "one rice ball / onigiri (yùfàntuán)", ja: "御飯糰（おにぎり・ゆーふぁんとわん）を1個" },
+                  { tc: "一支霜淇淋", py: "yì zhī shuāngqílín", en: "one soft-serve ice cream", ja: "ソフトクリームを1本" },
+                  { tc: "兩支關東煮", py: "liǎng zhī guāndōngzhǔ", en: "two skewers of oden", ja: "おでんを2本" }
+                ]
+              },
+              {
+                speaker: "A",
+                tcTemplate: "請問這個{slot}？",
+                pyTemplate: "Qǐngwèn zhège {slot}?",
+                enTemplate: "Excuse me, {slot}?",
+                jaTemplate: "すみません、これは{slot}？",
+                slotLabel: "Sale Check / 割引シール（i珍食・友善時光）確認",
+                options: [
+                  { tc: "有特價嗎", py: "yǒu tèjià ma", en: "is this on special sale? (easier)", ja: "特価（割引）になりますか？（💡dǎzhéのそり舌音回避）" },
+                  { tc: "有打折嗎", py: "yǒu dǎzhé ma", en: "is this discounted?", ja: "割引になりますか？" }
+                ]
+              },
+              { speaker: "B", tc: "有喔，現在有打七折！", py: "Yǒu o, xiànzài yǒu dǎ qī zhé!", en: "Yes! It's 30% off right now! ('打七折' = 70% of original price)", ja: "はい、今なら30%オフ（打七折＝7掛け）ですよ！" }
+            ]
+          },
+          {
+            title: "Dialogue 6: Parcel Pickup & Printing / ネット通販の荷物受取・コピー印刷",
+            context: "Picking up online shopping packages (取貨) and using the copy machine (ibon / FamiPort).",
+            lines: [
+              {
+                speaker: "A",
+                tcTemplate: "你好，{slot}。",
+                pyTemplate: "Nǐ hǎo, {slot}.",
+                enTemplate: "Hello, {slot}.",
+                jaTemplate: "こんにちは、{slot}。",
+                slotLabel: "Parcel Pickup / 荷物受取（ü音回避あり）",
+                options: [
+                  { tc: "我要拿包裹", py: "wǒ yào ná bāoguǒ", en: "I'm here to pick up a parcel (easier)", ja: "荷物を受け取りに来ました（💡qǔhuòのü音回避）" },
+                  { tc: "我要取貨", py: "wǒ yào qǔhuò", en: "I'm here for parcel pickup", ja: "荷物の受け取り（取貨）をお願いします" }
+                ]
+              },
+              { speaker: "B", tc: "請問手機後三碼跟姓氏？", py: "Qǐngwèn shǒujī hòu sān mǎ gēn xìngshì?", en: "What are the last 3 digits of your phone number and your last name?", ja: "携帯番号の下3桁と苗字をお願いします。" },
+              { speaker: "A", tc: "後三碼是123，我姓田中。", py: "Hòu sān mǎ shì yāo-èr-sān, wǒ xìng Tiánzhōng.", en: "The last 3 digits are 1-2-3, and my last name is Tanaka.", ja: "下3桁は123で、苗字は田中です。" },
+              { speaker: "A", tc: "另外，請問這裡可以影印嗎？", py: "Lìngwài, qǐngwèn zhèlǐ kěyǐ yǐngyìn ma?", en: "Also, can I make photocopies here?", ja: "それと、ここでコピーはできますか？" },
+              { speaker: "B", tc: "可以，機器在那邊。", py: "Kěyǐ, jīqì zài nàbiān.", en: "Yes, the machine is over there.", ja: "できますよ、機械はあちらにあります。" },
+              { speaker: "A", tc: "謝謝，辛苦了！", py: "Xièxie, xīnkǔ le!", en: "Thank you for your hard work! (Warm Taiwanese phrase)", ja: "ありがとうございます、お疲れさまです！" }
+            ]
+          },
+          {
+            title: "Dialogue 7: Bakery & Checkout / パン屋・ベーカリーコーナーでの値札シール＆お会計",
+            context: "Asking bakery staff to put price/barcode tags (標價) on bread trays and heading to checkout (結帳).",
+            lines: [
+              { speaker: "A", tc: "你好，請幫我標價。", py: "Nǐ hǎo, qǐng bāng wǒ biāojià.", en: "Hello, please put price tags (barcode stickers) on these for me.", ja: "こんにちは、値札（バーコードシール）を貼ってください。" },
+              { speaker: "B", tc: "好的，一共有三個麵包對嗎？", py: "Hǎo de, yígòng yǒu sān gè miànbāo duì ma?", en: "Sure, there are three breads in total, right?", ja: "かしこまりました、全部でパン3個でよろしいですか？" },
+              {
+                speaker: "A",
+                tcTemplate: "對，另外{slot}。",
+                pyTemplate: "Duì, lìngwài {slot}.",
+                enTemplate: "Yes, also {slot}.",
+                jaTemplate: "はい、それと{slot}。",
+                slotLabel: "Bakery Requests / パン屋での追加リクエスト",
+                options: [
+                  { tc: "我要結帳", py: "wǒ yào jiézhàng", en: "I'd like to check out (pay)", ja: "お会計をお願いします" },
+                  { tc: "請幫我切片", py: "qǐng bāng wǒ qiēpiàn", en: "please slice this bread for me", ja: "（食パンなどを）スライスしてください" },
+                  { tc: "請幫我分開裝", py: "qǐng bāng wǒ fēnkāi zhuāng", en: "please pack them separately", ja: "別々の袋に分けて入れてください" }
+                ]
+              },
+              { speaker: "A", tc: "謝謝，我要結帳。", py: "Xièxie, wǒ yào jiézhàng.", en: "Thank you, I'd like to pay now.", ja: "ありがとうございます、お会計をお願いします。" },
+              { speaker: "B", tc: "好的，一共一百一十元，請這邊感應。", py: "Hǎo de, yígòng yìbǎi yīshí yuán, qǐng zhè biān gǎnyìng.", en: "Sure, that's 110 NTD in total. Please tap here.", ja: "かしこまりました、全部で110元です。こちらにタッチしてください。" }
+            ]
+          }
+        ],
+        pronunciationTips: [
+          { hard: "去冰 (qùbīng)", easy: "不要冰塊 (búyào bīngkuài)", note: "「去（qù／ちゅー）」のü音が通じずに「微冰（少なめ）」と聞き間違えられることがよくあります。「不要冰塊（氷はいりません）」なら100%誤解なく伝わります！なお「正常（zhèngcháng／ぜんつぁん）」は「普通・標準（100%）」の意味です。" },
+          { hard: "少冰 / 少糖 (shǎobīng / shǎotáng)", easy: "微冰 / 微糖 (wéibīng / wéitáng)", note: "「少（shǎo／さお）」はそり舌音なので、舌を巻かずに発音できる「微（wéi／うぇい＝30%少なめ）」を使うと発音しやすく台湾でも一番人気です。" },
+          { hard: "我要結帳 (Wǒ yào jiézhàng)", easy: "我要買單 (Wǒ yào mǎidān)", note: "「帳（zhàng）」のそり舌音が苦手な場合、お店やカフェでは「我要買單（お会計お願いします）」と言うとそり舌音なしでスムーズに通じます。" },
+          { hard: "需要微波嗎？ (xūyào wéibō ma)", easy: "請幫我加熱 (qǐng bāng wǒ jiārè)", note: "お弁当を温めてほしい時は「請幫我加熱（温めてください）」でも自然に伝わります。" },
+          { hard: "我要取貨 (Wǒ yào qǔhuò)", easy: "我要拿包裹 (Wǒ yào ná bāoguǒ)", note: "「取（qǔ）」はü音なので、コンビニで通販の荷物を受け取る時は「拿包裹（荷物を受け取る）」と言うと一発で通じます。" },
+          { hard: "有打折嗎？ (Yǒu dǎzhé ma?)", easy: "有特價嗎？ (Yǒu tèjià ma?)", note: "「折（zhé）」のそり舌音を避け、「特價（セール価格）」に言い換えると発音しやすくクリアに伝わります。なお台湾の「打七折」は「70%の価格＝30%オフ」という意味なので要チェックです！" }
+        ],
+        vocabNotes: [
+          { tc: "請幫我標價。", py: "Qǐng bāng wǒ biāojià.", en: "Please put price tags on these.", ja: "値札（バーコードシール）を貼ってください。（パン屋・スーパー）" },
+          { tc: "我要結帳。", py: "Wǒ yào jiézhàng.", en: "I'd like to check out / pay.", ja: "お会計をお願いします。" },
+          { tc: "茶葉蛋 / 御飯糰", py: "cháyèdàn / yùfàntuán", en: "Tea egg / Rice ball (onigiri)", ja: "台湾風煮卵（ちゃーいえだん）／おにぎり（ゆーふぁんとわん）" },
+          { tc: "正常糖 (100%) → 少糖 (70%) → 半糖 (50%) → 微糖 (30%) → 無糖 (0%)", py: "zhèngchángtáng / shǎotáng / bàntáng / wéitáng / wútáng", en: "Sugar scale: 100% → 70% → 50% → 30% → 0%", ja: "砂糖の段階：100%フル → 70% → 50% → 30% → 0%完全なし" },
+          { tc: "正常冰 (100%) → 少冰 (70%) → 微冰 (30%) → 去冰 / 完全去冰 (0%)", py: "zhèngchángbīng / shǎobīng / wéibīng / qùbīng / wánquán qùbīng", en: "Ice scale: 100% → 70% → 30% → 0% (completely none)", ja: "氷の段階：100%フル → 70% → 30% → 0%完全なし" },
+          { tc: "需要袋子嗎？", py: "Xūyào dàizi ma?", en: "Do you need a bag?", ja: "レジ袋はいりますか？（超定番）" },
+          { tc: "需要微波嗎？", py: "Xūyào wéibō ma?", en: "Need it microwaved?", ja: "レンジで温めますか？（微波＝電子レンジ）" },
+          { tc: "有會員嗎？", py: "Yǒu huìyuán ma?", en: "Do you have a membership?", ja: "会員（ポイントカード）はありますか？" },
+          { tc: "請把卡片放在這邊感應。", py: "Qǐng bǎ kǎpiàn fàng zài zhè biān gǎnyìng.", en: "Please place your card here to tap.", ja: "カードをこちらに置いてタッチしてください。" },
+          { tc: "發票存載具嗎？", py: "Fāpiào cún zàijù ma?", en: "Save receipt to barcode?", ja: "レシートはスマホのバーコードに保存しますか？" },
+          { tc: "買一送一", py: "Mǎi yī sòng yī", en: "Buy 1 get 1 free", ja: "1つ買うと1つ無料（BOGOセール）" },
+          { tc: "悠遊卡加值", py: "Yōuyóukǎ jiāzhí", en: "EasyCard top-up", ja: "悠遊カード（交通系IC）のチャージ" }
+        ]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * アプリケーション状態管理（英語ベース＋華語/Pinyin/日本語の表示切替）
+     * =========================================================================
+     */
+    const state = {
+      currentChapterId: 1,
+      mode: 'dialogue', // 'dialogue' | 'quiz'
+      showTc: true,     // 台湾華語（繁体字）の表示ON/OFF
+      showPinyin: true, // ピンインの表示ON/OFF
+      showJa: true,     // 日本語訳の表示ON/OFF
+      maskMode: 'none', // 'none' | 'A' | 'B'
+      speechRate: 1.0,  // 1.0 (標準) | 0.75 (ゆっくり) | 1.2 (速め)
+      selectedVoiceURI: '', // ユーザーが選択した音声URI
+      selectedOptions: {}, // キー: `${chapterId}-${dialogueIdx}-${lineIdx}`, 値: optionIndex
+      completedChapters: new Set(),
+      quizState: {
+        questions: [],
+        currentIndex: 0,
+        score: 0,
+        answered: false,
+        selectedOptionIdx: null
+      }
+    };
+
+    // 保存された学習済み章のデータを復元
+    try {
+      const savedCompleted = JSON.parse(localStorage.getItem('huayu101_completed') || '[]');
+      if (Array.isArray(savedCompleted)) {
+        state.completedChapters = new Set(savedCompleted);
+      }
+    } catch (e) {}
+
+    /**
+     * =========================================================================
+     * 台湾華語（zh-TW）音声読み上げエンジン（Web Speech API）
+     * =========================================================================
+     */
+    let activeSpeakBtn = null;
+    let isPlayingSequence = false;
+
+    function toggleVoicePanel(panelId = 'desktopVoicePanel') {
+      const panel = document.getElementById(panelId);
+      if (!panel) return;
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        populateVoiceList();
+      }
+    }
+
+    function populateVoiceList() {
+      if (!('speechSynthesis' in window)) return;
+      const selects = document.querySelectorAll('.js-voice-select');
+      if (!selects.length) return;
+
+      const voices = window.speechSynthesis.getVoices();
+      const zhVoices = voices.filter(v => v.lang.toLowerCase().includes('zh') || v.lang.toLowerCase().includes('cmn'));
+      const currentVal = state.selectedVoiceURI;
+
+      selects.forEach(select => {
+        select.innerHTML = '<option value="">自動選択（台湾華語 zh-TW 優先）</option>';
+        zhVoices.forEach(v => {
+          const opt = document.createElement('option');
+          opt.value = v.voiceURI;
+          const regionLabel = v.lang.includes('TW') ? '🇹🇼 台湾' : (v.lang.includes('HK') ? '🇭🇰 香港' : '🇨🇳 中国');
+          opt.textContent = `${regionLabel} | ${v.name} (${v.lang})`;
+          if (v.voiceURI === currentVal) opt.selected = true;
+          select.appendChild(opt);
+        });
+      });
+    }
+
+    function changeSelectedVoice(uri) {
+      state.selectedVoiceURI = uri;
+      document.querySelectorAll('.js-voice-select').forEach(sel => {
+        sel.value = uri;
+      });
+      showToast('音声ボイスを変更しました', '🔊');
+    }
+
+    function testTaiwanVoice() {
+      speakText('你好，很高興認識你！');
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (activeSpeakBtn) {
+        activeSpeakBtn.classList.remove('speaking-active');
+        activeSpeakBtn = null;
+      }
+      isPlayingSequence = false;
+    }
+
+    function speakText(text, btnElement = null, onEndCallback = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast('お使いのブラウザは音声読み上げに対応していません', '⚠️');
+        return;
+      }
+
+      // すでに同じボタンが再生中なら停止
+      if (btnElement && btnElement === activeSpeakBtn) {
+        stopSpeech();
+        return;
+      }
+
+      const wasSpeaking = window.speechSynthesis.speaking || window.speechSynthesis.pending;
+      if (wasSpeaking) {
+        window.speechSynthesis.cancel();
+      }
+      if (activeSpeakBtn) {
+        activeSpeakBtn.classList.remove('speaking-active');
+      }
+
+      // 括弧内の補足説明（例：（複数人の場合：...））は読み上げから除外して自然に発音
+      const cleanText = text.replace(/（.*?）/g, '').replace(/\(.*?\)/g, '').trim();
+
+      const startUtterance = () => {
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        utterance.lang = 'zh-TW';
+        utterance.rate = state.speechRate;
+
+        // 利用可能な音声から選択済みボイス、または台湾華語(zh-TW)を優先選択
+        const voices = window.speechSynthesis.getVoices();
+        let targetVoice = null;
+        if (state.selectedVoiceURI) {
+          targetVoice = voices.find(v => v.voiceURI === state.selectedVoiceURI);
+        }
+        if (!targetVoice) {
+          targetVoice = voices.find(v => v.lang === 'zh-TW' || v.lang === 'zh_TW') ||
+                        voices.find(v => v.lang.startsWith('zh'));
+        }
+        if (targetVoice) {
+          utterance.voice = targetVoice;
+        }
+
+        if (btnElement) {
+          activeSpeakBtn = btnElement;
+          btnElement.classList.add('speaking-active');
+        }
+
+        utterance.onend = () => {
+          if (btnElement) {
+            btnElement.classList.remove('speaking-active');
+          }
+          if (activeSpeakBtn === btnElement) {
+            activeSpeakBtn = null;
+          }
+          if (onEndCallback) onEndCallback();
+        };
+
+        utterance.onerror = () => {
+          if (btnElement) {
+            btnElement.classList.remove('speaking-active');
+          }
+          activeSpeakBtn = null;
+        };
+
+        window.speechSynthesis.speak(utterance);
+      };
+
+      // cancel()直後の無音現象を防ぐため、再生中だった場合のみわずかに待機してから発話
+      if (wasSpeaking) {
+        setTimeout(startUtterance, 60);
+      } else {
+        startUtterance();
+      }
+    }
+
+    // 対話ブロック全体を連続再生する機能
+    function playDialogueSequence(dialogueIdx, sequenceBtn) {
+      if (isPlayingSequence) {
+        stopSpeech();
+        sequenceBtn.innerHTML = '▶ Play All / 連続再生';
+        return;
+      }
+
+      const chapter = chaptersData.find(c => c.id === state.currentChapterId);
+      const dialogue = chapter.dialogues[dialogueIdx];
+      if (!dialogue) return;
+
+      isPlayingSequence = true;
+      sequenceBtn.innerHTML = '⏹ Stop / 再生停止';
+
+      let idx = 0;
+      const playNext = () => {
+        if (!isPlayingSequence || idx >= dialogue.lines.length) {
+          isPlayingSequence = false;
+          sequenceBtn.innerHTML = '▶ Play All / 連続再生';
+          return;
+        }
+        const resolved = resolveLineText(chapter.id, dialogueIdx, idx, dialogue.lines[idx]);
+        const lineBtn = document.getElementById(`speak-btn-${dialogueIdx}-${idx}`);
+        idx++;
+        speakText(resolved.tc, lineBtn, () => {
+          setTimeout(playNext, 450);
+        });
+      };
+
+      playNext();
+    }
+
+    function cycleSpeechRate() {
+      const labels = document.querySelectorAll('.js-speed-label');
+      if (state.speechRate === 1.0) {
+        state.speechRate = 0.75;
+        labels.forEach(l => l.textContent = '速度: ゆっくり');
+        showToast('読み上げ速度を「ゆっくり (0.75x)」にしました', '🐢');
+      } else if (state.speechRate === 0.75) {
+        state.speechRate = 1.2;
+        labels.forEach(l => l.textContent = '速度: 速め');
+        showToast('読み上げ速度を「速め (1.2x)」にしました', '🐇');
+      } else {
+        state.speechRate = 1.0;
+        labels.forEach(l => l.textContent = '速度: 標準');
+        showToast('読み上げ速度を「標準 (1.0x)」にしました', '🔊');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * ユーティリティ（文字列解決・コピー・トースト通知）
+     * =========================================================================
+     */
+    function resolveLineText(chapterId, dIdx, lIdx, line) {
+      if (!line.options) {
+        return { tc: line.tc, py: line.py, en: line.en || '', ja: line.ja };
+      }
+      const key = `${chapterId}-${dIdx}-${lIdx}`;
+      const optIdx = state.selectedOptions[key] || 0;
+      const selected = line.options[optIdx] || line.options[0];
+
+      return {
+        tc: line.tcTemplate.replace('{slot}', selected.tc),
+        py: line.pyTemplate.replace('{slot}', selected.py),
+        en: (line.enTemplate || '{slot}').replace('{slot}', selected.en || selected.tc),
+        ja: line.jaTemplate.replace('{slot}', selected.ja),
+        selectedOption: selected,
+        selectedIdx: optIdx
+      };
+    }
+
+    function copyPhrase(tc, py, en, ja) {
+      const textToCopy = `${tc}\n(${py})\n${en}\n${ja}`;
+      const textarea = document.createElement('textarea');
+      textarea.value = textToCopy;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`チャット用にコピーしました: 「${tc}」`, '📋');
+      } catch (err) {
+        showToast('コピーに失敗しました', '⚠️');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimer = null;
+    function showToast(message, icon = '✅') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      document.getElementById('toastIcon').textContent = icon;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2600);
+    }
+
+    /**
+     * =========================================================================
+     * UIコントロール（設定切替・章移動・完了保存）
+     * =========================================================================
+     */
+    function toggleSetting(key) {
+      state[key] = !state[key];
+      const map = {
+        showTc: { btnClass: '.js-toggle-tc', statusClass: '.js-status-tc' },
+        showPinyin: { btnClass: '.js-toggle-pinyin', statusClass: '.js-status-pinyin' },
+        showJa: { btnClass: '.js-toggle-ja', statusClass: '.js-status-ja' }
+      };
+      const cfg = map[key];
+      if (!cfg) return;
+
+      const btns = document.querySelectorAll(cfg.btnClass);
+      const statuses = document.querySelectorAll(cfg.statusClass);
+
+      if (state[key]) {
+        btns.forEach(btn => {
+          btn.className = `${cfg.btnClass.slice(1)} px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 bg-jade-600 text-white border-jade-600 shadow-sm`;
+        });
+        statuses.forEach(status => {
+          status.textContent = 'ON';
+          status.className = `${cfg.statusClass.slice(1)} text-[10px] bg-white/20 px-1 rounded`;
+        });
+      } else {
+        btns.forEach(btn => {
+          btn.className = `${cfg.btnClass.slice(1)} px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 bg-white text-slate-600 border-slate-300 hover:bg-slate-50`;
+        });
+        statuses.forEach(status => {
+          status.textContent = 'OFF';
+          status.className = `${cfg.statusClass.slice(1)} text-[10px] bg-slate-200 text-slate-600 px-1 rounded`;
+        });
+      }
+      renderNavigation();
+      renderMainContent();
+      if (state.mode === 'quiz') {
+        renderQuiz();
+      }
+    }
+
+    function setMaskMode(mode) {
+      state.maskMode = mode;
+      ['none', 'A', 'B'].forEach(m => {
+        const btn = document.getElementById(`mask${m === 'none' ? 'None' : m}Btn`);
+        if (m === mode) {
+          btn.className = 'px-2.5 py-1.5 rounded-lg font-semibold bg-jade-600 text-white border border-jade-600 transition shadow-sm';
+        } else {
+          btn.className = 'px-2.5 py-1.5 rounded-lg font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition';
+        }
+      });
+      renderMainContent();
+    }
+
+    function selectSlotOption(chapterId, dIdx, lIdx, optIdx) {
+      const key = `${chapterId}-${dIdx}-${lIdx}`;
+      state.selectedOptions[key] = optIdx;
+      renderMainContent();
+
+      // 選択した単語を軽く読み上げて発音確認できるようにする
+      const chapter = chaptersData.find(c => c.id === chapterId);
+      const option = chapter.dialogues[dIdx].lines[lIdx].options[optIdx];
+      if (option) {
+        speakText(option.tc);
+      }
+    }
+
+    function selectChapter(id) {
+      stopSpeech();
+      state.currentChapterId = id;
+      if (state.mode === 'quiz') {
+        initQuizForChapter(id);
+      }
+      renderNavigation();
+      renderMainContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateChapter(delta) {
+      const nextId = state.currentChapterId + delta;
+      if (nextId >= 1 && nextId <= chaptersData.length) {
+        selectChapter(nextId);
+      }
+    }
+
+    function toggleChapterComplete() {
+      const id = state.currentChapterId;
+      if (state.completedChapters.has(id)) {
+        state.completedChapters.delete(id);
+        showToast('学習済みマークを解除しました', '↩️');
+      } else {
+        state.completedChapters.add(id);
+        showToast(`第${id}章を学習済みにしました！`, '🎉');
+      }
+      try {
+        localStorage.setItem('huayu101_completed', JSON.stringify([...state.completedChapters]));
+      } catch (e) {}
+      renderNavigation();
+      renderChapterHeader();
+    }
+
+    function switchMode(newMode) {
+      stopSpeech();
+      state.mode = newMode;
+      const dBtn = document.getElementById('modeDialogueBtn');
+      const qBtn = document.getElementById('modeQuizBtn');
+      const maskControls = document.getElementById('roleMaskControls');
+
+      if (newMode === 'dialogue') {
+        dBtn.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm transition';
+        qBtn.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+        maskControls.classList.remove('hidden');
+        document.getElementById('dialogueContainer').classList.remove('hidden');
+        document.getElementById('quizContainer').classList.add('hidden');
+        renderMainContent();
+      } else {
+        qBtn.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm transition';
+        dBtn.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+        maskControls.classList.add('hidden');
+        document.getElementById('dialogueContainer').classList.add('hidden');
+        document.getElementById('quizContainer').classList.remove('hidden');
+        initQuizForChapter(state.currentChapterId);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * レンダリング（ナビゲーション・ヘッダー・対話カード）
+     * =========================================================================
+     */
+    function renderNavigation() {
+      const desktopNav = document.getElementById('desktopChapterNav');
+      const mobileNav = document.getElementById('mobileChapterNav');
+      const progressBadge = document.getElementById('totalProgressBadge');
+
+      progressBadge.textContent = `${state.completedChapters.size} / ${chaptersData.length} 完了`;
+
+      desktopNav.innerHTML = chaptersData.map(ch => {
+        const isActive = ch.id === state.currentChapterId;
+        const isDone = state.completedChapters.has(ch.id);
+        const label = state.showJa ? `${ch.enTitle} / ${ch.title}` : ch.enTitle;
+        return `
+          <button onclick="selectChapter(${ch.id})"
+            class="w-full text-left px-3 py-2.5 rounded-xl text-sm transition flex items-center justify-between gap-2 ${
+              isActive
+                ? 'bg-jade-600 text-white font-semibold shadow-sm'
+                : 'text-slate-700 hover:bg-slate-100 font-medium'
+            }">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-base shrink-0">${ch.icon}</span>
+              <div class="truncate">
+                <span class="text-xs opacity-75 mr-1">${ch.id}.</span>
+                <span>${label}</span>
+              </div>
+            </div>
+            ${isDone ? `<span class="shrink-0 text-xs ${isActive ? 'text-jade-200' : 'text-jade-600'}">✔</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      mobileNav.innerHTML = chaptersData.map(ch => {
+        const isActive = ch.id === state.currentChapterId;
+        const isDone = state.completedChapters.has(ch.id);
+        const label = state.showJa ? `${ch.enTitle} (${ch.title})` : ch.enTitle;
+        return `
+          <button onclick="selectChapter(${ch.id})"
+            class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1.5 border ${
+              isActive
+                ? 'bg-jade-600 text-white border-jade-600 shadow-sm'
+                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+            }">
+            <span>${ch.icon}</span>
+            <span>${ch.id}. ${label}</span>
+            ${isDone ? '<span>✔</span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderChapterHeader() {
+      const ch = chaptersData.find(c => c.id === state.currentChapterId);
+      document.getElementById('chapterBadge').textContent = `Chapter ${ch.id}`;
+      const tcTitleEl = document.getElementById('chapterTcTitle');
+      tcTitleEl.textContent = ch.tcTitle;
+      tcTitleEl.style.display = state.showTc ? 'inline' : 'none';
+
+      document.getElementById('chapterTitle').textContent = state.showJa
+        ? `${ch.icon} ${ch.enTitle} / ${ch.title}`
+        : `${ch.icon} ${ch.enTitle}`;
+
+      document.getElementById('chapterEnDesc').textContent = ch.enDesc || '';
+      const jaDescEl = document.getElementById('chapterDesc');
+      jaDescEl.textContent = ch.desc;
+      jaDescEl.style.display = state.showJa ? 'block' : 'none';
+
+      const isDone = state.completedChapters.has(ch.id);
+      const compBtn = document.getElementById('completeChapterBtn');
+      const compText = document.getElementById('completeChapterText');
+      if (isDone) {
+        compBtn.className = 'self-start sm:self-center px-4 py-2.5 rounded-xl text-sm font-semibold border transition flex items-center gap-2 shrink-0 bg-jade-50 text-jade-700 border-jade-300';
+        compText.textContent = '学習済み ✔';
+      } else {
+        compBtn.className = 'self-start sm:self-center px-4 py-2.5 rounded-xl text-sm font-semibold border transition flex items-center gap-2 shrink-0 bg-white text-slate-700 border-slate-300 hover:bg-slate-50';
+        compText.textContent = 'この章を学習済みにする';
+      }
+
+      document.getElementById('prevChapterBtn').disabled = ch.id <= 1;
+      document.getElementById('nextChapterBtn').disabled = ch.id >= chaptersData.length;
+      document.getElementById('footerChapterIndicator').textContent = `${ch.id} / ${chaptersData.length}`;
+    }
+
+    function renderMainContent() {
+      renderChapterHeader();
+      const ch = chaptersData.find(c => c.id === state.currentChapterId);
+      const container = document.getElementById('dialogueContainer');
+
+      const dialoguesHtml = ch.dialogues.map((dlg, dIdx) => {
+        const linesHtml = dlg.lines.map((line, lIdx) => {
+          const resolved = resolveLineText(ch.id, dIdx, lIdx, line);
+          const isA = line.speaker === 'A';
+          const isMasked = state.maskMode === line.speaker;
+
+          // 単語入れ替えチップのHTML（英語ベース＋華語/日本語のON/OFF連動）
+          let slotSelectorHtml = '';
+          if (line.options && line.options.length > 0) {
+            const chips = line.options.map((opt, optIdx) => {
+              const isSelected = optIdx === resolved.selectedIdx;
+              const tcPrefix = state.showTc ? `<span class="font-tc font-bold">${opt.tc}</span> <span class="opacity-60">|</span> ` : '';
+              const jaSuffix = state.showJa ? ` <span class="font-sans text-[11px] opacity-80">/ ${opt.ja}</span>` : '';
+              return `
+                <button onclick="selectSlotOption(${ch.id}, ${dIdx}, ${lIdx}, ${optIdx})"
+                  class="px-2.5 py-1 rounded-lg text-xs transition border ${
+                    isSelected
+                      ? 'bg-jade-600 text-white border-jade-600 font-semibold shadow-xs'
+                      : 'bg-white text-slate-700 border-slate-200 hover:border-jade-400 hover:bg-jade-50/50'
+                  }">
+                  ${tcPrefix}<span class="font-sans">${opt.en}</span>${jaSuffix}
+                </button>
+              `;
+            }).join('');
+
+            slotSelectorHtml = `
+              <div class="mt-3 pt-2.5 border-t border-slate-200/70">
+                <div class="text-[11px] font-semibold text-slate-500 mb-1.5 flex items-center gap-1">
+                  <span>🔄 Tap to swap words / 単語入替（${line.slotLabel || 'Variations'}）:</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${chips}
+                </div>
+              </div>
+            `;
+          }
+
+          const hasAnyChinese = state.showTc || state.showPinyin;
+
+          return `
+            <div class="flex items-start gap-3 ${isA ? '' : 'flex-row-reverse'}">
+              <!-- 話者アイコン -->
+              <div class="w-9 h-9 rounded-full shrink-0 flex items-center justify-center text-xs font-bold shadow-xs mt-1 ${
+                isA
+                  ? 'bg-jade-600 text-white'
+                  : 'bg-amber-500 text-white'
+              }" title="${isA ? 'A: Learner (You)' : 'B: Taiwanese Partner / Staff'}">
+                ${line.speaker}
+              </div>
+
+              <!-- 吹き出し本体 -->
+              <div class="flex-1 max-w-2xl rounded-2xl p-4 border shadow-2xs transition ${
+                isA
+                  ? 'bg-jade-50/60 border-jade-200/80 rounded-tl-sm'
+                  : 'bg-amber-50/60 border-amber-200/80 rounded-tr-sm'
+              }">
+                <div class="flex items-start justify-between gap-3">
+                  <!-- テキスト部分（英語常時ベース＋華語/Pinyin/日本語トグル＋目隠し対応） -->
+                  <div class="flex-1 min-w-0 ${isMasked ? 'masked-wrapper cursor-pointer' : ''}" onclick="this.classList.toggle('revealed')">
+                    ${isMasked ? '<div class="text-[10px] font-semibold text-slate-400 mb-1">👁 Tap or hover to reveal</div>' : ''}
+                    <div class="${isMasked ? 'masked-content' : ''}">
+                      <!-- 英語ベース（常に表示） -->
+                      <p class="text-sm sm:text-base font-semibold text-slate-800 leading-snug">${resolved.en}</p>
+
+                      <!-- 台湾華語（華語・Pinyinトグル連動） -->
+                      ${hasAnyChinese ? `
+                        <div class="mt-2 pt-2 border-t border-slate-200/60">
+                          ${state.showPinyin ? `<p class="text-xs sm:text-sm font-medium text-jade-800 mb-0.5 tracking-wide">${resolved.py}</p>` : ''}
+                          ${state.showTc ? `<p class="text-lg sm:text-xl font-tc font-bold text-slate-900 leading-relaxed">${resolved.tc}</p>` : ''}
+                        </div>
+                      ` : `
+                        <div class="mt-1.5">
+                          <span class="inline-block text-[11px] font-medium text-slate-400 bg-white/80 px-2 py-0.5 rounded border border-slate-200/70">🙈 華語非表示中（🔊で発音確認できます）</span>
+                        </div>
+                      `}
+
+                      <!-- 日本語訳（日本語トグル連動） -->
+                      ${state.showJa ? `<p class="text-xs sm:text-sm text-slate-600 mt-1.5">${resolved.ja}</p>` : ''}
+                    </div>
+                  </div>
+
+                  <!-- アクションボタン（音声再生・コピー） -->
+                  <div class="flex flex-col sm:flex-row items-center gap-1.5 shrink-0">
+                    <button id="speak-btn-${dIdx}-${lIdx}"
+                      onclick="speakText('${resolved.tc.replace(/'/g, "\\'")}', this)"
+                      class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-jade-700 hover:bg-jade-50 hover:border-jade-300 flex items-center justify-center transition shadow-2xs"
+                      title="Listen in Taiwan Mandarin">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                    </button>
+                    <button
+                      onclick="copyPhrase('${resolved.tc.replace(/'/g, "\\'")}', '${resolved.py.replace(/'/g, "\\'")}', '${resolved.en.replace(/'/g, "\\'")}', '${resolved.ja.replace(/'/g, "\\'")}')"
+                      class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50 flex items-center justify-center transition shadow-2xs"
+                      title="Copy for chat">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    </button>
+                  </div>
+                </div>
+
+                ${slotSelectorHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 bg-slate-50/80 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">${dlg.title}</h3>
+                <p class="text-xs text-slate-500 mt-0.5">${dlg.context}</p>
+              </div>
+              <button onclick="playDialogueSequence(${dIdx}, this)"
+                class="px-3.5 py-1.5 rounded-xl bg-white border border-jade-300 text-jade-700 hover:bg-jade-50 text-xs font-semibold transition shadow-2xs flex items-center gap-1.5">
+                ▶ Play All / 連続再生
+              </button>
+            </div>
+            <div class="p-4 sm:p-6 space-y-4">
+              ${linesHtml}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      // 補足単語・単文フレーズリスト（英語ベース＋華語/Pinyin/日本語ON/OFF連動）
+      let vocabHtml = '';
+      if (ch.vocabNotes && ch.vocabNotes.length > 0) {
+        const cards = ch.vocabNotes.map(v => `
+          <div class="p-3.5 rounded-xl bg-milk-50 border border-milk-200 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-xs sm:text-sm font-semibold text-slate-800">${v.en || ''}</p>
+              ${state.showPinyin ? `<p class="text-xs font-medium text-jade-700 mt-1">${v.py}</p>` : ''}
+              ${state.showTc ? `<p class="text-base font-tc font-bold text-slate-900">${v.tc}</p>` : ''}
+              ${state.showJa ? `<p class="text-xs text-slate-600 mt-0.5">${v.ja}</p>` : ''}
+            </div>
+            <button onclick="speakText('${v.tc.replace(/'/g, "\\'")}', this)"
+              class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-jade-700 hover:bg-jade-50 flex items-center justify-center shrink-0 transition"
+              title="Listen">
+              🔊
+            </button>
+          </div>
+        `).join('');
+
+        vocabHtml = `
+          <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+            <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+              <span>📌</span>
+              <span>Key Phrases & Vocabulary / この章の重要単語・単文フレーズ</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${cards}
+            </div>
+          </section>
+        `;
+      }
+
+      // 日本人初心者向け：発音しにくい表現の回避・言い換えガイド
+      let tipsHtml = '';
+      if (ch.pronunciationTips && ch.pronunciationTips.length > 0) {
+        const tipItems = ch.pronunciationTips.map(t => `
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+              <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-tc font-medium line-through">${t.hard}</span>
+              <span class="text-slate-400 font-bold">➡</span>
+              <span class="px-2.5 py-0.5 rounded bg-jade-100 text-jade-900 font-tc font-bold">${t.easy}</span>
+              <button onclick="speakText('${t.easy.split('/')[0].replace(/\(.*?\)/g, '').trim().replace(/'/g, "\\'")}', this)"
+                class="ml-auto px-2 py-1 rounded-lg bg-white border border-amber-200 text-jade-700 hover:bg-jade-50 text-xs font-semibold transition"
+                title="言い換え表現の発音を聴く">
+                🔊 聴く
+              </button>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">${t.note}</p>
+          </div>
+        `).join('');
+
+        tipsHtml = `
+          <section class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-5">
+            <h3 class="text-sm font-bold text-amber-900 mb-3 flex items-center gap-2">
+              <span>🗣️</span>
+              <span>日本人初心者向け：発音しにくい表現の回避・カンタン言い換えガイド</span>
+            </h3>
+            <div class="space-y-3">
+              ${tipItems}
+            </div>
+          </section>
+        `;
+      }
+
+      container.innerHTML = dialoguesHtml + tipsHtml + vocabHtml;
+    }
+
+    /**
+     * =========================================================================
+     * 4択確認クイズエンジン（各章の内容から自動生成）
+     * =========================================================================
+     */
+    function initQuizForChapter(chapterId) {
+      const ch = chaptersData.find(c => c.id === chapterId);
+      // その章の全セリフと単語から問題プールを作成
+      const pool = [];
+      ch.dialogues.forEach((dlg, dIdx) => {
+        dlg.lines.forEach((line, lIdx) => {
+          const res = resolveLineText(chapterId, dIdx, lIdx, line);
+          if (res.tc.length >= 3) {
+            pool.push({ tc: res.tc, py: res.py, en: res.en, ja: res.ja });
+          }
+        });
+      });
+      if (ch.vocabNotes) {
+        ch.vocabNotes.forEach(v => pool.push({ tc: v.tc, py: v.py, en: v.en || '', ja: v.ja }));
+      }
+
+      // 全章からもダミー選択肢用プールを作成
+      const globalPool = [];
+      chaptersData.forEach(c => {
+        c.vocabNotes.forEach(v => globalPool.push(v));
+        c.dialogues.forEach((d, di) => {
+          d.lines.forEach((l, li) => {
+            const r = resolveLineText(c.id, di, li, l);
+            globalPool.push(r);
+          });
+        });
+      });
+
+      // シャッフルして最大5問出題
+      const shuffledPool = [...pool].sort(() => Math.random() - 0.5).slice(0, 5);
+      const questions = shuffledPool.map(target => {
+        const distractors = globalPool
+          .filter(item => item.tc !== target.tc && item.en !== target.en)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3);
+        const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+        return {
+          promptEn: target.en,
+          promptJa: target.ja,
+          correctTc: target.tc,
+          correctPy: target.py,
+          options
+        };
+      });
+
+      state.quizState = {
+        questions,
+        currentIndex: 0,
+        score: 0,
+        answered: false,
+        selectedOptionIdx: null
+      };
+
+      renderQuiz();
+    }
+
+    function answerQuiz(optIdx) {
+      const qs = state.quizState;
+      if (qs.answered) return;
+
+      qs.answered = true;
+      qs.selectedOptionIdx = optIdx;
+      const currentQ = qs.questions[qs.currentIndex];
+      const chosen = currentQ.options[optIdx];
+
+      if (chosen.tc === currentQ.correctTc) {
+        qs.score++;
+      }
+      // 正解の台湾華語を自動読み上げ
+      speakText(currentQ.correctTc);
+      renderQuiz();
+    }
+
+    function nextQuizQuestion() {
+      state.quizState.currentIndex++;
+      state.quizState.answered = false;
+      state.quizState.selectedOptionIdx = null;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      const qs = state.quizState;
+      const ch = chaptersData.find(c => c.id === state.currentChapterId);
+
+      if (qs.currentIndex >= qs.questions.length) {
+        const percent = Math.round((qs.score / qs.questions.length) * 100);
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 text-center">
+            <div class="text-5xl mb-3">${percent >= 80 ? '🏆' : '👏'}</div>
+            <h3 class="text-2xl font-bold text-slate-900 mb-1">第${ch.id}章 クイズ完了！</h3>
+            <p class="text-slate-600 mb-6">スコア: <span class="text-2xl font-bold text-jade-600">${qs.score}</span> / ${qs.questions.length} 問正解 (${percent}%)</p>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="initQuizForChapter(${ch.id})" class="px-5 py-2.5 rounded-xl bg-jade-600 text-white font-semibold text-sm hover:bg-jade-700 transition">
+                🔄 もう一度挑戦する
+              </button>
+              <button onclick="switchMode('dialogue')" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+                💬 対話練習に戻る
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const q = qs.questions[qs.currentIndex];
+      const optionsHtml = q.options.map((opt, idx) => {
+        let style = 'bg-white border-slate-200 hover:border-jade-400 hover:bg-jade-50/40 text-slate-800';
+        let badge = '';
+
+        if (qs.answered) {
+          if (opt.tc === q.correctTc) {
+            style = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
+            badge = '<span class="text-emerald-600 font-bold">⭕ 正解</span>';
+          } else if (idx === qs.selectedOptionIdx) {
+            style = 'bg-rose-50 border-rose-400 text-rose-900';
+            badge = '<span class="text-rose-600 font-bold">❌ 不正解</span>';
+          } else {
+            style = 'bg-slate-50 border-slate-200 text-slate-400 opacity-70';
+          }
+        }
+
+        return `
+          <button onclick="answerQuiz(${idx})" ${qs.answered ? 'disabled' : ''}
+            class="w-full text-left p-4 rounded-xl border-2 transition flex items-center justify-between gap-3 ${style}">
+            <div>
+              <p class="text-lg font-tc font-bold">${opt.tc}</p>
+              ${(state.showPinyin || qs.answered) ? `<p class="text-xs opacity-80 mt-0.5">${opt.py}</p>` : ''}
+            </div>
+            ${badge}
+          </button>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-4">
+            <span>問題 ${qs.currentIndex + 1} / ${qs.questions.length}</span>
+            <span>現在の正解数: ${qs.score}</span>
+          </div>
+
+          <div class="p-5 rounded-xl bg-milk-100 border border-milk-200 mb-6">
+            <span class="text-xs font-bold text-jade-800 uppercase tracking-wider">Choose the matching Taiwan Mandarin phrase:</span>
+            <p class="text-lg sm:text-xl font-bold text-slate-900 mt-1.5">"${q.promptEn}"</p>
+            ${state.showJa ? `<p class="text-sm text-slate-600 mt-1">「${q.promptJa}」</p>` : ''}
+          </div>
+
+          <div class="space-y-3">
+            ${optionsHtml}
+          </div>
+
+          ${qs.answered ? `
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <button onclick="speakText('${q.correctTc.replace(/'/g, "\\'")}')" class="px-3.5 py-2 rounded-xl bg-jade-50 text-jade-700 text-xs font-semibold hover:bg-jade-100 transition">
+                🔊 正解の発音をもう一度聴く
+              </button>
+              <button onclick="nextQuizQuestion()" class="px-5 py-2.5 rounded-xl bg-jade-600 text-white text-sm font-semibold hover:bg-jade-700 transition shadow-sm">
+                ${qs.currentIndex + 1 < qs.questions.length ? '次の問題へ →' : '結果を見る →'}
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 初期化処理
+     * =========================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      // 音声リストの事前ロード
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+        populateVoiceList();
+        window.speechSynthesis.onvoiceschanged = () => {
+          window.speechSynthesis.getVoices();
+          populateVoiceList();
+        };
+      }
+      renderNavigation();
+      renderMainContent();
+    });
+  </script>
+</body>
+</html>

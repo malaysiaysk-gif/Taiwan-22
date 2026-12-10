@@ -1,0 +1,2754 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日本旅行 かんたん日本語＆華語101 (Part 1: 第0〜6・14章)</title>
+  <!-- Tailwind CSS の読み込み -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 日本語(Noto Sans JP), 繁体字(Noto Sans TC), 英数字(Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+            tc: ['"Noto Sans TC"', '"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            sakura: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              200: '#fecdd3',
+              400: '#fb7185',
+              500: '#f43f5e',
+              600: '#e11d48',
+              700: '#be123c',
+              800: '#9f1239',
+            },
+            jade: {
+              50: '#f0fdf9',
+              100: '#ccfbef',
+              200: '#99f6e0',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+            },
+            milk: {
+              50: '#fdfbf7',
+              100: '#f7f2e8',
+              200: '#ede2ce',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 横スクロールバー非表示 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* 音声再生中のアニメーション */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(225, 29, 72, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+    }
+    .speaking-active {
+      animation: pulseRing 1.3s infinite;
+      background-color: #e11d48 !important;
+      color: #ffffff !important;
+      border-color: #e11d48 !important;
+    }
+    /* スピーキング練習用目隠しスタイル */
+    .masked-content {
+      filter: blur(6px);
+      user-select: none;
+      transition: filter 0.2s ease;
+    }
+    .masked-wrapper:hover .masked-content,
+    .masked-wrapper.revealed .masked-content {
+      filter: blur(0);
+    }
+  </style>
+</head>
+<body class="bg-milk-50 text-slate-800 font-sans antialiased selection:bg-sakura-200 selection:text-sakura-900">
+
+  <!-- モバイル・タブレット用コンパクトヘッダー -->
+  <header class="lg:hidden bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm sticky top-0 z-30">
+    <div class="px-4 py-3 flex flex-col items-start gap-2.5">
+      <!-- ブランド・タイトル -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sakura-500 to-rose-600 text-white flex items-center justify-center font-bold text-base shadow-sm shrink-0">
+          旅
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base font-bold text-slate-900 tracking-tight">日本旅行 かんたん日本語</h1>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sakura-100 text-sakura-800">Part 1 (0-6, 14章)</span>
+          </div>
+          <p class="text-[11px] text-slate-500">Easy Japanese for Travel & Language Exchange</p>
+        </div>
+      </div>
+
+      <!-- 表示・音声コントロールバー -->
+      <div class="flex flex-wrap items-center justify-start gap-1.5 w-full">
+        <button onclick="toggleSetting('showJa')" class="js-toggle-ja px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 bg-sakura-600 text-white border-sakura-600 shadow-sm">
+          <span>日本語</span>
+          <span class="js-status-ja text-[10px] bg-white/20 px-1 rounded">ON</span>
+        </button>
+
+        <button onclick="toggleSetting('showKana')" class="js-toggle-kana px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 bg-sakura-600 text-white border-sakura-600 shadow-sm">
+          <span>ひらがな</span>
+          <span class="js-status-kana text-[10px] bg-white/20 px-1 rounded">ON</span>
+        </button>
+
+        <button onclick="toggleSetting('showRomaji')" class="js-toggle-romaji px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 bg-indigo-600 text-white border-indigo-600 shadow-sm">
+          <span>Romaji</span>
+          <span class="js-status-romaji text-[10px] bg-white/20 px-1 rounded">ON</span>
+        </button>
+
+        <button onclick="toggleSetting('showTc')" class="js-toggle-tc px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 bg-jade-600 text-white border-jade-600 shadow-sm">
+          <span>華語</span>
+          <span class="js-status-tc text-[10px] bg-white/20 px-1 rounded">ON</span>
+        </button>
+
+        <button onclick="toggleSetting('showPinyin')" class="js-toggle-pinyin px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 bg-jade-600 text-white border-jade-600 shadow-sm">
+          <span>Pinyin</span>
+          <span class="js-status-pinyin text-[10px] bg-white/20 px-1 rounded">ON</span>
+        </button>
+
+        <button onclick="cycleSpeechRate()" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition flex items-center gap-1">
+          <span class="js-speed-label">⚡ 速度: ゆっくり</span>
+        </button>
+
+        <div class="relative">
+          <button onclick="toggleVoicePanel('mobileVoicePanel')" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-sakura-300 bg-sakura-50 text-sakura-800 hover:bg-sakura-100 transition flex items-center gap-1">
+            <span>🔊 音声バリエーション</span>
+          </button>
+          <div id="mobileVoicePanel" class="hidden fixed inset-x-3 top-24 sm:absolute sm:inset-x-auto sm:left-0 sm:top-auto sm:mt-2 sm:w-80 bg-white rounded-2xl border border-slate-200 shadow-2xl p-4 z-50 max-h-[80vh] overflow-y-auto">
+            <!-- JSで音声バリエーションパネルを共通描画 -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテナ -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 lg:py-6 flex flex-col lg:flex-row gap-6">
+    
+    <!-- 左サイドバー（PC表示用：コントロール＋章一覧） -->
+    <aside class="hidden lg:block w-80 shrink-0">
+      <div class="sticky top-4 space-y-3">
+        <!-- 左上コントロールカード -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4">
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sakura-500 to-rose-600 text-white flex items-center justify-center font-bold text-base shadow-sm shrink-0">
+              旅
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <h1 class="text-base font-bold text-slate-900 tracking-tight">日本旅行 かんたん日本語</h1>
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-sakura-100 text-sakura-800">Part 1</span>
+              </div>
+              <p class="text-[11px] text-slate-500 truncate">Ch. 0–6 & 14 / 抜粋版</p>
+            </div>
+          </div>
+
+          <!-- 表示・音声コントロール -->
+          <div class="flex flex-wrap items-center justify-start gap-1.5 pt-2.5 border-t border-slate-100">
+            <button onclick="toggleSetting('showJa')" class="js-toggle-ja px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 bg-sakura-600 text-white border-sakura-600 shadow-sm">
+              <span>日本語</span>
+              <span class="js-status-ja text-[10px] bg-white/20 px-1 rounded">ON</span>
+            </button>
+
+            <button onclick="toggleSetting('showKana')" class="js-toggle-kana px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 bg-sakura-600 text-white border-sakura-600 shadow-sm">
+              <span>ひらがな</span>
+              <span class="js-status-kana text-[10px] bg-white/20 px-1 rounded">ON</span>
+            </button>
+
+            <button onclick="toggleSetting('showRomaji')" class="js-toggle-romaji px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 bg-indigo-600 text-white border-indigo-600 shadow-sm">
+              <span>Romaji</span>
+              <span class="js-status-romaji text-[10px] bg-white/20 px-1 rounded">ON</span>
+            </button>
+
+            <button onclick="toggleSetting('showTc')" class="js-toggle-tc px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 bg-jade-600 text-white border-jade-600 shadow-sm">
+              <span>華語</span>
+              <span class="js-status-tc text-[10px] bg-white/20 px-1 rounded">ON</span>
+            </button>
+
+            <button onclick="toggleSetting('showPinyin')" class="js-toggle-pinyin px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 bg-jade-600 text-white border-jade-600 shadow-sm">
+              <span>Pinyin</span>
+              <span class="js-status-pinyin text-[10px] bg-white/20 px-1 rounded">ON</span>
+            </button>
+
+            <button onclick="cycleSpeechRate()" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition flex items-center gap-1">
+              <span class="js-speed-label">⚡ 速度: ゆっくり</span>
+            </button>
+
+            <div class="relative">
+              <button onclick="toggleVoicePanel('desktopVoicePanel')" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-sakura-300 bg-sakura-50 text-sakura-800 hover:bg-sakura-100 transition flex items-center gap-1">
+                <span>🔊 音声変更・明るさ</span>
+              </button>
+              <div id="desktopVoicePanel" class="hidden absolute left-0 mt-2 w-80 bg-white rounded-2xl border border-slate-200 shadow-2xl p-4 z-50 max-h-[82vh] overflow-y-auto">
+                <!-- JSで音声バリエーションパネルを共通描画 -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 旅行シーン目次カード -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4">
+          <div class="flex items-center justify-between mb-2.5 px-2">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Part 1（全8章：0〜6・14章）</h2>
+            <span id="totalProgressBadge" class="text-xs font-semibold text-sakura-700 bg-sakura-50 px-2 py-0.5 rounded-full">0 / 8 完了</span>
+          </div>
+          <div id="desktopChapterNav" class="space-y-1 max-h-[calc(100vh-17.5rem)] overflow-y-auto pr-1">
+            <!-- JSで動的生成 -->
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- メインコンテンツエリア -->
+    <main class="flex-1 min-w-0">
+
+      <!-- 常時表示の横スクロール章切り替えバー -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-2 mb-4 flex items-center gap-1.5">
+        <button onclick="scrollChapterStrip(-240)" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 text-xs font-bold transition" title="左へスクロール">
+          ◀
+        </button>
+        <nav id="topChapterStrip" class="flex-1 flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 scroll-smooth">
+          <!-- JSで動的生成 -->
+        </nav>
+        <button onclick="scrollChapterStrip(240)" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 text-xs font-bold transition" title="右へスクロール">
+          ▶
+        </button>
+      </div>
+      
+      <!-- 章ヘッダー＆モード切替タブ -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span id="chapterBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-sakura-100 text-sakura-800">Chapter 0</span>
+              <span id="chapterTcTitle" class="text-sm font-tc font-medium text-slate-500">萬用日語圖解</span>
+            </div>
+            <h2 id="chapterTitle" class="text-2xl sm:text-3xl font-bold text-slate-900">🎨 万能ワード図解 / Magic Words</h2>
+            <p id="chapterEnDesc" class="text-sm font-medium text-slate-700 mt-1">Visual Venn diagrams & direction map for essential Japanese 'Magic Words' you can use everywhere.</p>
+            <p id="chapterDesc" class="text-xs text-slate-500 mt-0.5">まずはここから！日本旅行で一番使う「すみません・大丈夫です・どうも・失礼します・ください/お願いします・方向マップ・1単語キャッチ術」をベン図でマスター。</p>
+          </div>
+
+          <!-- 章の完了チェックボタン -->
+          <button id="completeChapterBtn" onclick="toggleChapterComplete()" class="self-start sm:self-center px-4 py-2.5 rounded-xl text-sm font-semibold border transition flex items-center gap-2 shrink-0 bg-white text-slate-700 border-slate-300 hover:bg-slate-50">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+            <span id="completeChapterText">この章を学習済みにする</span>
+          </button>
+        </div>
+
+        <!-- ツール＆モードバー -->
+        <div class="pt-4 flex flex-wrap items-center justify-between gap-3">
+          <!-- モード切替 -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex flex-wrap rounded-xl bg-slate-100 p-1 gap-1">
+              <button id="modeDiagramBtn" onclick="switchMode('diagram')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm transition flex items-center gap-1.5">
+                <span>🎨 万能ワード図解</span>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800">7 Diagrams</span>
+              </button>
+              <button id="modeDialogueBtn" onclick="switchMode('dialogue')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+                💬 旅行会話練習
+              </button>
+              <button id="modeQuizBtn" onclick="switchMode('quiz')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+                🎯 かんたん日本語クイズ
+              </button>
+            </div>
+            <button id="jumpToChapter0Btn" onclick="selectChapter(0)" class="hidden px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold transition flex items-center gap-1">
+              <span>🎨 0章: 万能ワード図解へ</span>
+            </button>
+          </div>
+
+          <!-- スピーキング練習用目隠し設定 -->
+          <div id="roleMaskControls" class="hidden flex items-center gap-1.5 text-xs">
+            <span class="text-slate-500 font-medium mr-1 hidden sm:inline">スピーキング練習:</span>
+            <button onclick="setMaskMode('none')" id="maskNoneBtn" class="px-2.5 py-1.5 rounded-lg font-semibold bg-sakura-600 text-white border border-sakura-600 transition shadow-sm">すべて表示</button>
+            <button onclick="setMaskMode('A')" id="maskABtn" class="px-2.5 py-1.5 rounded-lg font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">A(旅行者)を隠す</button>
+            <button onclick="setMaskMode('B')" id="maskBBtn" class="px-2.5 py-1.5 rounded-lg font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">B(店員/相手)を隠す</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 対話コンテンツ表示領域（初期は0章図解表示のため非表示） -->
+      <div id="dialogueContainer" class="hidden space-y-6">
+        <!-- JSで対話シーンカードを動的生成 -->
+      </div>
+
+      <!-- 万能ワード図解表示領域（0章で初期表示） -->
+      <div id="diagramContainer" class="space-y-6">
+        <!-- JSでベン図・場面マップを生成 -->
+      </div>
+
+      <!-- クイズコンテンツ表示領域（初期非表示） -->
+      <div id="quizContainer" class="hidden">
+        <!-- JSで4択クイズを生成 -->
+      </div>
+
+      <!-- 前後の章へ移動ボタン -->
+      <div class="mt-8 flex items-center justify-between gap-4 pt-4 border-t border-slate-200">
+        <button id="prevChapterBtn" onclick="navigateChapter(-1)" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-2">
+          <span>← 前の章へ</span>
+        </button>
+        <span id="footerChapterIndicator" class="text-xs font-medium text-slate-500">1 / 8</span>
+        <button id="nextChapterBtn" onclick="navigateChapter(1)" class="px-4 py-2.5 rounded-xl bg-sakura-600 text-white text-sm font-semibold hover:bg-sakura-700 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-2 shadow-sm">
+          <span>次の章へ →</span>
+        </button>
+      </div>
+
+      <!-- 出典クレジット -->
+      <footer class="mt-10 pb-8 text-center text-xs text-slate-400 space-y-1">
+        <p>構成ベース：臺灣華語教育資源中心「華語101 (Huayu101)」｜ Part 1 抜粋版（第0〜6章・第14章）</p>
+        <p>日本語初心者・日本旅行向けに「0章：万能ワード図解・超かんたん日本語・分かち書きひらがな・アルファベット表記（Romaji）」を追加した対話練習帳です。</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- トースト通知 -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5">
+      <span id="toastIcon">✅</span>
+      <span id="toastMessage">コピーしました</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 日本旅行向け かんたん日本語＆華語101 Part 1（第0〜6章・第14章）データセット
+     * - 0章「万能ワード図解 / Magic Words」を先頭章として収録
+     * =========================================================================
+     */
+    const chaptersData = [
+      {
+        id: 0,
+        isDiagramChapter: true,
+        enTitle: "Magic Words",
+        title: "万能ワード図解",
+        tcTitle: "萬用日語圖解",
+        icon: "🎨",
+        enDesc: "Visual Venn diagrams & direction map for essential Japanese 'Magic Words' you can use everywhere.",
+        desc: "まずはここから！日本旅行で一番使う「すみません・大丈夫です・どうも・失礼します・ください/お願いします・方向マップ・1単語キャッチ術」をベン図でマスター。",
+        dialogues: [
+          {
+            title: "Dialogue 1: Magic Words in Real Travel / 万能ワード実践ミニ会話",
+            context: "See how Sumimasen, Doumo, Oku desu, and Daijoubu desu work together naturally.",
+            lines: [
+              { speaker: "A", ja: "あ、どうも！ すみません、トイレは どこですか？", kana: "あ、どうも！ すみません、といれは どこですか？", romaji: "A, doumo! Sumimasen, toire wa doko desu ka?", tc: "你好！不好意思，請問廁所在哪裡？", py: "Nǐ hǎo! Bù hǎoyìsi, qǐngwèn cèsuǒ zài nǎlǐ?", en: "Oh, hello! Excuse me, where is the restroom?" },
+              { speaker: "B", ja: "まっすぐ 行って、奥 です。", kana: "まっすぐ いって、おく です。", romaji: "Massugu itte, oku desu.", tc: "直走到底，在最裡面。", py: "Zhízǒu dàodǐ, zài zuì lǐmiàn.", en: "Go straight, it's in the back." },
+              { speaker: "A", ja: "どうも ありがとう ございます！", kana: "どうも ありがとう ございます！", romaji: "Doumo arigatou gozaimasu!", tc: "非常謝謝你！", py: "Fēicháng xièxie nǐ!", en: "Thank you very much!" },
+              { speaker: "B", hasKeywordRadar: "bag", ja: "レジ袋は ご利用 ですか？", kana: "れじぶくろは ごりよう ですか？", romaji: "Rejibukuro wa goriyou desu ka?", tc: "請問需要塑膠袋嗎？", py: "Qǐngwèn xūyào sùjiāodài ma?", en: "Do you need a plastic bag?" },
+              { speaker: "A", ja: "いいえ、大丈夫 です。どうも！", kana: "いいえ、だいじょうぶ です。どうも！", romaji: "Iie, daijoubu desu. Doumo!", tc: "不用了，謝謝！", py: "Búyòng le, xièxie!", en: "No, I'm good. Thanks!" }
+            ]
+          }
+        ],
+        vocabNotes: [
+          { ja: "すみません", kana: "すみません", romaji: "Sumimasen", tc: "不好意思 / 對不起 / 謝謝", py: "Bù hǎoyìsi / Duìbùqǐ / Xièxie", en: "Excuse me / Sorry / Thank you" },
+          { ja: "大丈夫 です", kana: "だいじょうぶ です", romaji: "Daijoubu desu", tc: "沒問題 / 不用了", py: "Méi wèntí / Búyòng le", en: "I'm okay / No thank you" },
+          { ja: "どうも", kana: "どうも", romaji: "Doumo", tc: "你好 / 謝謝 / 不好意思", py: "Nǐ hǎo / Xièxie / Bù hǎoyìsi", en: "Hello / Thanks / Excuse me" },
+          { ja: "失礼します", kana: "しつれい します", romaji: "Shitsurei shimasu", tc: "借過一下 / 打擾了 / 先走了", py: "Jièguò yíxià / Dǎrǎo le / Xiān zǒu le", en: "Excuse me (passing / entering / leaving)" }
+        ],
+        bonusTips: [
+          {
+            icon: "🙇",
+            title: "Light Bowing Works Magic (お辞儀とジェスチャー)",
+            en: "In Japan, a slight head nod or light bow (15°) while saying \"Sumimasen\" or \"Doumo\" instantly conveys politeness—even if your pronunciation isn't perfect! Also, avoid pointing at people with your index finger; gesture with an open palm instead.",
+            sampleJa: "どうも すみません",
+            sampleSub: "Doumo sumimasen (Excuse me / Thank you + slight bow)"
+          },
+          {
+            icon: "💴",
+            title: "No Tipping Culture in Japan (チップ不要文化)",
+            en: "There is NO tipping in Japan—not at restaurants, taxis, or hotels! Leaving extra cash on the table may cause staff to chase after you thinking you forgot your money. A warm smile and \"Doumo arigatou\" is the best tip.",
+            sampleJa: "どうも ありがとう ございます",
+            sampleSub: "Doumo arigatou gozaimasu (Thank you very much)"
+          }
+        ]
+      },
+      {
+        id: 1,
+        enTitle: "Greetings",
+        title: "あいさつ",
+        tcTitle: "基本問候",
+        icon: "👋",
+        enDesc: "Essential phrases for first meetings, thanking, apologizing, and asking locations in Japan.",
+        desc: "日本旅行の第一歩！「こんにちは」「ありがとう」「すみません」「トイレはどこですか？」の超基本フレーズ。",
+        dialogues: [
+          {
+            title: "Dialogue 1: First Greetings & Origin / はじめまして・出身を伝える",
+            context: "Simple and polite greetings when meeting Japanese locals or Language Exchange partners.",
+            lines: [
+              { speaker: "A", ja: "こんにちは！ はじめまして。", kana: "こんにちは！ はじめまして。", romaji: "Konnichiwa! Hajimemashite.", tc: "你好！初次見面。", py: "Nǐ hǎo! Chūcì jiànmiàn.", en: "Hello! Nice to meet you." },
+              {
+                speaker: "A",
+                jaTemplate: "{slot}から 来ました。",
+                kanaTemplate: "{slot}から きました。",
+                romajiTemplate: "{slot} kara kimashita.",
+                tcTemplate: "我從{slot}來。",
+                pyTemplate: "Wǒ cóng {slot} lái.",
+                enTemplate: "I came from {slot}.",
+                slotLabel: "出身地 / Where you are from",
+                options: [
+                  { ja: "台湾", kana: "たいわん", romaji: "Taiwan", tc: "台灣", py: "Táiwān", en: "Taiwan" },
+                  { ja: "台北", kana: "たいぺい", romaji: "Taipei", tc: "台北", py: "Táiběi", en: "Taipei" },
+                  { ja: "香港", kana: "ほんこん", romaji: "Honkon", tc: "香港", py: "Xiānggǎng", en: "Hong Kong" },
+                  { ja: "アメリカ", kana: "あめりか", romaji: "Amerika", tc: "美國", py: "Měiguó", en: "the US" }
+                ]
+              },
+              { speaker: "B", ja: "日本へ ようこそ！ よろしく お願いします。", kana: "にほんへ ようこそ！ よろしく おねがいします。", romaji: "Nihon e youkoso! Yoroshiku onegaishimasu.", tc: "歡迎來到日本！請多指教。", py: "Huānyíng lái dào Rìběn! Qǐng duō zhǐjiào.", en: "Welcome to Japan! Nice to meet you." },
+              { speaker: "A", ja: "よろしく お願いします！", kana: "よろしく おねがいします！", romaji: "Yoroshiku onegaishimasu!", tc: "請多指教！", py: "Qǐng duō zhǐjiào!", en: "Nice to meet you too!" }
+            ]
+          },
+          {
+            title: "Dialogue 2: Asking Locations & Map / 場所を聞く・方向マップ",
+            context: "Tap any spot on the interactive map below to swap the direction word inside 【 】!",
+            lines: [
+              {
+                speaker: "A",
+                jaTemplate: "すみません、{slot}は どこですか？",
+                kanaTemplate: "すみません、{slot}は どこですか？",
+                romajiTemplate: "Sumimasen, {slot} wa doko desu ka?",
+                tcTemplate: "不好意思，請問{slot}在哪裡？",
+                pyTemplate: "Bù hǎoyìsi, qǐngwèn {slot} zài nǎlǐ?",
+                enTemplate: "Excuse me, where is the {slot}?",
+                slotLabel: "探している場所 / Place you are looking for",
+                options: [
+                  { ja: "トイレ", kana: "といれ", romaji: "toire", tc: "廁所", py: "cèsuǒ", en: "restroom / toilet" },
+                  { ja: "駅", kana: "えき", romaji: "eki", tc: "車站", py: "chēzhàn", en: "station" },
+                  { ja: "エレベーター", kana: "えれべーたー", romaji: "erebeetaa", tc: "電梯", py: "diàntī", en: "elevator" },
+                  { ja: "出口", kana: "でぐち", romaji: "deguchi", tc: "出口", py: "chūkǒu", en: "exit" }
+                ]
+              },
+              {
+                speaker: "B",
+                hasDirectionMap: true,
+                jaTemplate: "{slot}。",
+                kanaTemplate: "{slot}。",
+                romajiTemplate: "{slot}.",
+                tcTemplate: "{slot}。",
+                pyTemplate: "{slot}.",
+                enTemplate: "{slot}.",
+                slotLabel: "方向・場所 / Direction & Location（マップをクリックして切替）",
+                options: [
+                  { ja: "あそこ です", kana: "あそこ です", romaji: "Asoko desu", tc: "在那邊", py: "Zài nàbiān", en: "It's over there" },
+                  { ja: "向こう です", kana: "むこう です", romaji: "Mukou desu", tc: "在對面／那一頭", py: "Zài duìmiàn / nà yìbiān", en: "It's across / on the far side" },
+                  { ja: "あっち です", kana: "あっち です", romaji: "Acchi desu", tc: "往那邊", py: "Wǎng nàbiān", en: "It's over that way" },
+                  { ja: "そっち です", kana: "そっち です", romaji: "Socchi desu", tc: "你那邊", py: "Nǐ nàbiān", en: "It's that way (near you)" },
+                  { ja: "こっち です", kana: "こっち です", romaji: "Kocchi desu", tc: "在這邊", py: "Zài zhèbiān", en: "It's this way / right here" },
+                  { ja: "そこ です", kana: "そこ です", romaji: "Soko desu", tc: "就在那裡", py: "Jiù zài nàlǐ", en: "It's right there" },
+                  { ja: "右 です", kana: "みぎ です", romaji: "Migi desu", tc: "在右邊", py: "Zài yòubiān", en: "It's on the right" },
+                  { ja: "左 です", kana: "ひだり です", romaji: "Hidari desu", tc: "在左邊", py: "Zài zuǒbiān", en: "It's on the left" },
+                  { ja: "奥 です", kana: "おく です", romaji: "Oku desu", tc: "在裡面／最裡面", py: "Zài lǐmiàn / zuì lǐmiàn", en: "It's in the back" },
+                  { ja: "上 です", kana: "うえ です", romaji: "Ue desu", tc: "在樓上", py: "Zài lóushàng", en: "It's upstairs" },
+                  { ja: "下 です", kana: "した です", romaji: "Shita desu", tc: "在樓下", py: "Zài lóuxià", en: "It's downstairs" }
+                ]
+              },
+              { speaker: "A", ja: "どうも ありがとう ございます！", kana: "どうも ありがとう ございます！", romaji: "Doumo arigatou gozaimasu!", tc: "非常謝謝你！", py: "Fēicháng xièxie nǐ!", en: "Thank you very much!" },
+              { speaker: "B", ja: "いいえ、どういたしまして！", kana: "いいえ、どういたしまして！", romaji: "Iie, douitashimashite!", tc: "不會，不客氣！", py: "Bú huì, bú kèqi!", en: "You're welcome!" }
+            ]
+          },
+          {
+            title: "Dialogue 3: Apologies & Easy Reactions / 謝罪・かんたんリアクション",
+            context: "Useful short expressions when bumping into someone or reacting warmly.",
+            lines: [
+              { speaker: "A", ja: "あ、すみません！ 大丈夫 ですか？", kana: "あ、すみません！ だいじょうぶ ですか？", romaji: "A, sumimasen! Daijoubu desu ka?", tc: "啊，不好意思！你還好嗎？", py: "A, bù hǎoyìsi! Nǐ hái hǎo ma?", en: "Oh, excuse me / sorry! Are you okay?" },
+              { speaker: "B", ja: "はい、大丈夫 です！", kana: "はい、だいじょうぶ です！", romaji: "Hai, daijoubu desu!", tc: "沒關係，我沒事！", py: "Méiguānxi, wǒ méishì!", en: "Yes, I'm fine!" },
+              {
+                speaker: "A",
+                jaTemplate: "{slot} です！",
+                kanaTemplate: "{slot} です！",
+                romajiTemplate: "{slot} desu!",
+                tcTemplate: "{slot}！",
+                pyTemplate: "{slot}!",
+                enTemplate: "It's {slot}!",
+                slotLabel: "ポジティブな感想 / Positive Reactions",
+                options: [
+                  { ja: "本当に すごい", kana: "ほんとうに すごい", romaji: "Hontou ni sugoi", tc: "真的很厲害", py: "Zhēn de hěn lìhai", en: "really amazing" },
+                  { ja: "とても きれい", kana: "とても きれい", romaji: "Totemo kirei", tc: "非常漂亮", py: "Fēicháng piàoliang", en: "very pretty / clean" },
+                  { ja: "とても 楽しい", kana: "とても たのしい", romaji: "Totemo tanoshii", tc: "非常開心", py: "Fēicháng kāixīn", en: "a lot of fun" }
+                ]
+              }
+            ]
+          }
+        ],
+        vocabNotes: [
+          { ja: "すみません", kana: "すみません", romaji: "Sumimasen", tc: "不好意思 / 對不起 / 謝謝", py: "Bù hǎoyìsi / Duìbùqǐ / Xièxie", en: "Excuse me / Sorry / Thank you" },
+          { ja: "大丈夫 です", kana: "だいじょうぶ です", romaji: "Daijoubu desu", tc: "沒問題 / 不用了", py: "Méi wèntí / Búyòng le", en: "I'm okay / No thank you" },
+          { ja: "〜は どこですか？", kana: "〜は どこですか？", romaji: "〜 wa doko desu ka?", tc: "〜在哪裡？", py: "〜 zài nǎlǐ?", en: "Where is 〜?" },
+          { ja: "どうも ありがとう", kana: "どうも ありがとう", romaji: "Doumo arigatou", tc: "非常謝謝", py: "Fēicháng xièxie", en: "Thank you very much" }
+        ],
+        bonusTips: [
+          {
+            icon: "🏪",
+            title: "No Need to Reply to \"Irasshaimase!\" (「いらっしゃいませ」に返事不要)",
+            en: "When entering a shop or restaurant, staff will call out \"Irasshaimase!\" (Welcome!). You don't need to repeat it back—just a small nod, a smile, or saying \"Konnichiwa\" / \"Doumo\" is completely natural.",
+            sampleJa: "こんにちは",
+            sampleSub: "Konnichiwa (Hello)"
+          },
+          {
+            icon: "🚻",
+            title: "Public Restrooms Are Free & Flush Toilet Paper (日本のトイレ事情)",
+            en: "Restrooms in Japanese train stations, convenience stores, and malls are free and clean. Important rule: Always flush toilet paper directly down the toilet—never put it in the small sanitary bin!",
+            sampleJa: "トイレは どこですか？",
+            sampleSub: "Toire wa doko desu ka? (Where is the restroom?)"
+          }
+        ]
+      },
+      {
+        id: 2,
+        enTitle: "Hotel & Stay",
+        title: "ホテル・宿泊",
+        tcTitle: "住宿",
+        icon: "🏨",
+        enDesc: "Simple phrases for hotel check-in, leaving luggage, Wi-Fi, and room requests.",
+        desc: "日本のホテルで使う「チェックイン・荷物預かり・Wi-Fi・部屋のトラブル」の超シンプル表現。",
+        dialogues: [
+          {
+            title: "Dialogue 1: Hotel Check-in / ホテルのチェックイン",
+            context: "Short phrases to check in at any hotel in Japan.",
+            lines: [
+              { speaker: "A", ja: "チェックイン お願いします。", kana: "ちぇっくいん おねがいします。", romaji: "Chekkuin onegaishimasu.", tc: "你好，我要check in。", py: "Nǐhǎo, wǒ yào check in.", en: "Check-in, please." },
+              { speaker: "B", ja: "お名前を お願いします。", kana: "おなまえを おねがいします。", romaji: "Onamae o onegaishimasu.", tc: "請問您的大名？", py: "Qǐngwèn nín de dàmíng?", en: "Your name, please." },
+              {
+                speaker: "A",
+                jaTemplate: "はい、{slot} です。",
+                kanaTemplate: "はい、{slot} です。",
+                romajiTemplate: "Hai, {slot} desu.",
+                tcTemplate: "好的，這是我的{slot}。",
+                pyTemplate: "Hǎo de, zhè shì wǒ de {slot}.",
+                enTemplate: "Yes, here is my {slot}.",
+                slotLabel: "提示するもの / What to show",
+                options: [
+                  { ja: "パスポート", kana: "ぱすぽーと", romaji: "pasupooto", tc: "護照", py: "hùzhào", en: "passport" },
+                  { ja: "予約 番号", kana: "よやく ばんごう", romaji: "yoyaku bangou", tc: "預約號碼", py: "yùyuē hàomǎ", en: "reservation number" }
+                ]
+              },
+              { speaker: "A", ja: "Wi-Fiの パスワードは 何ですか？", kana: "わいふぁいの ぱすわーどは なんですか？", romaji: "Waifai no pasuwaado wa nan desu ka?", tc: "請問Wi-Fi密碼是什麼？", py: "Qǐngwèn Wi-Fi mìmǎ shì shénme?", en: "What is the Wi-Fi password?" }
+            ]
+          },
+          {
+            title: "Dialogue 2: Luggage & Room Requests / 荷物預かり・部屋の困りごと",
+            context: "Leaving luggage before check-in or reporting an issue in your room.",
+            lines: [
+              { speaker: "A", ja: "荷物を 預けても いいですか？", kana: "にもつを あずけても いいですか？", romaji: "Nimotsu o azukete mo ii desu ka?", tc: "請問可以寄放行李嗎？", py: "Qǐngwèn kěyǐ jìfàng xínglǐ ma?", en: "May I leave my luggage here?" },
+              { speaker: "B", ja: "はい、大丈夫 です。お預かり します。", kana: "はい、だいじょうぶ です。おあずかり します。", romaji: "Hai, daijoubu desu. Oazukari shimasu.", tc: "好的，沒問題，幫您保管。", py: "Hǎo de, méi wèntí, bāng nín bǎoguǎn.", en: "Yes, no problem. We will keep it for you." },
+              {
+                speaker: "A",
+                jaTemplate: "すみません、{slot}。",
+                kanaTemplate: "すみません、{slot}。",
+                romajiTemplate: "Sumimasen, {slot}.",
+                tcTemplate: "不好意思，{slot}。",
+                pyTemplate: "Bù hǎoyìsi, {slot}.",
+                enTemplate: "Excuse me, {slot}.",
+                slotLabel: "部屋でのリクエスト / Room requests",
+                options: [
+                  { ja: "タオルを ください", kana: "たおるを ください", romaji: "taoru o kudasai", tc: "請給我毛巾", py: "qǐng gěi wǒ máojīn", en: "please give me towels" },
+                  { ja: "エアコンが 動きません", kana: "えあこんが うごきません", romaji: "eakon ga ugokimasen", tc: "冷氣不會動（壞了）", py: "lěngqì bú huì dòng", en: "the air conditioner isn't working" },
+                  { ja: "お湯が 出ません", kana: "おゆが でません", romaji: "oyu ga demasen", tc: "沒有熱水", py: "méiyǒu rèshuǐ", en: "there is no hot water" }
+                ]
+              }
+            ]
+          }
+        ],
+        vocabNotes: [
+          { ja: "チェックイン お願いします", kana: "ちぇっくいん おねがいします", romaji: "Chekkuin onegaishimasu", tc: "我要辦理入住", py: "Wǒ yào bànlǐ rùzhù", en: "Check-in, please" },
+          { ja: "チェックアウト お願いします", kana: "ちぇっくあうと おねがいします", romaji: "Chekkuauto onegaishimasu", tc: "我要辦理退房", py: "Wǒ yào bànlǐ tuìfáng", en: "Check-out, please" },
+          { ja: "荷物を 預けても いいですか？", kana: "にもつを あずけても いいですか？", romaji: "Nimotsu o azukete mo ii desu ka?", tc: "可以寄放行李嗎？", py: "Kěyǐ jìfàng xínglǐ ma?", en: "Can I store my luggage?" }
+        ],
+        bonusTips: [
+          {
+            icon: "👞",
+            title: "Taking Off Shoes & Toilet Slippers (靴を脱ぐルール・トイレスリッパ)",
+            en: "At traditional inns (Ryokan) or tatami rooms, take off your shoes at the raised entrance step (genkan). Switch to the special \"toilet slippers\" inside the restroom, and remember to take them off when stepping back out!",
+            sampleJa: "失礼します",
+            sampleSub: "Shitsurei shimasu (Excuse me for entering)"
+          },
+          {
+            icon: "🧳",
+            title: "Hands-Free Luggage Delivery (手ぶら観光・宅急便)",
+            en: "Most hotel front desks can ship your large suitcases directly to your next hotel or the airport via Takkyubin (Black Cat) for around 2,000–3,000 yen, so you don't have to carry heavy bags on trains!",
+            sampleJa: "荷物を 送りたいです",
+            sampleSub: "Nimotsu o okuritai desu (I'd like to send my luggage)"
+          }
+        ]
+      },
+      {
+        id: 3,
+        enTitle: "Restaurant & Ordering",
+        title: "レストラン・注文",
+        tcTitle: "點餐",
+        icon: "🍜",
+        enDesc: "Entering restaurants, telling party size, ordering food, spice levels, and paying.",
+        desc: "日本の飲食店での入店、人数伝え、料理の注文、辛さ調整、お会計の超実用フレーズ。",
+        dialogues: [
+          {
+            title: "Dialogue 1: Entering & Menu / 入店・人数を伝える・メニュー",
+            context: "What to say right when you walk into a Japanese restaurant.",
+            lines: [
+              { speaker: "B", ja: "いらっしゃいませ！ 何名様 ですか？", kana: "いらっしゃいませ！ なんめいさま ですか？", romaji: "Irasshaimase! Nanmeisama desu ka?", tc: "歡迎光臨！請問幾位？", py: "Huānyíng guānglín! Qǐngwèn jǐ wèi?", en: "Welcome! How many people?" },
+              {
+                speaker: "A",
+                jaTemplate: "{slot} です。",
+                kanaTemplate: "{slot} です。",
+                romajiTemplate: "{slot} desu.",
+                tcTemplate: "{slot}。",
+                pyTemplate: "{slot}.",
+                enTemplate: "{slot}.",
+                slotLabel: "人数 / Number of people",
+                options: [
+                  { ja: "1人", kana: "ひとり", romaji: "Hitori", tc: "1位", py: "Yí wèi", en: "One person" },
+                  { ja: "2人", kana: "ふたり", romaji: "Futari", tc: "2位", py: "Liǎng wèi", en: "Two people" },
+                  { ja: "3人", kana: "さんにん", romaji: "Sannin", tc: "3位", py: "Sān wèi", en: "Three people" },
+                  { ja: "4人", kana: "よにん", romaji: "Yonin", tc: "4位", py: "Sì wèi", en: "Four people" }
+                ]
+              },
+              {
+                speaker: "A",
+                jaTemplate: "{slot}の メニューは ありますか？",
+                kanaTemplate: "{slot}の めにゅーは ありますか？",
+                romajiTemplate: "{slot} no menyuu wa arimasu ka?",
+                tcTemplate: "請問有{slot}菜單嗎？",
+                pyTemplate: "Qǐngwèn yǒu {slot} càidān ma?",
+                enTemplate: "Do you have an {slot} menu?",
+                slotLabel: "メニュー言語 / Menu language",
+                options: [
+                  { ja: "英語", kana: "えいご", romaji: "Eigo", tc: "英文", py: "Yīngwén", en: "English" },
+                  { ja: "中国語", kana: "ちゅうごくご", romaji: "Chuugokugo", tc: "中文", py: "Zhōngwén", en: "Chinese" },
+                  { ja: "写真", kana: "しゃしん", romaji: "Shashin", tc: "有照片", py: "Yǒu zhàopiàn", en: "picture" }
+                ]
+              }
+            ]
+          },
+          {
+            title: "Dialogue 2: Ordering & Paying / 注文する・お会計",
+            context: "Pointing at the menu and ordering with '〜を お願いします'.",
+            lines: [
+              {
+                speaker: "A",
+                jaTemplate: "すみません、{slot}を お願いします。",
+                kanaTemplate: "すみません、{slot}を おねがいします。",
+                romajiTemplate: "Sumimasen, {slot} o onegaishimasu.",
+                tcTemplate: "不好意思，我要{slot}。",
+                pyTemplate: "Bù hǎoyìsi, wǒ yào {slot}.",
+                enTemplate: "Excuse me, {slot}, please.",
+                slotLabel: "日本の人気グルメ / Japanese dishes",
+                options: [
+                  { ja: "これ", kana: "これ", romaji: "kore", tc: "這個", py: "zhège", en: "this one" },
+                  { ja: "ラーメン", kana: "らーめん", romaji: "raamen", tc: "拉麵", py: "lāmiàn", en: "ramen" },
+                  { ja: "お寿司", kana: "おすし", romaji: "osushi", tc: "壽司", py: "shòusī", en: "sushi" },
+                  { ja: "生ビール", kana: "なまびーる", romaji: "namabiiru", tc: "生啤酒", py: "shēngpíjiǔ", en: "draft beer" },
+                  { ja: "おすすめ", kana: "おすすめ", romaji: "osusume", tc: "推薦的料理", py: "tuījiàn de liàolǐ", en: "your recommendation" }
+                ]
+              },
+              { speaker: "A", ja: "辛く しないで ください。", kana: "からく しないで ください。", romaji: "Karaku shinaide kudasai.", tc: "請不要辣。", py: "Qǐng búyào là.", en: "Not spicy, please." },
+              { speaker: "A", ja: "お水を ください。", kana: "おみずを ください。", romaji: "Omizu o kudasai.", tc: "請給我水。", py: "Qǐng gěi wǒ shuǐ.", en: "Water, please." },
+              {
+                speaker: "A",
+                jaTemplate: "お会計を お願いします。{slot}で お願いします。",
+                kanaTemplate: "おかいけいを おねがいします。{slot}で おねがいします。",
+                romajiTemplate: "Okaikei o onegaishimasu. {slot} de onegaishimasu.",
+                tcTemplate: "我要結帳，請用{slot}付款。",
+                pyTemplate: "Wǒ yào jiézhàng, qǐng yòng {slot} fùkuǎn.",
+                enTemplate: "Check, please. I'll pay by {slot}.",
+                slotLabel: "支払い方法 / Payment method",
+                options: [
+                  { ja: "カード", kana: "かーど", romaji: "Kaado", tc: "信用卡", py: "xìnyòngkǎ", en: "credit card" },
+                  { ja: "現金", kana: "げんきん", romaji: "Genkin", tc: "現金", py: "xiànjīn", en: "cash" },
+                  { ja: "スイカ", kana: "すいか", romaji: "Suika", tc: "西瓜卡", py: "Suica", en: "Suica / IC card" }
+                ]
+              }
+            ]
+          }
+        ],
+        vocabNotes: [
+          { ja: "これを お願いします", kana: "これを おねがいします", romaji: "Kore o onegaishimasu", tc: "我要這個", py: "Wǒ yào zhège", en: "This one, please" },
+          { ja: "お会計 お願いします", kana: "おかいけい おねがいします", romaji: "Okaikei onegaishimasu", tc: "麻煩結帳", py: "Máfan jiézhàng", en: "Check, please" },
+          { ja: "ごちそうさまでした", kana: "ごちそうさまでした", romaji: "Gochisousama deshita", tc: "謝謝招待（非常好吃）", py: "Xièxie zhāodài", en: "Thank you for the meal" }
+        ],
+        bonusTips: [
+          {
+            icon: "💧",
+            title: "Free Ice Water & Wet Towels (お水とおしぼりは基本無料)",
+            en: "At almost all Japanese restaurants, \"Omizu\" (tap water, usually served ice-cold even in winter!) and \"Oshibori\" (wet hand towel) are completely free. Prefer plain hot water? Ask for \"Sayu o kudasai\" (白湯をください).",
+            sampleJa: "白湯を ください",
+            sampleSub: "Sayu o kudasai (Plain hot water, please)"
+          },
+          {
+            icon: "🧾",
+            title: "Pay at the Front Register, Not at the Table (お会計はレジで)",
+            en: "Except for upscale dining or izakayas, you usually don't pay at your table. Bring the check slip left on your table to the front register near the exit and say \"Okaikei onegaishimasu\".",
+            sampleJa: "お会計 お願いします",
+            sampleSub: "Okaikei onegaishimasu (Check, please)"
+          }
+        ]
+      },
+      {
+        id: 4,
+        enTitle: "Shopping & Tax-Free",
+        title: "ショッピング・免税",
+        tcTitle: "購物",
+        icon: "🛍️",
+        enDesc: "Checking color stock, trying on clothes/shoes, gift wrapping, and tax-free shopping.",
+        desc: "色別の在庫確認、服や靴の試着、サイズ感の伝え方、購入決定・見送り、プレゼント包装・免税の聞き方。",
+        dialogues: [
+          {
+            title: "Dialogue 1: Color Stock & Trying On / 色別の在庫確認・試着（服・靴など）",
+            context: "Checking stock by color and asking to try on shoes, clothes, or hats.",
+            lines: [
+              {
+                speaker: "A",
+                jaTemplate: "すみません、{slot}色の 在庫は ありますか？",
+                kanaTemplate: "すみません、{slot}いろの ざいこは ありますか？",
+                romajiTemplate: "Sumimasen, {slot}-iro no zaiko wa arimasu ka?",
+                tcTemplate: "不好意思，請問有{slot}色的庫存嗎？",
+                pyTemplate: "Bù hǎoyìsi, qǐngwèn yǒu {slot}sè de kùcún ma?",
+                enTemplate: "Excuse me, do you have this in {slot} in stock?",
+                slotLabel: "色のバリエーション / Colors",
+                options: [
+                  { ja: "黒", kana: "くろ", romaji: "kuro", tc: "黑", py: "hēi", en: "black" },
+                  { ja: "白", kana: "しろ", romaji: "shiro", tc: "白", py: "bái", en: "white" },
+                  { ja: "青", kana: "あお", romaji: "ao", tc: "藍", py: "lán", en: "blue" },
+                  { ja: "赤", kana: "あか", romaji: "aka", tc: "紅", py: "hóng", en: "red" },
+                  { ja: "茶", kana: "ちゃ", romaji: "cha", tc: "咖啡", py: "kāfēi", en: "brown" }
+                ]
+              },
+              { speaker: "B", ja: "はい、ございます。どうぞ！", kana: "はい、ございます。どうぞ！", romaji: "Hai, gozaimasu. Douzo!", tc: "有的，請參考看看！", py: "Yǒu de, qǐng cānkǎo kànkàn!", en: "Yes, we have it. Here you go!" },
+              {
+                speaker: "A",
+                jaTemplate: "{slot} みても いいですか？",
+                kanaTemplate: "{slot} みても いいですか？",
+                romajiTemplate: "{slot} mite mo ii desu ka?",
+                tcTemplate: "請問可以{slot}嗎？",
+                pyTemplate: "Qǐngwèn kěyǐ {slot} ma?",
+                enTemplate: "May I {slot}?",
+                slotLabel: "試着・お試し（動詞の使い分け）/ Trying on items",
+                options: [
+                  { ja: "靴を 履いて", kana: "くつを はいて", romaji: "kutsu o haite", tc: "試穿鞋子", py: "shìchuān xiézi", en: "try on these shoes" },
+                  { ja: "服を 着て", kana: "ふくを きて", romaji: "fuku o kite", tc: "試穿衣服", py: "shìchuān yīfú", en: "try on these clothes" },
+                  { ja: "試着 して", kana: "しちゃく して", romaji: "shichaku shite", tc: "試穿", py: "shìchuān", en: "try this on" },
+                  { ja: "帽子を かぶって", kana: "ぼうしを かぶって", romaji: "boushi o kabutte", tc: "試戴帽子", py: "shìdài màozi", en: "try on this hat" }
+                ]
+              },
+              { speaker: "B", ja: "はい、どうぞ。試着室は あそこ です。", kana: "はい、どうぞ。しちゃくしつは あそこ です。", romaji: "Hai, douzo. Shichakushitsu wa asoko desu.", tc: "好的，請便，試衣間在那邊。", py: "Hǎo de, qǐngbiàn, shìyījiān zài nàbiān.", en: "Yes, go ahead. The fitting room is over there." }
+            ]
+          },
+          {
+            title: "Dialogue 2: Fitting Feedback & Decision / 試着後の感想・買うかやめるか",
+            context: "Saying if an item is too big/small and deciding whether to buy it or pass.",
+            lines: [
+              {
+                speaker: "A",
+                jaTemplate: "ちょっと {slot} です。",
+                kanaTemplate: "ちょっと {slot} です。",
+                romajiTemplate: "Chotto {slot} desu.",
+                tcTemplate: "有點{slot}。",
+                pyTemplate: "Yǒudiǎn {slot}.",
+                enTemplate: "It's a little {slot}.",
+                slotLabel: "サイズ感 / Fit feedback",
+                options: [
+                  { ja: "大きい", kana: "おおきい", romaji: "ookii", tc: "太大了", py: "tài dà le", en: "too big" },
+                  { ja: "小さい", kana: "ちいさい", romaji: "chiisai", tc: "太小了", py: "tài xiǎo le", en: "too small" },
+                  { ja: "長い", kana: "ながい", romaji: "nagai", tc: "太長了", py: "tài cháng le", en: "too long" },
+                  { ja: "短い", kana: "みじかい", romaji: "mijikai", tc: "太短了", py: "tài duǎn le", en: "too short" }
+                ]
+              },
+              { speaker: "B", ja: "他の サイズを お持ち しますね。", kana: "ほかの さいずを おもち しますね。", romaji: "Hoka no saizu o omochi shimasu ne.", tc: "我幫您拿其他尺寸喔。", py: "Wǒ bāng nín ná qítā chǐcùn o.", en: "I'll bring another size for you." },
+              {
+                speaker: "A",
+                jaTemplate: "{slot}",
+                kanaTemplate: "{slot}",
+                romajiTemplate: "{slot}",
+                tcTemplate: "{slot}",
+                pyTemplate: "{slot}",
+                enTemplate: "{slot}",
+                slotLabel: "購入決定・見送り / Buy or pass",
+                options: [
+                  { ja: "これに します！", kana: "これに します！", romaji: "Kore ni shimasu!", tc: "我要買這個！", py: "Wǒ yào mǎi zhège!", en: "I'll take this one!" },
+                  { ja: "やっぱり やめて おきます。", kana: "やっぱり やめて おきます。", romaji: "Yappari yamete okimasu.", tc: "我再考慮一下，先不用了。", py: "Wǒ zài kǎolǜ yíxià, xiān búyòng le.", en: "I think I'll pass after all." }
+                ]
+              }
+            ]
+          },
+          {
+            title: "Dialogue 3: Prices, Gift Wrapping & Tax-Free / 値段・プレゼント包装・免税手続き",
+            context: "Asking prices, requesting gift wrapping, and doing tax-free checkout.",
+            lines: [
+              { speaker: "A", ja: "これは いくら ですか？", kana: "これは いくら ですか？", romaji: "Kore wa ikura desu ka?", tc: "請問這個多少錢？", py: "Qǐngwèn zhège duōshǎo qián?", en: "How much is this?" },
+              { speaker: "A", ja: "プレゼント用に できますか？", kana: "ぷれぜんとように できますか？", romaji: "Purezento-you ni dekimasu ka?", tc: "請問可以幫我包裝嗎？", py: "Qǐngwèn kěyǐ bāng wǒ bāozhuāng ma?", en: "Can you gift-wrap this?" },
+              { speaker: "B", ja: "はい、大丈夫 です。", kana: "はい、だいじょうぶ です。", romaji: "Hai, daijoubu desu.", tc: "好的，沒問題。", py: "Hǎo de, méi wèntí.", en: "Yes, no problem." },
+              { speaker: "A", ja: "免税は できますか？", kana: "めんぜいは できますか？", romaji: "Menzei wa dekimasu ka?", tc: "請問可以退稅嗎？", py: "Qǐngwèn kěyǐ tuìshuì ma?", en: "Can I get tax-free?" },
+              { speaker: "B", ja: "はい、できます。パスポートを お願いします。", kana: "はい、できます。ぱすぽーとを おねがいします。", romaji: "Hai, dekimasu. Pasupooto o onegaishimasu.", tc: "可以，請出示您的護照。", py: "Kěyǐ, qǐng chūshì nín de hùzhào.", en: "Yes, you can. Your passport, please." }
+            ]
+          }
+        ],
+        vocabNotes: [
+          { ja: "これに します！", kana: "これに します！", romaji: "Kore ni shimasu!", tc: "我要買這個！", py: "Wǒ yào mǎi zhège!", en: "I'll take this one!" },
+          { ja: "やっぱり やめて おきます。", kana: "やっぱり やめて おきます。", romaji: "Yappari yamete okimasu.", tc: "我再考慮一下，先不用了。", py: "Wǒ zài kǎolǜ yíxià, xiān búyòng le.", en: "I'll pass after all." },
+          { ja: "プレゼント用に できますか？", kana: "ぷれぜんとように できますか？", romaji: "Purezento-you ni dekimasu ka?", tc: "可以幫我包裝嗎？", py: "Kěyǐ bāng wǒ bāozhuāng ma?", en: "Can you gift-wrap this?" },
+          { ja: "免税は できますか？", kana: "めんぜいは できますか？", romaji: "Menzei wa dekimasu ka?", tc: "可以退稅嗎？", py: "Kěyǐ tuìshuì ma?", en: "Is tax-free available?" }
+        ],
+        bonusTips: [
+          {
+            icon: "🛍️",
+            title: "Don't Open Tax-Free Bags in Japan! (免税袋は出国まで開封厳禁)",
+            en: "When buying tax-free consumables (snacks, cosmetics, medicine) over 5,000 yen (before tax), staff seal them in a special clear bag. Do NOT open this bag while in Japan, or customs may charge you the 10% consumption tax!",
+            sampleJa: "免税は できますか？",
+            sampleSub: "Menzei wa dekimasu ka? (Is tax-free available?)"
+          },
+          {
+            icon: "💳",
+            title: "Use the Cash Tray at Checkout (レジのコイントレイにお金を置く)",
+            en: "When paying at any Japanese counter, place your cash or credit card onto the small tray on the counter rather than handing it directly into the cashier's hand.",
+            sampleJa: "カードで お願いします",
+            sampleSub: "Kaado de onegaishimasu (By card, please)"
+          }
+        ]
+      },
+      {
+        id: 5,
+        enTitle: "Trains & Buses",
+        title: "電車・バス・移動",
+        tcTitle: "交通",
+        icon: "🚆",
+        enDesc: "Confirming train destinations, buying tickets, and asking how long it takes.",
+        desc: "電車やバスの行き先確認、切符の買い方、所要時間の聞き方。",
+        dialogues: [
+          {
+            title: "Dialogue 1: Checking Direction & Destination / 行き先と乗り場の確認",
+            context: "Confirming you are boarding the right train or bus.",
+            lines: [
+              {
+                speaker: "A",
+                jaTemplate: "すみません、この 電車は {slot}に 行きますか？",
+                kanaTemplate: "すみません、この でんしゃは {slot}に いきますか？",
+                romajiTemplate: "Sumimasen, kono densha wa {slot} ni ikimasu ka?",
+                tcTemplate: "不好意思，這班電車有到{slot}嗎？",
+                pyTemplate: "Bù hǎoyìsi, zhè bān diànchē yǒu dào {slot} ma?",
+                enTemplate: "Excuse me, does this train go to {slot}?",
+                slotLabel: "目的地 / Popular destinations",
+                options: [
+                  { ja: "東京", kana: "とうきょう", romaji: "Toukyou", tc: "東京", py: "Dōngjīng", en: "Tokyo" },
+                  { ja: "新宿", kana: "しんじゅく", romaji: "Shinjuku", tc: "新宿", py: "Xīnsù", en: "Shinjuku" },
+                  { ja: "渋谷", kana: "しぶや", romaji: "Shibuya", tc: "澀谷", py: "Sègǔ", en: "Shibuya" },
+                  { ja: "京都", kana: "きょうと", romaji: "Kyouto", tc: "京都", py: "Jīngdū", en: "Kyoto" },
+                  { ja: "大阪", kana: "おおさか", romaji: "Oosaka", tc: "大阪", py: "Dàbǎn", en: "Osaka" },
+                  { ja: "空港", kana: "くうこう", romaji: "Kuukou", tc: "機場", py: "Jīchǎng", en: "the airport" }
+                ]
+              },
+              { speaker: "B", ja: "はい、行きますよ。3番線 です。", kana: "はい、いきますよ。さんばんせん です。", romaji: "Hai, ikimasu yo. Sanbansen desu.", tc: "有喔，在3號月台。", py: "Yǒu o, zài sān hào yuètái.", en: "Yes, it does. It's Platform 3." },
+              { speaker: "A", ja: "どのくらい かかりますか？", kana: "どのくらい かかりますか？", romaji: "Donokurai kakarimasu ka?", tc: "請問要花多久時間？", py: "Qǐngwèn yào huā duōjiǔ shíjiān?", en: "How long does it take?" }
+            ]
+          },
+          {
+            title: "Dialogue 2: Buying Tickets / 切符を買う",
+            context: "Buying train or bus tickets at the counter.",
+            lines: [
+              {
+                speaker: "A",
+                jaTemplate: "{slot}まで 1枚 ください。",
+                kanaTemplate: "{slot}まで いちまい ください。",
+                romajiTemplate: "{slot} made ichimai kudasai.",
+                tcTemplate: "請給我一張到{slot}的票。",
+                pyTemplate: "Qǐng gěi wǒ yì zhāng dào {slot} de piào.",
+                enTemplate: "One ticket to {slot}, please.",
+                slotLabel: "行き先 / Destination",
+                options: [
+                  { ja: "新宿", kana: "しんじゅく", romaji: "Shinjuku", tc: "新宿", py: "Xīnsù", en: "Shinjuku" },
+                  { ja: "東京", kana: "とうきょう", romaji: "Toukyou", tc: "東京", py: "Dōngjīng", en: "Tokyo" },
+                  { ja: "京都", kana: "きょうと", romaji: "Kyouto", tc: "京都", py: "Jīngdū", en: "Kyoto" },
+                  { ja: "空港", kana: "くうこう", romaji: "Kuukou", tc: "機場", py: "Jīchǎng", en: "the airport" }
+                ]
+              },
+              { speaker: "A", ja: "次の 電車は 何時 ですか？", kana: "つぎの でんしゃは なんじ ですか？", romaji: "Tsugi no densha wa nanji desu ka?", tc: "請問下一班電車是幾點？", py: "Qǐngwèn xià yì bān diànchē shì jǐ diǎn?", en: "What time is the next train?" }
+            ]
+          }
+        ],
+        vocabNotes: [
+          { ja: "〜まで 1枚 ください", kana: "〜まで いちまい ください", romaji: "〜 made ichimai kudasai", tc: "請給我一張到〜的票", py: "Qǐng gěi wǒ yì zhāng dào 〜 de piào", en: "One ticket to 〜, please" },
+          { ja: "どのくらい かかりますか？", kana: "どのくらい かかりますか？", romaji: "Donokurai kakarimasu ka?", tc: "要多久時間？", py: "Yào duōjiǔ shíjiān?", en: "How long does it take?" }
+        ],
+        bonusTips: [
+          {
+            icon: "📵",
+            title: "Silent Mode & Priority Seats on Trains (電車内のマナー)",
+            en: "Set your phone to silent (\"Manner Mode\") and avoid phone calls inside trains and buses. Seats near the ends of train cars are Priority Seats (Yuusen-seki) reserved for seniors, pregnant women, and injured passengers.",
+            sampleJa: "すみません、失礼します",
+            sampleSub: "Sumimasen, shitsurei shimasu (Excuse me, getting off)"
+          },
+          {
+            icon: "🐧",
+            title: "Suica / PASMO Works Beyond Trains (交通系ICカードは街中でも大活躍)",
+            en: "IC cards like Suica, PASMO, and ICOCA (including Apple Wallet / Google Pay versions) work not only on trains and buses, but also at convenience stores, vending machines, coin lockers, and many cafes!",
+            sampleJa: "スイカで お願いします",
+            sampleSub: "Suika de onegaishimasu (Pay by Suica, please)"
+          }
+        ]
+      },
+      {
+        id: 6,
+        enTitle: "Help & Emergencies",
+        title: "困った時・緊急",
+        tcTitle: "急難救助",
+        icon: "🚨",
+        enDesc: "Reporting lost items at police boxes (Koban) and emergency calls.",
+        desc: "パスポートや財布をなくした時、道に迷った時、緊急時の短いSOS表現。",
+        dialogues: [
+          {
+            title: "Dialogue 1: Lost Items & Koban / 落とし物・交番での相談",
+            context: "Reporting a lost passport, wallet, or phone at a Japanese police box (Koban).",
+            lines: [
+              { speaker: "A", ja: "すみません、交番は どこですか？", kana: "すみません、こうばんは どこですか？", romaji: "Sumimasen, kouban wa doko desu ka?", tc: "不好意思，請問派出所（交番）在哪裡？", py: "Bù hǎoyìsi, qǐngwèn pàichūsuǒ zài nǎlǐ?", en: "Excuse me, where is the police box (Koban)?" },
+              {
+                speaker: "A",
+                jaTemplate: "{slot}を なくしました。",
+                kanaTemplate: "{slot}を なくしました。",
+                romajiTemplate: "{slot} o nakushimashita.",
+                tcTemplate: "我的{slot}不見了。",
+                pyTemplate: "Wǒ de {slot} bújiàn le.",
+                enTemplate: "I lost my {slot}.",
+                slotLabel: "なくしたもの / Lost item",
+                options: [
+                  { ja: "パスポート", kana: "ぱすぽーと", romaji: "pasupooto", tc: "護照", py: "hùzhào", en: "passport" },
+                  { ja: "財布", kana: "さいふ", romaji: "saifu", tc: "錢包", py: "qiánbāo", en: "wallet" },
+                  { ja: "スマホ", kana: "すまほ", romaji: "sumaho", tc: "手機", py: "shǒujī", en: "smartphone" },
+                  { ja: "カバン", kana: "かばん", romaji: "kaban", tc: "包包", py: "bāobāo", en: "bag" }
+                ]
+              },
+              { speaker: "A", ja: "日本語が わかりません。", kana: "にほんごが わかりません。", romaji: "Nihongo ga wakarimasen.", tc: "我不懂日文。", py: "Wǒ bù dǒng Rìwén.", en: "I don't understand Japanese." }
+            ]
+          },
+          {
+            title: "Dialogue 2: Urgent SOS / 緊急時の短い呼びかけ",
+            context: "Crucial phrases for emergencies (Police: 110, Ambulance/Fire: 119).",
+            lines: [
+              {
+                speaker: "A",
+                jaTemplate: "{slot}！",
+                kanaTemplate: "{slot}！",
+                romajiTemplate: "{slot}!",
+                tcTemplate: "{slot}！",
+                pyTemplate: "{slot}!",
+                enTemplate: "{slot}!",
+                slotLabel: "緊急コール / Urgent calls",
+                options: [
+                  { ja: "助けて ください", kana: "たすけて ください", romaji: "Tasukete kudasai", tc: "請救救我", py: "Qǐng jiùjiù wǒ", en: "Help me, please" },
+                  { ja: "警察を 呼んで ください", kana: "けいさつを よんで ください", romaji: "Keisatsu o yonde kudasai", tc: "請叫警察（110）", py: "Qǐng jiào jǐngchá", en: "Call the police" },
+                  { ja: "救急車を 呼んで ください", kana: "きゅうきゅうしゃを よんで ください", romaji: "Kyuukyuusha o yonde kudasai", tc: "請叫救護車（119）", py: "Qǐng jiào jiùhùchē", en: "Call an ambulance" },
+                  { ja: "危ない", kana: "あぶない", romaji: "Abunai", tc: "危險", py: "Wéixiǎn", en: "Watch out / Danger" }
+                ]
+              }
+            ]
+          }
+        ],
+        vocabNotes: [
+          { ja: "助けて ください！", kana: "たすけて ください！", romaji: "Tasukete kudasai!", tc: "救命！請幫幫我！", py: "Jiùmìng! Qǐng bāngbāng wǒ!", en: "Help me, please!" },
+          { ja: "日本語が わかりません", kana: "にほんごが わかりません", romaji: "Nihongo ga wakarimasen", tc: "我不懂日文", py: "Wǒ bù dǒng Rìwén", en: "I don't understand Japanese" }
+        ],
+        bonusTips: [
+          {
+            icon: "👮",
+            title: "Koban (Police Boxes) Help with Directions Too (交番は道案内もOK)",
+            en: "Neighborhood police boxes called \"Koban\" (交番) are found outside almost every major station. Officers are very friendly and routinely help travelers find hotels, addresses, or lost items.",
+            sampleJa: "交番は どこですか？",
+            sampleSub: "Kouban wa doko desu ka? (Where is the police box?)"
+          },
+          {
+            icon: "📞",
+            title: "Emergency Numbers & 24/7 Multilingual Hotline (緊急番号 110 / 119)",
+            en: "Dial 110 for Police and 119 for Ambulance/Fire (free from any phone). For 24/7 tourist/medical support in English or Chinese, call the JNTO Japan Visitor Hotline at 050-3816-2787.",
+            sampleJa: "助けて ください！",
+            sampleSub: "Tasukete kudasai! (Help me, please!)"
+          }
+        ]
+      },
+      {
+        id: 14,
+        enTitle: "Convenience Store",
+        title: "コンビニ・スーパー",
+        tcTitle: "超商・超市",
+        icon: "🏪",
+        enDesc: "Bags, microwaving bento, paying with Suica/IC card, and topping up.",
+        desc: "日本のコンビニレジで必ず聞かれる「袋」「温め」「支払い・チャージ」の完全攻略。",
+        dialogues: [
+          {
+            title: "Dialogue 1: Bag, Microwave & IC Card / レジ袋・お弁当温め・支払い",
+            context: "Master the 3 classic questions at 7-Eleven, FamilyMart, and Lawson.",
+            lines: [
+              { speaker: "B", ja: "レジ袋は ご利用 ですか？", kana: "れじぶくろは ごりよう ですか？", romaji: "Rejibukuro wa goriyou desu ka?", tc: "請問需要塑膠袋嗎？", py: "Qǐngwèn xūyào sùjiāodài ma?", en: "Do you need a plastic bag?" },
+              {
+                speaker: "A",
+                jaTemplate: "{slot}。",
+                kanaTemplate: "{slot}。",
+                romajiTemplate: "{slot}.",
+                tcTemplate: "{slot}。",
+                pyTemplate: "{slot}.",
+                enTemplate: "{slot}.",
+                slotLabel: "レジ袋の返答 / Bag reply",
+                options: [
+                  { ja: "大丈夫 です", kana: "だいじょうぶ です", romaji: "Daijoubu desu", tc: "不用了，謝謝", py: "Búyòng le, xièxie", en: "No thanks, I'm good" },
+                  { ja: "1枚 お願いします", kana: "いちまい おねがいします", romaji: "Ichimai onegaishimasu", tc: "請給我一個袋子", py: "Qǐng gěi wǒ yí gè dàizi", en: "One bag, please" }
+                ]
+              },
+              { speaker: "B", ja: "お弁当 温めますか？", kana: "おべんとう あたためますか？", romaji: "Obentou atatamemasu ka?", tc: "請問便當需要微波加熱嗎？", py: "Qǐngwèn biàndāng xūyào wéibō jiārè ma?", en: "Would you like your bento heated up?" },
+              {
+                speaker: "A",
+                jaTemplate: "{slot}。",
+                kanaTemplate: "{slot}。",
+                romajiTemplate: "{slot}.",
+                tcTemplate: "{slot}。",
+                pyTemplate: "{slot}.",
+                enTemplate: "{slot}.",
+                slotLabel: "温めの返答 / Heating reply",
+                options: [
+                  { ja: "はい、お願いします", kana: "はい、おねがいします", romaji: "Hai, onegaishimasu", tc: "好的，麻煩你", py: "Hǎo de, máfan nǐ", en: "Yes, please" },
+                  { ja: "いいえ、大丈夫 です", kana: "いいえ、だいじょうぶ です", romaji: "Iie, daijoubu desu", tc: "不用了，謝謝", py: "Búyòng le, xièxie", en: "No, it's fine" }
+                ]
+              },
+              {
+                speaker: "A",
+                jaTemplate: "{slot}で お願いします。",
+                kanaTemplate: "{slot}で おねがいします。",
+                romajiTemplate: "{slot} de onegaishimasu.",
+                tcTemplate: "我要用{slot}付款。",
+                pyTemplate: "Wǒ yào yòng {slot} fùkuǎn.",
+                enTemplate: "I'll pay with {slot}.",
+                slotLabel: "支払い方法 / Payment method",
+                options: [
+                  { ja: "スイカ", kana: "すいか", romaji: "Suika", tc: "西瓜卡 (Suica)", py: "Suica", en: "Suica / IC card" },
+                  { ja: "カード", kana: "かーど", romaji: "Kaado", tc: "信用卡", py: "xìnyòngkǎ", en: "credit card" },
+                  { ja: "現金", kana: "げんきん", romaji: "Genkin", tc: "現金", py: "xiànjīn", en: "cash" }
+                ]
+              }
+            ]
+          },
+          {
+            title: "Dialogue 2: Chopsticks & Charging IC Card / お箸・ICカードチャージ",
+            context: "Asking for chopsticks/spoons or topping up your Suica/PASMO at the register.",
+            lines: [
+              {
+                speaker: "A",
+                jaTemplate: "すみません、{slot}を ください。",
+                kanaTemplate: "すみません、{slot}を ください。",
+                romajiTemplate: "Sumimasen, {slot} o kudasai.",
+                tcTemplate: "不好意思，請給我{slot}。",
+                pyTemplate: "Bù hǎoyìsi, qǐng gěi wǒ {slot}.",
+                enTemplate: "Excuse me, {slot}, please.",
+                slotLabel: "カトラリー・おしぼり / Utensils",
+                options: [
+                  { ja: "お箸", kana: "おはし", romaji: "ohashi", tc: "筷子", py: "kuàizi", en: "chopsticks" },
+                  { ja: "スプーン", kana: "すぷーん", romaji: "supuun", tc: "湯匙", py: "tāngchí", en: "a spoon" },
+                  { ja: "ストロー", kana: "すとろー", romaji: "sutoroo", tc: "吸管", py: "xīguǎn", en: "a straw" },
+                  { ja: "おしぼり", kana: "おしぼり", romaji: "oshibori", tc: "濕紙巾", py: "shīzhǐjīn", en: "a wet wipe" }
+                ]
+              },
+              {
+                speaker: "A",
+                jaTemplate: "スイカに {slot} チャージ お願いします。",
+                kanaTemplate: "すいかに {slot} ちゃーじ おねがいします。",
+                romajiTemplate: "Suika ni {slot} chaaji onegaishimasu.",
+                tcTemplate: "請幫我的西瓜卡儲值{slot}。",
+                pyTemplate: "Qǐng bāng wǒ de Suica chǔzhí {slot}.",
+                enTemplate: "Please charge {slot} onto my Suica.",
+                slotLabel: "チャージ金額 / Top-up amount",
+                options: [
+                  { ja: "1,000円", kana: "せんえん", romaji: "sen-en", tc: "1,000日圓", py: "yìqiān Rìyuán", en: "1,000 yen" },
+                  { ja: "2,000円", kana: "にせんえん", romaji: "nisen-en", tc: "2,000日圓", py: "liǎngqiān Rìyuán", en: "2,000 yen" },
+                  { ja: "3,000円", kana: "さんぜんえん", romaji: "sanzen-en", tc: "3,000日圓", py: "sānqiān Rìyuán", en: "3,000 yen" },
+                  { ja: "5,000円", kana: "ごせんえん", romaji: "gosen-en", tc: "5,000日圓", py: "wǔqiān Rìyuán", en: "5,000 yen" }
+                ]
+              },
+              { speaker: "B", ja: "はい、こちらに タッチして ください。", kana: "はい、こちらに たっちして ください。", romaji: "Hai, kochira ni tacchi shite kudasai.", tc: "好的，請在這裡感應一下。", py: "Hǎo de, qǐng zài zhèlǐ gǎnyìng yíxià.", en: "Yes, please tap your card here." }
+            ]
+          }
+        ],
+        vocabNotes: [
+          { ja: "大丈夫 です", kana: "だいじょうぶ です", romaji: "Daijoubu desu", tc: "不用了，謝謝", py: "Búyòng le, xièxie", en: "No thanks, I'm good" },
+          { ja: "お箸を ください", kana: "おはしを ください", romaji: "Ohashi o kudasai", tc: "請給我筷子", py: "Qǐng gěi wǒ kuàizi", en: "Chopsticks, please" },
+          { ja: "チャージ お願いします", kana: "ちゃーじ おねがいします", romaji: "Chaaji onegaishimasu", tc: "我要儲值", py: "Wǒ yào chǔzhí", en: "Top-up, please" }
+        ],
+        bonusTips: [
+          {
+            icon: "🗑️",
+            title: "Trash Bins Are Inside Convenience Stores (街中のゴミ箱とコンビニ活用)",
+            en: "Public trash cans are rare on Japanese streets, so carry a small bag for wrappers and dispose of them inside convenience store bins (near the entrance or magazine rack) when buying drinks or snacks.",
+            sampleJa: "ありがとうございます",
+            sampleSub: "Arigatou gozaimasu (Thank you)"
+          },
+          {
+            icon: "🚶",
+            title: "Avoid Eating While Walking (食べ歩きマナー)",
+            en: "In Japan, eating or drinking while walking down busy streets or inside trains is generally avoided. Enjoy convenience store snacks at the eat-in corner, on a park bench, or right beside the store entrance.",
+            sampleJa: "ここで 食べても いいですか？",
+            sampleSub: "Koko de tabete mo ii desu ka? (May I eat here?)"
+          }
+        ]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 章別かんたん日本語クイズデータ
+     * =========================================================================
+     */
+    const quizzesData = {
+      0: [
+        {
+          q: "店員さんに「ポイントカードはお持ちですか？」と聞かれました。旅行者の定番の返事は？",
+          options: ["いいえ、大丈夫 です (Iie, daijoubu desu)", "ごちそうさまでした (Gochisousama deshita)", "チェックイン お願いします (Chekkuin onegaishimasu)"],
+          answer: 0,
+          exp: "ポイントカードや駐車券など「袋」以外の質問は、旅行者は基本「無し」なので「いいえ、大丈夫です」と笑顔で答えればOKです！"
+        },
+        {
+          q: "満員電車で人の前を通るときに使う魔法のフレーズは？",
+          options: ["お先に 失礼します", "すみません、失礼します (Sumimasen, shitsurei shimasu)", "どうも ありがとう"],
+          answer: 1,
+          exp: "人の前を横切るときや電車を降りるときは「すみません、失礼します」が自然で丁寧です。"
+        },
+        {
+          q: "日本のカフェや居酒屋で「トイレは 奥 です」と言われました。どこにありますか？",
+          options: ["2階（上の階）", "お店の突き当たり・一番奥 (In the back)", "お店のすぐ外"],
+          answer: 1,
+          exp: "「奥（おく）です」は「まっすぐ行って一番奥・突き当たり」という意味で、日本のお店で超頻出の表現です。"
+        }
+      ],
+      1: [
+        {
+          q: "「トイレは どこですか？」の正しい意味はどれですか？",
+          options: ["トイレはいくらですか？", "トイレはどこですか？ (Where is the restroom?)", "トイレは空いていますか？"],
+          answer: 1,
+          exp: "「〜は どこですか？ (〜 wa doko desu ka?)」で場所を聞くことができます。"
+        },
+        {
+          q: "相手に自分の出身地を伝えるときのフレーズは？",
+          options: ["台湾へ ようこそ！", "台湾から 来ました。(Taiwan kara kimashita.)", "台湾は どこですか？"],
+          answer: 1,
+          exp: "「〜から 来ました (〜 kara kimashita)」で「〜から来ました」と自己紹介できます。"
+        },
+        {
+          q: "自分のすぐ近く・こちら側を指して「こっちです」と言うときのローマ字は？",
+          options: ["Asoko desu", "Kocchi desu", "Mukou desu"],
+          answer: 1,
+          exp: "「こっち です (Kocchi desu)」は自分に近い方向、「あっち・あそこ です」は離れた方向を表します。"
+        }
+      ],
+      2: [
+        {
+          q: "ホテルに到着してチェックインしたいときの第一声は？",
+          options: ["チェックイン お願いします。(Chekkuin onegaishimasu.)", "お会計 お願いします。", "ごちそうさまでした。"],
+          answer: 0,
+          exp: "「チェックイン お願いします」でフロントの手続きがスムーズに始まります。"
+        },
+        {
+          q: "チェックイン前にスーツケースを預けたいときは何と言いますか？",
+          options: ["荷物を 預けても いいですか？", "荷物を ください。", "荷物は どこですか？"],
+          answer: 0,
+          exp: "「荷物を 預けても いいですか？ (Nimotsu o azukete mo ii desu ka?)」で荷物預かりをお願いできます。"
+        },
+        {
+          q: "部屋にタオルを追加でもらいたいときの表現は？",
+          options: ["タオルを ください。(Taoru o kudasai.)", "タオルを なくしました。", "タオルは 大丈夫です。"],
+          answer: 0,
+          exp: "モノをもらいたいときは「〜を ください」を使います。"
+        }
+      ],
+      3: [
+        {
+          q: "お店に入って「2人です」と伝えたいときの読み方は？",
+          options: ["ひとり です (Hitori desu)", "ふたり です (Futari desu)", "さんにん です (Sannin desu)"],
+          answer: 1,
+          exp: "1人は「ひとり」、2人は「ふたり」、3人からは「さんにん・よにん」と数えます。"
+        },
+        {
+          q: "料理を辛くしないでほしいときの表現は？",
+          options: ["辛く しないで ください。(Karaku shinaide kudasai.)", "お水を ください。", "これを お願いします。"],
+          answer: 0,
+          exp: "「辛く しないで ください」で「辛くしないでください」と伝えられます。"
+        },
+        {
+          q: "食事を終えてお店を出るときの感謝のあいさつは？",
+          options: ["いらっしゃいませ", "ごちそうさまでした。(Gochisousama deshita.)", "はじめまして"],
+          answer: 1,
+          exp: "日本ではチップの代わりに「ごちそうさまでした」と伝えるのが最高のマナーです。"
+        }
+      ],
+      4: [
+        {
+          q: "「靴を 履いて みても いいですか？」の意味は？",
+          options: ["靴を磨いてもいいですか？", "靴を試着（試し履き）してもいいですか？", "靴を返品してもいいですか？"],
+          answer: 1,
+          exp: "靴は「履いて（はいて）」、服は「着て（きて）」、帽子は「かぶって」を使い分けます。"
+        },
+        {
+          q: "試着したあと「やっぱり買うのをやめておこう」と丁寧に伝えるときは？",
+          options: ["これに します！", "やっぱり やめて おきます。(Yappari yamete okimasu.)", "プレゼント用に できますか？"],
+          answer: 1,
+          exp: "「やっぱり やめて おきます」はお店で断るときのとても自然で丁寧な表現です。"
+        },
+        {
+          q: "レジで「免税は できますか？」と聞いたあと、店員さんに求められるものは？",
+          options: ["ポイントカード", "パスポート (Pasupooto)", "駐車券"],
+          answer: 1,
+          exp: "免税手続きには必ずパスポートの原本が必要です。"
+        }
+      ],
+      5: [
+        {
+          q: "「この電車は 新宿に 行きますか？」の正しい意味は？",
+          options: ["新宿までいくらですか？", "この電車は新宿に行きますか？", "新宿駅はどこですか？"],
+          answer: 1,
+          exp: "「この 電車は 〜に 行きますか？」で目的地に行く電車か確認できます。"
+        },
+        {
+          q: "目的地までの所要時間を聞くときのフレーズは？",
+          options: ["何時 ですか？", "どのくらい かかりますか？ (Donokurai kakarimasu ka?)", "いくら ですか？"],
+          answer: 1,
+          exp: "「どのくらい かかりますか？」で時間や費用の目安を質問できます。"
+        },
+        {
+          q: "東京までの切符を1枚買いたいときの表現は？",
+          options: ["東京まで 1枚 ください。(Toukyou made ichimai kudasai.)", "東京から 来ました。", "東京は あそこです。"],
+          answer: 0,
+          exp: "「（目的地）まで 1枚 ください」で切符を購入できます。"
+        }
+      ],
+      6: [
+        {
+          q: "日本の駅前などにある小さな警察の拠点（交番）を日本語で何と言いますか？",
+          options: ["交番 (Kouban)", "試着室 (Shichakushitsu)", "改札 (Kaisatsu)"],
+          answer: 0,
+          exp: "「交番（こうばん）」では落とし物の届出だけでなく、道案内も親切にしてくれます。"
+        },
+        {
+          q: "パスポートをなくしてしまったときの表現は？",
+          options: ["パスポートを なくしました。(Pasupooto o nakushimashita.)", "パスポートを ください。", "パスポートは 大丈夫です。"],
+          answer: 0,
+          exp: "「〜を なくしました」で紛失したことを伝えられます。"
+        },
+        {
+          q: "緊急時に助けを求めるときのフレーズは？",
+          options: ["助けて ください！(Tasukete kudasai!)", "どういたしまして！", "よろしく お願いします！"],
+          answer: 0,
+          exp: "「助けて ください！」は緊急時のSOSフレーズです（警察110番・救急119番）。"
+        }
+      ],
+      14: [
+        {
+          q: "コンビニのレジで「レジ袋は ご利用 ですか？」と聞かれ、不要なときの返事は？",
+          options: ["大丈夫 です (Daijoubu desu)", "1枚 お願いします", "温めますか？"],
+          answer: 0,
+          exp: "「大丈夫 です」で「いいえ、袋はいりません」という意味になります。"
+        },
+        {
+          q: "お弁当を買ったとき、店員さんから「お弁当 温めますか？」と聞かれました。意味は？",
+          options: ["お箸はいりますか？", "電子レンジで温めますか？ (Heat it up?)", "袋に入れますか？"],
+          answer: 1,
+          exp: "「温めますか？（あたためますか？）」は電子レンジで加熱するかの確認です。"
+        },
+        {
+          q: "スイカに1,000円分入金したいときのフレーズは？",
+          options: ["スイカに 1,000円 チャージ お願いします。", "スイカを なくしました。", "スイカは どこですか？"],
+          answer: 0,
+          exp: "日本ではICカードの入金を「チャージ (Chaaji)」と言います。"
+        }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * アプリケーション状態管理
+     * =========================================================================
+     */
+    const speechRatePresets = [
+      { rate: 0.8, label: "⚡ 速度: ゆっくり" },
+      { rate: 1.0, label: "⚡ 速度: ふつう" },
+      { rate: 0.65, label: "⚡ 速度: 超ゆっくり" }
+    ];
+
+    const voiceTonePresets = [
+      { id: "bright", label: "🌟 明るい (標準+高め)", pitch: 1.12, rateMult: 1.02 },
+      { id: "normal", label: "🎙️ ナチュラル (標準)", pitch: 1.0, rateMult: 1.0 },
+      { id: "calm", label: "🍃 落ち着き (丁寧)", pitch: 0.92, rateMult: 0.95 },
+      { id: "high", label: "🎀 高め・ハキハキ", pitch: 1.24, rateMult: 1.04 }
+    ];
+
+    const state = {
+      currentChapterId: 0,
+      currentMode: "diagram",
+      showJa: true,
+      showKana: true,
+      showRomaji: true,
+      showTc: true,
+      showPinyin: true,
+      maskMode: "none",
+      speechRateIndex: 0,
+      voicePreset: "bright",
+      selectedJaVoiceURI: "",
+      selectedSlots: {},
+      completedChapters: [],
+      quizAnswers: {}
+    };
+
+    let activeSpeakBtn = null;
+    let sequenceCancelled = false;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem("jp101_part1_completed");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            state.completedChapters = parsed;
+          }
+        }
+      } catch (e) {
+        // localStorage制限環境でも動作継続
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("jp101_part1_completed", JSON.stringify(state.completedChapters));
+      } catch (e) {
+        // ignore
+      }
+    }
+
+    /**
+     * =========================================================================
+     * ユーティリティ関数（HTMLエスケープ・括弧処理・クリップボード・トースト）
+     * =========================================================================
+     */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function stripBrackets(str) {
+      if (!str) return "";
+      return String(str).replace(/[【】]/g, "");
+    }
+
+    function formatTemplate(template, slotText, highlightSlot) {
+      const safeTemplate = escapeHtml(template);
+      const safeSlot = escapeHtml(slotText);
+      if (highlightSlot) {
+        const badge = `<span class="inline-block bg-amber-100 text-amber-900 border-b-2 border-amber-500 font-extrabold px-1.5 py-0.5 rounded mx-0.5 shadow-2xs">【${safeSlot}】</span>`;
+        return safeTemplate.replace("{slot}", badge);
+      }
+      return safeTemplate.replace("{slot}", `【${safeSlot}】`);
+    }
+
+    function showToast(message, icon = "✅") {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toastMessage");
+      const toastIcon = document.getElementById("toastIcon");
+      if (!toast || !toastMsg || !toastIcon) return;
+
+      toastMsg.textContent = message;
+      toastIcon.textContent = icon;
+      toast.classList.remove("translate-y-20", "opacity-0");
+      toast.classList.add("translate-y-0", "opacity-100");
+
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove("translate-y-0", "opacity-100");
+        toast.classList.add("translate-y-20", "opacity-0");
+      }, 2200);
+    }
+
+    function copyToClipboard(rawText) {
+      const cleanText = stripBrackets(rawText);
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = cleanText;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+        showToast(`コピーしました: ${cleanText}`, "📋");
+      } catch (err) {
+        showToast("コピーできませんでした", "⚠️");
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 音声合成（Web Speech API）＆ 音声バリエーションパネル
+     * =========================================================================
+     */
+    function getJapaneseVoices() {
+      if (!("speechSynthesis" in window)) return [];
+      return window.speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().includes("ja"));
+    }
+
+    function getChineseVoices() {
+      if (!("speechSynthesis" in window)) return [];
+      const voices = window.speechSynthesis.getVoices();
+      const tw = voices.filter(v => v.lang && v.lang.toLowerCase().includes("zh-tw"));
+      if (tw.length > 0) return tw;
+      return voices.filter(v => v.lang && v.lang.toLowerCase().includes("zh"));
+    }
+
+    function clearSpeakingState() {
+      if (activeSpeakBtn) {
+        activeSpeakBtn.classList.remove("speaking-active");
+        activeSpeakBtn = null;
+      }
+    }
+
+    function speakText(rawText, lang = "ja-JP", btnEl = null, onEndCallback = null) {
+      if (!("speechSynthesis" in window)) {
+        showToast("お使いのブラウザは音声読み上げに対応していません", "⚠️");
+        return;
+      }
+
+      sequenceCancelled = true;
+      window.speechSynthesis.cancel();
+      clearSpeakingState();
+
+      const cleanText = stripBrackets(rawText);
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      const baseRate = speechRatePresets[state.speechRateIndex].rate;
+
+      if (lang.startsWith("ja")) {
+        utterance.lang = "ja-JP";
+        const jaVoices = getJapaneseVoices();
+        const chosen = jaVoices.find(v => v.voiceURI === state.selectedJaVoiceURI) || jaVoices[0];
+        if (chosen) utterance.voice = chosen;
+
+        const tone = voiceTonePresets.find(p => p.id === state.voicePreset) || voiceTonePresets[0];
+        utterance.pitch = tone.pitch;
+        utterance.rate = Math.max(0.5, Math.min(1.6, baseRate * tone.rateMult));
+      } else {
+        utterance.lang = "zh-TW";
+        const zhVoices = getChineseVoices();
+        if (zhVoices[0]) utterance.voice = zhVoices[0];
+        utterance.pitch = 1.05;
+        utterance.rate = baseRate;
+      }
+
+      if (btnEl) {
+        btnEl.classList.add("speaking-active");
+        activeSpeakBtn = btnEl;
+      }
+
+      utterance.onend = () => {
+        clearSpeakingState();
+        if (typeof onEndCallback === "function") onEndCallback();
+      };
+
+      utterance.onerror = () => {
+        clearSpeakingState();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function playDialogueSequence(diagIdx, lang = "ja-JP") {
+      const ch = chaptersData.find(c => c.id === state.currentChapterId);
+      if (!ch || !ch.dialogues[diagIdx]) return;
+
+      if (!("speechSynthesis" in window)) {
+        showToast("音声読み上げに対応していません", "⚠️");
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      clearSpeakingState();
+      sequenceCancelled = false;
+
+      const lines = ch.dialogues[diagIdx].lines;
+      let idx = 0;
+
+      showToast(lang.startsWith("ja") ? "日本語を連続再生中..." : "華語を連続再生中...", "🔊");
+
+      function playNext() {
+        if (sequenceCancelled || idx >= lines.length) return;
+        const line = lines[idx];
+        const resolved = resolveLineContent(ch.id, diagIdx, idx, line);
+        const textToSpeak = stripBrackets(lang.startsWith("ja") ? resolved.jaPlain : resolved.tcPlain);
+
+        const utterance = new SpeechSynthesisUtterance(textToSpeak);
+        const baseRate = speechRatePresets[state.speechRateIndex].rate;
+
+        if (lang.startsWith("ja")) {
+          utterance.lang = "ja-JP";
+          const jaVoices = getJapaneseVoices();
+          const chosen = jaVoices.find(v => v.voiceURI === state.selectedJaVoiceURI) || jaVoices[0];
+          if (chosen) utterance.voice = chosen;
+          const tone = voiceTonePresets.find(p => p.id === state.voicePreset) || voiceTonePresets[0];
+          utterance.pitch = tone.pitch;
+          utterance.rate = Math.max(0.5, Math.min(1.6, baseRate * tone.rateMult));
+        } else {
+          utterance.lang = "zh-TW";
+          const zhVoices = getChineseVoices();
+          if (zhVoices[0]) utterance.voice = zhVoices[0];
+          utterance.rate = baseRate;
+        }
+
+        utterance.onend = () => {
+          idx++;
+          if (!sequenceCancelled && idx < lines.length) {
+            setTimeout(playNext, 350);
+          }
+        };
+        utterance.onerror = () => {
+          sequenceCancelled = true;
+        };
+
+        window.speechSynthesis.speak(utterance);
+      }
+
+      playNext();
+    }
+
+    function cycleSpeechRate() {
+      state.speechRateIndex = (state.speechRateIndex + 1) % speechRatePresets.length;
+      const label = speechRatePresets[state.speechRateIndex].label;
+      document.querySelectorAll(".js-speed-label").forEach(el => {
+        el.textContent = label;
+      });
+      showToast(`読み上げ速度を変更: ${label.replace("⚡ 速度: ", "")}`, "⚡");
+    }
+
+    function toggleVoicePanel(panelId) {
+      const target = document.getElementById(panelId);
+      if (!target) return;
+      const isHidden = target.classList.contains("hidden");
+      document.getElementById("mobileVoicePanel")?.classList.add("hidden");
+      document.getElementById("desktopVoicePanel")?.classList.add("hidden");
+      if (isHidden) {
+        renderVoicePanels();
+        target.classList.remove("hidden");
+      }
+    }
+
+    function setVoicePreset(presetId) {
+      state.voicePreset = presetId;
+      renderVoicePanels();
+      speakText("こんにちは！日本へ ようこそ！", "ja-JP");
+    }
+
+    function setSelectedJaVoice(voiceURI) {
+      state.selectedJaVoiceURI = voiceURI;
+      renderVoicePanels();
+      speakText("こんにちは！よろしく お願いします。", "ja-JP");
+    }
+
+    function renderVoicePanels() {
+      const jaVoices = getJapaneseVoices();
+      const html = `
+        <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-100">
+          <span class="text-xs font-bold text-slate-800">🔊 日本語音声の明るさ・声質</span>
+          <button onclick="document.getElementById('mobileVoicePanel').classList.add('hidden');document.getElementById('desktopVoicePanel').classList.add('hidden');" class="text-xs text-slate-400 hover:text-slate-700 px-1.5 py-0.5 rounded">✕</button>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <p class="text-[11px] font-semibold text-slate-500 mb-1.5">声のトーン・明るさ</p>
+            <div class="grid grid-cols-2 gap-1.5">
+              ${voiceTonePresets.map(p => `
+                <button onclick="setVoicePreset('${p.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border text-left transition ${state.voicePreset === p.id ? "bg-sakura-600 text-white border-sakura-600" : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"}">
+                  ${escapeHtml(p.label)}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold text-slate-500 mb-1.5">端末の日本語音声エンジン (${jaVoices.length}件)</p>
+            ${jaVoices.length > 0 ? `
+              <select onchange="setSelectedJaVoice(this.value)" class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2 bg-white text-slate-800">
+                ${jaVoices.map(v => `
+                  <option value="${escapeHtml(v.voiceURI)}" ${state.selectedJaVoiceURI === v.voiceURI ? "selected" : ""}>
+                    ${escapeHtml(v.name)}
+                  </option>
+                `).join("")}
+              </select>
+            ` : `<p class="text-[11px] text-slate-400">ブラウザ標準の日本語音声を使用します。</p>`}
+          </div>
+          <button onclick="speakText('こんにちは！日本へ ようこそ！', 'ja-JP')" class="w-full py-2 rounded-xl bg-sakura-50 hover:bg-sakura-100 text-sakura-800 border border-sakura-200 text-xs font-bold transition">
+            ▶ テスト音声を再生する
+          </button>
+        </div>
+      `;
+      const mPanel = document.getElementById("mobileVoicePanel");
+      const dPanel = document.getElementById("desktopVoicePanel");
+      if (mPanel) mPanel.innerHTML = html;
+      if (dPanel) dPanel.innerHTML = html;
+    }
+
+    /**
+     * =========================================================================
+     * 表示トグル・スピーキング目隠し・章ナビゲーション
+     * =========================================================================
+     */
+    function toggleSetting(key) {
+      state[key] = !state[key];
+      updateToggleButtonsUI();
+      renderCurrentView();
+    }
+
+    function updateToggleButtonsUI() {
+      const mappings = [
+        { key: "showJa", btnClass: ".js-toggle-ja", statusClass: ".js-status-ja", activeClasses: ["bg-sakura-600", "text-white", "border-sakura-600"] },
+        { key: "showKana", btnClass: ".js-toggle-kana", statusClass: ".js-status-kana", activeClasses: ["bg-sakura-600", "text-white", "border-sakura-600"] },
+        { key: "showRomaji", btnClass: ".js-toggle-romaji", statusClass: ".js-status-romaji", activeClasses: ["bg-indigo-600", "text-white", "border-indigo-600"] },
+        { key: "showTc", btnClass: ".js-toggle-tc", statusClass: ".js-status-tc", activeClasses: ["bg-jade-600", "text-white", "border-jade-600"] },
+        { key: "showPinyin", btnClass: ".js-toggle-pinyin", statusClass: ".js-status-pinyin", activeClasses: ["bg-jade-600", "text-white", "border-jade-600"] }
+      ];
+
+      mappings.forEach(m => {
+        const isOn = state[m.key];
+        document.querySelectorAll(m.btnClass).forEach(btn => {
+          if (isOn) {
+            btn.classList.remove("bg-white", "text-slate-600", "border-slate-300");
+            btn.classList.add(...m.activeClasses);
+          } else {
+            btn.classList.remove(...m.activeClasses);
+            btn.classList.add("bg-white", "text-slate-600", "border-slate-300");
+          }
+        });
+        document.querySelectorAll(m.statusClass).forEach(st => {
+          st.textContent = isOn ? "ON" : "OFF";
+        });
+      });
+    }
+
+    function setMaskMode(mode) {
+      state.maskMode = mode;
+      const btns = {
+        none: document.getElementById("maskNoneBtn"),
+        A: document.getElementById("maskABtn"),
+        B: document.getElementById("maskBBtn")
+      };
+      Object.entries(btns).forEach(([k, el]) => {
+        if (!el) return;
+        if (k === mode) {
+          el.className = "px-2.5 py-1.5 rounded-lg font-semibold bg-sakura-600 text-white border border-sakura-600 transition shadow-sm";
+        } else {
+          el.className = "px-2.5 py-1.5 rounded-lg font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition";
+        }
+      });
+      renderDialogues();
+    }
+
+    function selectChapter(chapterId) {
+      state.currentChapterId = chapterId;
+      if (chapterId === 0) {
+        state.currentMode = "diagram";
+      } else if (state.currentMode === "diagram") {
+        state.currentMode = "dialogue";
+      }
+      renderNavigation();
+      renderChapter();
+    }
+
+    function navigateChapter(delta) {
+      const idx = chaptersData.findIndex(c => c.id === state.currentChapterId);
+      if (idx === -1) return;
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < chaptersData.length) {
+        selectChapter(chaptersData[nextIdx].id);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function scrollChapterStrip(amount) {
+      const strip = document.getElementById("topChapterStrip");
+      if (strip) strip.scrollBy({ left: amount, behavior: "smooth" });
+    }
+
+    function toggleChapterComplete() {
+      const id = state.currentChapterId;
+      const idx = state.completedChapters.indexOf(id);
+      if (idx === -1) {
+        state.completedChapters.push(id);
+        showToast(`第${id}章を完了にしました！`, "🎉");
+      } else {
+        state.completedChapters.splice(idx, 1);
+        showToast(`第${id}章の完了を解除しました`, "↩️");
+      }
+      saveState();
+      renderNavigation();
+      updateChapterHeaderUI();
+    }
+
+    function switchMode(mode) {
+      state.currentMode = mode;
+      updateModeTabsUI();
+      renderCurrentView();
+    }
+
+    function updateModeTabsUI() {
+      const isCh0 = state.currentChapterId === 0;
+      const diagBtn = document.getElementById("modeDiagramBtn");
+      const dialBtn = document.getElementById("modeDialogueBtn");
+      const quizBtn = document.getElementById("modeQuizBtn");
+      const jumpBtn = document.getElementById("jumpToChapter0Btn");
+      const maskCtrl = document.getElementById("roleMaskControls");
+
+      if (diagBtn) {
+        if (isCh0) {
+          diagBtn.classList.remove("hidden");
+          diagBtn.className = state.currentMode === "diagram"
+            ? "px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm transition flex items-center gap-1.5"
+            : "px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5";
+        } else {
+          diagBtn.classList.add("hidden");
+        }
+      }
+
+      if (jumpBtn) {
+        if (isCh0) {
+          jumpBtn.classList.add("hidden");
+        } else {
+          jumpBtn.classList.remove("hidden");
+        }
+      }
+
+      if (dialBtn) {
+        dialBtn.textContent = isCh0 ? "💬 万能ワード実践会話" : "💬 旅行会話練習";
+        dialBtn.className = state.currentMode === "dialogue"
+          ? "px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm transition"
+          : "px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition";
+      }
+
+      if (quizBtn) {
+        quizBtn.className = state.currentMode === "quiz"
+          ? "px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm transition"
+          : "px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition";
+      }
+
+      if (maskCtrl) {
+        if (state.currentMode === "dialogue") {
+          maskCtrl.classList.remove("hidden");
+        } else {
+          maskCtrl.classList.add("hidden");
+        }
+      }
+    }
+
+    /**
+     * =========================================================================
+     * サイドバー＆上部チャプターナビゲーション描画
+     * =========================================================================
+     */
+    function renderNavigation() {
+      const desktopNav = document.getElementById("desktopChapterNav");
+      const topStrip = document.getElementById("topChapterStrip");
+      const progressBadge = document.getElementById("totalProgressBadge");
+
+      if (progressBadge) {
+        progressBadge.textContent = `${state.completedChapters.length} / ${chaptersData.length} 完了`;
+      }
+
+      if (desktopNav) {
+        desktopNav.innerHTML = chaptersData.map(ch => {
+          const isActive = ch.id === state.currentChapterId;
+          const isDone = state.completedChapters.includes(ch.id);
+          return `
+            <button onclick="selectChapter(${ch.id})" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-left text-sm transition ${
+              isActive
+                ? "bg-sakura-600 text-white font-bold shadow-sm"
+                : "text-slate-700 hover:bg-slate-100 font-medium"
+            }">
+              <span class="flex items-center gap-2 min-w-0">
+                <span class="shrink-0">${ch.icon}</span>
+                <span class="truncate">${ch.id}. ${escapeHtml(ch.title)} / ${escapeHtml(ch.enTitle)}</span>
+              </span>
+              ${isDone ? `<span class="text-xs shrink-0 ${isActive ? "text-white" : "text-jade-600"}">✔</span>` : ""}
+            </button>
+          `;
+        }).join("");
+      }
+
+      if (topStrip) {
+        topStrip.innerHTML = chaptersData.map(ch => {
+          const isActive = ch.id === state.currentChapterId;
+          const isDone = state.completedChapters.includes(ch.id);
+          return `
+            <button onclick="selectChapter(${ch.id})" data-strip-id="${ch.id}" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 shrink-0 border ${
+              isActive
+                ? "bg-sakura-600 text-white border-sakura-600 shadow-sm"
+                : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+            }">
+              <span>${ch.icon}</span>
+              <span>${ch.id}. ${escapeHtml(ch.title)} (${escapeHtml(ch.enTitle)})</span>
+              ${isDone ? `<span class="${isActive ? "text-white" : "text-jade-600"}">✔</span>` : ""}
+            </button>
+          `;
+        }).join("");
+      }
+    }
+
+    function updateChapterHeaderUI() {
+      const ch = chaptersData.find(c => c.id === state.currentChapterId);
+      if (!ch) return;
+
+      document.getElementById("chapterBadge").textContent = `Chapter ${ch.id}`;
+      document.getElementById("chapterTcTitle").textContent = ch.tcTitle;
+      document.getElementById("chapterTitle").textContent = `${ch.icon} ${ch.title} / ${ch.enTitle}`;
+      document.getElementById("chapterEnDesc").textContent = ch.enDesc;
+      document.getElementById("chapterDesc").textContent = ch.desc;
+
+      const isDone = state.completedChapters.includes(ch.id);
+      const compBtn = document.getElementById("completeChapterBtn");
+      const compTxt = document.getElementById("completeChapterText");
+      if (compBtn && compTxt) {
+        if (isDone) {
+          compBtn.className = "self-start sm:self-center px-4 py-2.5 rounded-xl text-sm font-semibold border transition flex items-center gap-2 shrink-0 bg-jade-600 text-white border-jade-600 shadow-sm";
+          compTxt.textContent = "学習済み ✔";
+        } else {
+          compBtn.className = "self-start sm:self-center px-4 py-2.5 rounded-xl text-sm font-semibold border transition flex items-center gap-2 shrink-0 bg-white text-slate-700 border-slate-300 hover:bg-slate-50";
+          compTxt.textContent = "この章を学習済みにする";
+        }
+      }
+
+      const idx = chaptersData.findIndex(c => c.id === ch.id);
+      const prevBtn = document.getElementById("prevChapterBtn");
+      const nextBtn = document.getElementById("nextChapterBtn");
+      const indicator = document.getElementById("footerChapterIndicator");
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx >= chaptersData.length - 1;
+      if (indicator) indicator.textContent = `${idx + 1} / ${chaptersData.length}`;
+    }
+
+    function renderChapter() {
+      updateChapterHeaderUI();
+      updateModeTabsUI();
+      renderCurrentView();
+    }
+
+    function renderCurrentView() {
+      const diagEl = document.getElementById("diagramContainer");
+      const dialEl = document.getElementById("dialogueContainer");
+      const quizEl = document.getElementById("quizContainer");
+
+      diagEl?.classList.add("hidden");
+      dialEl?.classList.add("hidden");
+      quizEl?.classList.add("hidden");
+
+      if (state.currentMode === "diagram" && state.currentChapterId === 0) {
+        diagEl?.classList.remove("hidden");
+        renderDiagrams();
+      } else if (state.currentMode === "quiz") {
+        quizEl?.classList.remove("hidden");
+        renderQuiz();
+      } else {
+        dialEl?.classList.remove("hidden");
+        renderDialogues();
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 単語入れ替え解決＆対話シーン描画（会話＋おまけ豆知識）
+     * =========================================================================
+     */
+    function selectSlotOption(chapterId, diagIdx, lineIdx, optIdx) {
+      const key = `${chapterId}-${diagIdx}-${lineIdx}`;
+      state.selectedSlots[key] = optIdx;
+      renderDialogues();
+
+      const ch = chaptersData.find(c => c.id === chapterId);
+      const line = ch?.dialogues?.[diagIdx]?.lines?.[lineIdx];
+      if (line) {
+        const resolved = resolveLineContent(chapterId, diagIdx, lineIdx, line);
+        speakText(resolved.jaPlain, "ja-JP");
+      }
+    }
+
+    function resolveLineContent(chapterId, diagIdx, lineIdx, line) {
+      if (!line.options || !line.jaTemplate) {
+        return {
+          jaHtml: escapeHtml(line.ja || ""),
+          jaPlain: line.ja || "",
+          kanaHtml: escapeHtml(line.kana || ""),
+          romajiHtml: escapeHtml(line.romaji || ""),
+          tcHtml: escapeHtml(line.tc || ""),
+          tcPlain: line.tc || "",
+          pyHtml: escapeHtml(line.py || ""),
+          enHtml: escapeHtml(line.en || ""),
+          selectedOptIdx: -1
+        };
+      }
+
+      const key = `${chapterId}-${diagIdx}-${lineIdx}`;
+      const optIdx = state.selectedSlots[key] ?? 0;
+      const opt = line.options[optIdx] || line.options[0];
+
+      return {
+        jaHtml: formatTemplate(line.jaTemplate, opt.ja, true),
+        jaPlain: formatTemplate(line.jaTemplate, opt.ja, false),
+        kanaHtml: formatTemplate(line.kanaTemplate, opt.kana, true),
+        romajiHtml: formatTemplate(line.romajiTemplate, opt.romaji, true),
+        tcHtml: formatTemplate(line.tcTemplate, opt.tc, true),
+        tcPlain: formatTemplate(line.tcTemplate, opt.tc, false),
+        pyHtml: formatTemplate(line.pyTemplate, opt.py, true),
+        enHtml: formatTemplate(line.enTemplate, opt.en, true),
+        selectedOptIdx: optIdx
+      };
+    }
+
+    function renderDialogues() {
+      const container = document.getElementById("dialogueContainer");
+      const ch = chaptersData.find(c => c.id === state.currentChapterId);
+      if (!container || !ch) return;
+
+      const dialoguesHtml = ch.dialogues.map((diag, diagIdx) => {
+        const linesHtml = diag.lines.map((line, lineIdx) => {
+          const isA = line.speaker === "A";
+          const res = resolveLineContent(ch.id, diagIdx, lineIdx, line);
+          const isMasked = state.maskMode === line.speaker;
+
+          const optionsHtml = line.options ? `
+            <div class="mt-3 pt-3 border-t border-slate-200/70">
+              <p class="text-[11px] font-bold text-amber-800 mb-1.5 flex items-center gap-1">
+                <span>🔄 【 】の単語をタップして入れ替え (${escapeHtml(line.slotLabel || "Swap words")}):</span>
+              </p>
+              <div class="flex flex-wrap gap-1.5">
+                ${line.options.map((opt, oIdx) => {
+                  const active = oIdx === res.selectedOptIdx;
+                  return `
+                    <button onclick="selectSlotOption(${ch.id}, ${diagIdx}, ${lineIdx}, ${oIdx})" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition ${
+                      active
+                        ? "bg-amber-500 text-white border-amber-600 shadow-xs"
+                        : "bg-white text-slate-700 border-slate-200 hover:border-amber-400 hover:bg-amber-50"
+                    }">
+                      【${escapeHtml(opt.ja)}】<span class="font-normal opacity-80 ml-1">${escapeHtml(opt.tc)}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          ` : "";
+
+          const directionMapHtml = line.hasDirectionMap ? `
+            <div class="mt-4">
+              ${renderDirectionMapHtml({ chapterId: ch.id, diagIdx, lineIdx, selectedOptIdx: res.selectedOptIdx })}
+            </div>
+          ` : "";
+
+          const keywordRadarHtml = line.hasKeywordRadar ? `
+            <div class="mt-4">
+              ${renderKeywordRadarHtml(line.hasKeywordRadar)}
+            </div>
+          ` : "";
+
+          return `
+            <div class="flex items-start gap-3 ${isA ? "" : "flex-row-reverse"}">
+              <div class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs shrink-0 shadow-xs ${
+                isA ? "bg-sakura-600 text-white" : "bg-slate-800 text-white"
+              }">
+                ${escapeHtml(line.speaker)}
+              </div>
+
+              <div class="flex-1 min-w-0 rounded-2xl p-4 border shadow-2xs ${
+                isA ? "bg-sakura-50/40 border-sakura-200/80" : "bg-slate-50/80 border-slate-200/90"
+              }">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex-1 min-w-0 ${isMasked ? "masked-wrapper cursor-pointer" : ""}" onclick="${isMasked ? "this.classList.toggle('revealed')" : ""}">
+                    <div class="masked-content space-y-1">
+                      ${state.showJa ? `<p class="text-lg sm:text-xl font-extrabold text-slate-900 leading-relaxed">${res.jaHtml}</p>` : ""}
+                      ${state.showKana ? `<p class="text-sm font-medium text-sakura-700 leading-relaxed">${res.kanaHtml}</p>` : ""}
+                      ${state.showRomaji ? `<p class="text-xs sm:text-sm font-semibold text-indigo-700">${res.romajiHtml}</p>` : ""}
+                      <div class="pt-1.5 mt-1.5 border-t border-slate-200/60 space-y-0.5">
+                        <p class="text-xs sm:text-sm text-slate-600">${res.enHtml}</p>
+                        ${(state.showTc || state.showPinyin) ? `
+                          <p class="text-sm font-tc font-bold text-jade-800">
+                            ${state.showTc ? res.tcHtml : ""}
+                            ${state.showPinyin ? `<span class="text-xs font-sans font-normal text-jade-600 ml-1.5">${res.pyHtml}</span>` : ""}
+                          </p>
+                        ` : ""}
+                      </div>
+                    </div>
+                    ${isMasked ? `<p class="text-[11px] text-sakura-600 font-semibold mt-1">👁️ タップして答えを表示</p>` : ""}
+                  </div>
+
+                  <!-- 音声＆コピーボタン -->
+                  <div class="flex flex-col gap-1.5 shrink-0">
+                    <button onclick="speakText('${escapeHtml(res.jaPlain)}', 'ja-JP', this)" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-sakura-50 border border-sakura-200 text-xs font-bold text-sakura-700 shadow-2xs transition flex items-center gap-1" title="日本語を再生">
+                      <span class="text-[10px]">JP</span>
+                      <span>🔊</span>
+                    </button>
+                    <button onclick="speakText('${escapeHtml(res.tcPlain)}', 'zh-TW', this)" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-jade-50 border border-jade-200 text-xs font-bold text-jade-700 shadow-2xs transition flex items-center gap-1" title="華語を再生">
+                      <span class="text-[10px]">TW</span>
+                      <span>🔊</span>
+                    </button>
+                    <button onclick="copyToClipboard('${escapeHtml(res.jaPlain)}')" class="px-2.5 py-1 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs text-slate-500 transition flex items-center justify-center" title="日本語をコピー">
+                      📋
+                    </button>
+                  </div>
+                </div>
+
+                ${optionsHtml}
+                ${directionMapHtml}
+                ${keywordRadarHtml}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">${escapeHtml(diag.title)}</h3>
+                <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(diag.context)}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="playDialogueSequence(${diagIdx}, 'ja-JP')" class="px-3 py-1.5 rounded-xl bg-sakura-600 hover:bg-sakura-700 text-white text-xs font-bold shadow-2xs transition">
+                  ▶ JP 日本語連続再生
+                </button>
+                <button onclick="playDialogueSequence(${diagIdx}, 'zh-TW')" class="px-3 py-1.5 rounded-xl bg-jade-600 hover:bg-jade-700 text-white text-xs font-bold shadow-2xs transition">
+                  ▶ TW 華語連続再生
+                </button>
+              </div>
+            </div>
+            <div class="space-y-4">
+              ${linesHtml}
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      const vocabHtml = (ch.vocabNotes && ch.vocabNotes.length > 0) ? `
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+          <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+            <span>📌</span>
+            <span>Key Survival Phrases / この章の重要フレーズ</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${ch.vocabNotes.map(v => `
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="text-base font-bold text-slate-900">${escapeHtml(v.ja)}</p>
+                  <p class="text-xs text-sakura-700 font-medium">${escapeHtml(v.kana)} • <span class="text-indigo-700">${escapeHtml(v.romaji)}</span></p>
+                  <p class="text-xs text-slate-600 mt-1">${escapeHtml(v.en)} / <span class="font-tc text-jade-800 font-semibold">${escapeHtml(v.tc)}</span></p>
+                </div>
+                <button onclick="speakText('${escapeHtml(v.ja)}', 'ja-JP', this)" class="px-3 py-2 rounded-xl bg-white hover:bg-sakura-50 border border-sakura-200 text-xs font-bold text-sakura-700 shrink-0 shadow-2xs transition">
+                  JP 🔊
+                </button>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      ` : "";
+
+      const tipsHtml = (ch.bonusTips && ch.bonusTips.length > 0) ? `
+        <section class="bg-gradient-to-br from-amber-50/80 to-orange-50/50 rounded-2xl border border-amber-200/80 shadow-sm p-5 sm:p-6">
+          <h3 class="text-base font-bold text-amber-950 mb-3 flex items-center gap-2">
+            <span>💡</span>
+            <span>Japan Travel Bonus Tips / 日本旅行のおまけ豆知識</span>
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${ch.bonusTips.map(tip => `
+              <div class="bg-white/90 rounded-xl p-4 border border-amber-200/70 flex flex-col justify-between gap-3">
+                <div>
+                  <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2 mb-1.5">
+                    <span class="text-lg">${tip.icon}</span>
+                    <span>${escapeHtml(tip.title)}</span>
+                  </h4>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(tip.en)}</p>
+                </div>
+                ${tip.sampleJa ? `
+                  <div class="pt-2.5 border-t border-amber-100 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <p class="text-xs font-bold text-slate-900">${escapeHtml(tip.sampleJa)}</p>
+                      <p class="text-[11px] text-indigo-700 truncate">${escapeHtml(tip.sampleSub || "")}</p>
+                    </div>
+                    <button onclick="speakText('${escapeHtml(tip.sampleJa)}', 'ja-JP', this)" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold shrink-0 transition">
+                      JP 🔊
+                    </button>
+                  </div>
+                ` : ""}
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      ` : "";
+
+      container.innerHTML = dialoguesHtml + vocabHtml + tipsHtml;
+    }
+
+    /**
+     * =========================================================================
+     * 方向・場所マップ HTML生成（3x3対称平面マップ ＋ 上下階バー）
+     * =========================================================================
+     */
+    function renderDirectionMapHtml(slotSync = null) {
+      // option index mapping in Chapter 1 Dialogue 2:
+      // 0: あそこ です, 1: 向こう です, 2: あっち です, 3: そっち です, 4: こっち です,
+      // 5: そこ です, 6: 右 です, 7: 左 です, 8: 奥 です, 9: 上 です, 10: 下 です
+      const gridSpots = [
+        { optIdx: 8, icon: "🚪", ja: "奥 です", kana: "おく です", romaji: "Oku desu", tc: "在裡面／最裡面", en: "In the back (shops/cafes)", border: "border-rose-300 bg-rose-50/70" },
+        { optIdx: 1, icon: "🌉", ja: "向こう です", kana: "むこう です", romaji: "Mukou desu", tc: "在對面／那一頭", en: "Across / Far side", border: "border-purple-300 bg-purple-50/70" },
+        { optIdx: 0, icon: "👉", ja: "あそこ です", kana: "あそこ です", romaji: "Asoko desu", tc: "在那邊", en: "Over there (visible)", border: "border-blue-300 bg-blue-50/70" },
+
+        { optIdx: 7, icon: "⬅️", ja: "左 です", kana: "ひだり です", romaji: "Hidari desu", tc: "在左邊", en: "On the left", border: "border-pink-300 bg-pink-50/70" },
+        { isCenter: true },
+        { optIdx: 6, icon: "➡️", ja: "右 です", kana: "みぎ です", romaji: "Migi desu", tc: "在右邊", en: "On the right", border: "border-amber-300 bg-amber-50/70" },
+
+        { optIdx: 5, icon: "👇", ja: "そこ です", kana: "そこ です", romaji: "Soko desu", tc: "就在那裡", en: "Right there (a few steps)", border: "border-teal-300 bg-teal-50/70" },
+        { optIdx: 4, icon: "📍", ja: "こっち です", kana: "こっち です", romaji: "Kocchi desu", tc: "在這邊", en: "This way / Right here", border: "border-emerald-300 bg-emerald-50/70" },
+        { optIdx: 2, icon: "🧭", ja: "あっち です", kana: "あっち です", romaji: "Acchi desu", tc: "往那邊", en: "Over that way (casual)", border: "border-cyan-300 bg-cyan-50/70" }
+      ];
+
+      const extraRowSpots = [
+        { optIdx: 3, icon: "🫵", ja: "そっち です", kana: "そっち です", romaji: "Socchi desu", tc: "你那邊", en: "That way (near listener)", border: "border-orange-300 bg-orange-50/70" },
+        { optIdx: 9, icon: "⬆️", ja: "上 です", kana: "うえ です", romaji: "Ue desu", tc: "在樓上", en: "Upstairs", border: "border-indigo-300 bg-indigo-50/70" },
+        { optIdx: 10, icon: "⬇️", ja: "下 です", kana: "した です", romaji: "Shita desu", tc: "在樓下", en: "Downstairs", border: "border-slate-300 bg-slate-100/80" }
+      ];
+
+      const renderSpotBtn = (spot) => {
+        if (spot.isCenter) {
+          return `
+            <div class="rounded-2xl bg-slate-900 text-white p-3 flex flex-col items-center justify-center text-center shadow-sm min-h-[104px]">
+              <span class="text-xl mb-0.5">🧍</span>
+              <span class="text-xs sm:text-sm font-extrabold">現在地 / You</span>
+              <span class="text-[11px] text-slate-300">Here</span>
+            </div>
+          `;
+        }
+        const isSelected = slotSync && slotSync.selectedOptIdx === spot.optIdx;
+        const clickHandler = slotSync
+          ? `selectSlotOption(${slotSync.chapterId}, ${slotSync.diagIdx}, ${slotSync.lineIdx}, ${spot.optIdx})`
+          : `speakText('${spot.ja}', 'ja-JP', this)`;
+
+        return `
+          <button type="button" onclick="${clickHandler}" class="rounded-2xl border-2 p-2.5 sm:p-3 text-center transition hover:scale-[1.02] active:scale-[0.99] flex flex-col items-center justify-center min-h-[104px] ${spot.border} ${
+            isSelected ? "ring-4 ring-amber-400/70 shadow-md" : "shadow-2xs"
+          }">
+            <div class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center justify-center gap-1">
+              <span>${spot.icon}</span>
+              <span>${escapeHtml(spot.ja)}</span>
+              <span class="text-xs opacity-70">🔊</span>
+            </div>
+            <p class="text-[11px] font-bold text-sakura-700">${escapeHtml(spot.kana)}</p>
+            <p class="text-[11px] font-semibold text-indigo-700">${escapeHtml(spot.romaji)} • <span class="font-tc text-jade-800">🇹🇼 ${escapeHtml(spot.tc)}</span></p>
+            <p class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(spot.en)}</p>
+          </button>
+        `;
+      };
+
+      const politeStaff = [
+        { ja: "こちら です", kana: "こちら です", romaji: "Kochira desu", label: "こちら です (こっちら/丁寧)" },
+        { ja: "そちら です", kana: "そちら です", romaji: "Sochira desu", label: "そちら です (そっち/丁寧)" },
+        { ja: "あちら です", kana: "あちら です", romaji: "Achira desu", label: "あちら です (あっち/丁寧)" }
+      ];
+
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h4 class="text-xs sm:text-sm font-bold text-slate-800 flex items-center gap-1.5">
+              <span>🗺️</span>
+              <span>Interactive Direction & Location Map（タップで音声再生${slotSync ? "＆【 】切替" : ""}）</span>
+            </h4>
+            <span class="text-[11px] font-semibold text-slate-400">11 Essential Position Words</span>
+          </div>
+
+          <!-- 完全対称 3×3 平面マップ -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-2.5">
+            ${gridSpots.map(renderSpotBtn).join("")}
+          </div>
+
+          <!-- 3列均等サブバー（そっち・上・下） -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            ${extraRowSpots.map(renderSpotBtn).join("")}
+          </div>
+
+          <!-- 店員・駅員さんの丁寧表現 -->
+          <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-slate-600">🙇 店員・駅員さんの丁寧表現 (Polite staff versions):</span>
+            ${politeStaff.map(p => `
+              <button type="button" onclick="speakText('${p.ja}', 'ja-JP', this)" class="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 text-xs font-bold text-slate-800 transition flex items-center gap-1">
+                <span>${escapeHtml(p.label)}</span>
+                <span class="text-indigo-600">🔊</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 1単語キャッチ術（袋・温め）＆ 旅行者の黄金ルール SVG図解
+     * =========================================================================
+     */
+    function renderKeywordRadarHtml(mode = "all") {
+      const bagSection = `
+        <div class="bg-amber-50/60 rounded-2xl border border-amber-200/90 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-amber-400 text-amber-950 text-[11px] font-extrabold">👂 1単語キャッチ術 ①</span>
+              <h4 class="text-sm sm:text-base font-extrabold text-slate-900">【袋（ふくろ / ぶくろ）】だけ聞こえれば「袋いりますか？」とわかる！</h4>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 mb-3">
+            店員さんの言い方は4通り以上ありますが、全部覚える必要はありません。真ん中の<strong>【袋（ふくろ）】</strong>の1単語だけキャッチできればOK！
+          </p>
+
+          <!-- SVGスポットライトイラスト（ひらがな付き） -->
+          <div class="bg-white rounded-xl border border-amber-200/70 p-2 overflow-x-auto">
+            <svg viewBox="0 0 760 250" class="w-full min-w-[540px] h-auto" role="img" aria-label="袋キーワードキャッチ図解">
+              <!-- 店員アイコン -->
+              <circle cx="72" cy="125" r="34" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5"/>
+              <text x="72" y="133" text-anchor="middle" font-size="30">🧑‍💼</text>
+              <text x="72" y="178" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">店員さん</text>
+              <text x="72" y="193" text-anchor="middle" font-size="10" fill="#64748b">(てんいんさん)</text>
+
+              <!-- 吹き出し1 -->
+              <g class="cursor-pointer" onclick="speakText('袋いりますか？', 'ja-JP')">
+                <rect x="135" y="12" width="330" height="48" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <rect x="192" y="17" width="56" height="22" rx="6" fill="#fde047"/>
+                <text x="300" y="33" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">🛍️ 【袋】いりますか？ 🔊</text>
+                <text x="300" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">ふくろ いりますか？</text>
+              </g>
+
+              <!-- 吹き出し2 -->
+              <g class="cursor-pointer" onclick="speakText('レジ袋はご利用ですか？', 'ja-JP')">
+                <rect x="135" y="68" width="330" height="48" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <rect x="200" y="73" width="56" height="22" rx="6" fill="#fde047"/>
+                <text x="300" y="89" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">レジ【袋】は ご利用ですか？ 🔊</text>
+                <text x="300" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">れじぶくろは ごりよう ですか？</text>
+              </g>
+
+              <!-- 吹き出し3 -->
+              <g class="cursor-pointer" onclick="speakText('お袋お付けしますか？', 'ja-JP')">
+                <rect x="135" y="124" width="330" height="48" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <rect x="195" y="129" width="56" height="22" rx="6" fill="#fde047"/>
+                <text x="300" y="145" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">お【袋】お付けしますか？ 🔊</text>
+                <text x="300" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">おふくろ おつけ しますか？</text>
+              </g>
+
+              <!-- 吹き出し4 -->
+              <g class="cursor-pointer" onclick="speakText('袋必要ですか？', 'ja-JP')">
+                <rect x="135" y="180" width="330" height="48" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <rect x="192" y="185" width="56" height="22" rx="6" fill="#fde047"/>
+                <text x="300" y="201" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">🛍️ 【袋】必要ですか？ 🔊</text>
+                <text x="300" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">ふくろ ひつよう ですか？</text>
+              </g>
+
+              <!-- 矢印 -->
+              <line x1="478" y1="125" x2="515" y2="125" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+              <polygon points="513,118 527,125 513,132" fill="#f59e0b"/>
+
+              <!-- 結論ボックス -->
+              <rect x="533" y="42" width="212" height="166" rx="16" fill="#fffbeb" stroke="#f59e0b" stroke-width="3"/>
+              <text x="639" y="75" text-anchor="middle" font-size="15" font-weight="800" fill="#78350f">🛍️ 袋いりますか？</text>
+              <text x="639" y="94" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">ふくろ いりますか？</text>
+              <text x="639" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Need a plastic bag?</text>
+              <text x="639" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">🇹🇼 需要塑膠袋嗎？</text>
+              <text x="639" y="164" text-anchor="middle" font-size="11" fill="#64748b">聞こえる音: "...ふくろ / ぶくろ..."</text>
+              <text x="639" y="184" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">不要なら → 大丈夫 です</text>
+            </svg>
+          </div>
+
+          <!-- 音声聴き比べ＆返答ボタン -->
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-slate-600">🎧 派生表現を聴き比べ:</span>
+            <button type="button" onclick="speakText('袋いりますか？', 'ja-JP', this)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-200 text-xs font-semibold text-slate-800">袋いりますか？ <span class="text-sakura-700">(ふくろ いりますか？)</span> 🔊</button>
+            <button type="button" onclick="speakText('レジ袋はご利用ですか？', 'ja-JP', this)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-200 text-xs font-semibold text-slate-800">レジ袋はご利用ですか？ <span class="text-sakura-700">(れじぶくろは ごりよう ですか？)</span> 🔊</button>
+            <button type="button" onclick="speakText('お袋お付けしますか？', 'ja-JP', this)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-200 text-xs font-semibold text-slate-800">お袋お付けしますか？ <span class="text-sakura-700">(おふくろ おつけ しますか？)</span> 🔊</button>
+            <button type="button" onclick="speakText('袋必要ですか？', 'ja-JP', this)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-200 text-xs font-semibold text-slate-800">袋必要ですか？ <span class="text-sakura-700">(ふくろ ひつよう ですか？)</span> 🔊</button>
+          </div>
+          <div class="mt-2 flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-slate-600">🗣️ どちらを聞かれても返事はこれだけ:</span>
+            <button type="button" onclick="speakText('いいえ、大丈夫です', 'ja-JP', this)" class="px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 text-xs font-bold text-amber-950">✋ いいえ、大丈夫です <span class="text-sakura-700">(いいえ、だいじょうぶ です)</span> 🔊</button>
+            <button type="button" onclick="speakText('1枚お願いします', 'ja-JP', this)" class="px-3 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 text-xs font-bold text-emerald-950">😊 1枚お願いします <span class="text-sakura-700">(いちまい おねがいします)</span> 🔊</button>
+          </div>
+        </div>
+      `;
+
+      const goldenRuleSection = `
+        <div class="bg-sky-50/70 rounded-2xl border border-sky-200/90 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2 py-0.5 rounded-md bg-sky-600 text-white text-[11px] font-extrabold">🧭 旅行者の黄金ルール</span>
+            <h4 class="text-sm sm:text-base font-extrabold text-slate-900">「袋（ふくろ）」以外のワードが聞こえたら、旅行者は基本「無し（いいえ、大丈夫です）」でOK！</h4>
+          </div>
+          <p class="text-xs text-slate-600 mb-3">
+            <strong>Traveler's Shortcut:</strong> If you catch <strong>Point Card (ぽいんとかーど)</strong>, <strong>Parking Ticket (ちゅうしゃけん)</strong>, or <strong>App (あぷり)</strong> instead of "Bag", you don't have them as a visitor—just smile and say <strong>"Iie, daijoubu desu" (いいえ、だいじょうぶ です)</strong>! / <span class="font-tc text-jade-800">🇹🇼 只要聽到「袋子」以外的關鍵字（集點卡・停車券・APP），身為旅客基本都沒有，直接回答「いいえ、大丈夫です（不用了，謝謝）」就對了！</span>
+          </p>
+
+          <!-- SVG図解（ひらがな付き） -->
+          <div class="bg-white rounded-xl border border-sky-200/80 p-2 overflow-x-auto">
+            <svg viewBox="0 0 760 235" class="w-full min-w-[540px] h-auto" role="img" aria-label="旅行者の黄金ルール図解">
+              <!-- 店員アイコン -->
+              <circle cx="72" cy="118" r="34" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+              <text x="72" y="126" text-anchor="middle" font-size="30">🧑‍💼</text>
+              <text x="72" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">店員さん</text>
+              <text x="72" y="185" text-anchor="middle" font-size="10" fill="#64748b">(てんいんさん)</text>
+
+              <!-- 項目1: ポイントカード -->
+              <g class="cursor-pointer" onclick="speakText('ポイントカードありますか？', 'ja-JP')">
+                <rect x="135" y="10" width="335" height="66" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <rect x="165" y="15" width="136" height="22" rx="6" fill="#fde047"/>
+                <text x="302" y="31" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">💳 【ポイントカード】 ありますか？ 🔊</text>
+                <text x="302" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">ぽいんとかーど ありますか？</text>
+                <text x="302" y="64" text-anchor="middle" font-size="10.5" fill="#475569">おもちですか？ / おつくりしますか？ (Point card?)</text>
+              </g>
+
+              <!-- 項目2: 駐車券 -->
+              <g class="cursor-pointer" onclick="speakText('駐車券ありますか？', 'ja-JP')">
+                <rect x="135" y="84" width="335" height="66" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <rect x="192" y="89" width="84" height="22" rx="6" fill="#fde047"/>
+                <text x="302" y="105" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">🅿️ 【駐車券】 ありますか？ 🔊</text>
+                <text x="302" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">ちゅうしゃけん ありますか？</text>
+                <text x="302" y="138" text-anchor="middle" font-size="10.5" fill="#475569">【モール・スーパー等】 おくるまで おこしですか？</text>
+              </g>
+
+              <!-- 項目3: アプリ・クーポン -->
+              <g class="cursor-pointer" onclick="speakText('アプリやクーポンはありますか？', 'ja-JP')">
+                <rect x="135" y="158" width="335" height="66" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <rect x="172" y="163" width="76" height="22" rx="6" fill="#fde047"/>
+                <rect x="260" y="163" width="88" height="22" rx="6" fill="#fde047"/>
+                <text x="302" y="179" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">📱 【アプリ】・【クーポン】 は？ 🔊</text>
+                <text x="302" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">あぷり・くーぽん は？</text>
+                <text x="302" y="212" text-anchor="middle" font-size="10.5" fill="#475569">【薬局・服屋・カフェ等】 おもちですか？ (App / Coupon?)</text>
+              </g>
+
+              <!-- 矢印 -->
+              <line x1="482" y1="118" x2="518" y2="118" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+              <polygon points="516,111 530,118 516,125" fill="#0284c7"/>
+
+              <!-- 右側：旅客標準答法ボックス -->
+              <g class="cursor-pointer" onclick="speakText('いいえ、大丈夫です', 'ja-JP')">
+                <rect x="536" y="24" width="210" height="188" rx="16" fill="#f0f9ff" stroke="#0284c7" stroke-width="3"/>
+                <text x="641" y="54" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0369a1">🧳 旅行者だから基本「無し」</text>
+                <text x="641" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#0284c7">As a tourist, you don't have these!</text>
+
+                <rect x="550" y="84" width="182" height="58" rx="12" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="641" y="105" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">✋ いいえ、大丈夫です</text>
+                <text x="641" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">いいえ、だいじょうぶ です</text>
+                <text x="641" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">Iie, daijoubu desu</text>
+
+                <text x="641" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">🇹🇼 不用，我沒有 (旅客標準答法)</text>
+                <text x="641" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">かるく てを ふって えがおで いえばOK！</text>
+                <text x="641" y="198" text-anchor="middle" font-size="9.5" fill="#64748b">(軽く手を振って笑顔で言えばOK！)</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 音声聴き比べボタン（ひらがな付き） -->
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <button type="button" onclick="speakText('ポイントカードはお持ちですか？', 'ja-JP', this)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-100 border border-sky-200 text-xs font-semibold text-slate-800">💳 ポイントカードはお持ちですか？ <span class="text-sakura-700">(ぽいんとかーどは おもち ですか？)</span> 🔊</button>
+            <button type="button" onclick="speakText('駐車券はお持ちですか？', 'ja-JP', this)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-100 border border-sky-200 text-xs font-semibold text-slate-800">🅿️ 駐車券はお持ちですか？ <span class="text-sakura-700">(ちゅうしゃけんは おもち ですか？)</span> 🔊</button>
+            <button type="button" onclick="speakText('アプリはお持ちですか？', 'ja-JP', this)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-100 border border-sky-200 text-xs font-semibold text-slate-800">📱 アプリはお持ちですか？ <span class="text-sakura-700">(あぷりは おもち ですか？)</span> 🔊</button>
+          </div>
+        </div>
+      `;
+
+      const heatSection = `
+        <div class="bg-orange-50/60 rounded-2xl border border-orange-200/90 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2 py-0.5 rounded-md bg-orange-500 text-white text-[11px] font-extrabold">👂 1単語キャッチ術 ②</span>
+            <h4 class="text-sm sm:text-base font-extrabold text-slate-900">【温め（あたため）】だけ聞こえれば「温めますか？」とわかる！</h4>
+          </div>
+          <p class="text-xs text-slate-600 mb-3">
+            コンビニでお弁当やパスタを買ったときは、<strong>【温め（あたため）】</strong>の1単語だけ聞き取れれば「電子レンジで温めますか？」の合図です。
+          </p>
+
+          <!-- SVGスポットライトイラスト（ひらがな付き・黄色ハイライト位置調整済み） -->
+          <div class="bg-white rounded-xl border border-orange-200/80 p-2 overflow-x-auto">
+            <svg viewBox="0 0 760 205" class="w-full min-w-[540px] h-auto" role="img" aria-label="温めキーワードキャッチ図解">
+              <!-- 店員アイコン -->
+              <circle cx="72" cy="102" r="34" fill="#ffedd5" stroke="#f97316" stroke-width="2.5"/>
+              <text x="72" y="110" text-anchor="middle" font-size="30">🧑‍🍳</text>
+              <text x="72" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">店員さん</text>
+              <text x="72" y="169" text-anchor="middle" font-size="10" fill="#64748b">(てんいんさん)</text>
+
+              <!-- 吹き出し1 -->
+              <g class="cursor-pointer" onclick="speakText('温めますか？', 'ja-JP')">
+                <rect x="135" y="12" width="330" height="52" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <rect x="218" y="17" width="66" height="22" rx="6" fill="#fde047"/>
+                <text x="300" y="33" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">【温め】 ますか？ 🔊</text>
+                <text x="300" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">あたため ますか？</text>
+              </g>
+
+              <!-- 吹き出し2 -->
+              <g class="cursor-pointer" onclick="speakText('お弁当温めますか？', 'ja-JP')">
+                <rect x="135" y="76" width="330" height="52" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <rect x="242" y="81" width="66" height="22" rx="6" fill="#fde047"/>
+                <text x="300" y="97" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">お弁当 【温め】 ますか？ 🔊</text>
+                <text x="300" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">おべんとう あたため ますか？</text>
+              </g>
+
+              <!-- 吹き出し3 -->
+              <g class="cursor-pointer" onclick="speakText('温めはどうしますか？', 'ja-JP')">
+                <rect x="135" y="140" width="330" height="52" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <rect x="195" y="145" width="66" height="22" rx="6" fill="#fde047"/>
+                <text x="300" y="161" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">【温め】 はどうしますか？ 🔊</text>
+                <text x="300" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">あたため は どうしますか？</text>
+              </g>
+
+              <!-- 矢印 -->
+              <line x1="478" y1="102" x2="515" y2="102" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/>
+              <polygon points="513,95 527,102 513,109" fill="#f97316"/>
+
+              <!-- 結論ボックス -->
+              <rect x="533" y="24" width="212" height="156" rx="16" fill="#fff7ed" stroke="#f97316" stroke-width="3"/>
+              <text x="639" y="54" text-anchor="middle" font-size="15" font-weight="800" fill="#7c2d12">🍱 温めますか？</text>
+              <text x="639" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">あたためますか？</text>
+              <text x="639" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Heat it up?</text>
+              <text x="639" y="117" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">🇹🇼 需要微波加熱嗎？</text>
+              <text x="639" y="143" text-anchor="middle" font-size="11" fill="#64748b">聞こえる音: "...あたため...?"</text>
+              <text x="639" y="163" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">お願いする → はい、お願いします</text>
+            </svg>
+          </div>
+        </div>
+      `;
+
+      if (mode === "bag") return `<div class="space-y-4">${bagSection}${goldenRuleSection}</div>`;
+      if (mode === "heat") return heatSection;
+      return `<div class="space-y-4">${bagSection}${goldenRuleSection}${heatSection}</div>`;
+    }
+
+    /**
+     * =========================================================================
+     * 0章：万能ワード図解（全7図解：SVGベン図＋方向マップ＋1単語キャッチ術）
+     * =========================================================================
+     */
+    function renderDiagrams() {
+      const container = document.getElementById("diagramContainer");
+      if (!container) return;
+
+      container.innerHTML = `
+        <!-- Diagram 1: すみません -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-md bg-sakura-600 text-white text-xs font-bold">Diagram 1 👑</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">「すみません (Sumimasen)」3-in-1 Magic Venn Diagram</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4">
+            The #1 survival word in Japan! One word covers <strong>Excuse me</strong>, <strong>I'm sorry</strong>, and <strong>Thank you</strong>. (Tap any circle to hear pronunciation!)
+          </p>
+
+          <div class="bg-sakura-50/40 rounded-2xl border border-sakura-200/80 p-3 overflow-x-auto">
+            <svg viewBox="0 0 680 310" class="w-full min-w-[480px] max-w-2xl mx-auto h-auto">
+              <g class="cursor-pointer" onclick="speakText('すみません、お水をください', 'ja-JP')">
+                <circle cx="255" cy="120" r="102" fill="#fda4af" fill-opacity="0.35" stroke="#e11d48" stroke-width="2.5"/>
+                <text x="200" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#9f1239">🙋 Excuse Me</text>
+                <text x="200" y="106" text-anchor="middle" font-size="11" fill="#881337">Calling staff /</text>
+                <text x="200" y="121" text-anchor="middle" font-size="11" fill="#881337">Asking directions</text>
+                <text x="200" y="139" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 不好意思／請問</text>
+              </g>
+
+              <g class="cursor-pointer" onclick="speakText('あ、すみません！大丈夫ですか？', 'ja-JP')">
+                <circle cx="425" cy="120" r="102" fill="#93c5fd" fill-opacity="0.35" stroke="#2563eb" stroke-width="2.5"/>
+                <text x="480" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">🙇 I'm Sorry</text>
+                <text x="480" y="106" text-anchor="middle" font-size="11" fill="#1e40af">Light apology /</text>
+                <text x="480" y="121" text-anchor="middle" font-size="11" fill="#1e40af">Bumping slightly</text>
+                <text x="480" y="139" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 對不起／抱歉</text>
+              </g>
+
+              <g class="cursor-pointer" onclick="speakText('どうも すみません', 'ja-JP')">
+                <circle cx="340" cy="202" r="102" fill="#6ee7b7" fill-opacity="0.35" stroke="#0d9488" stroke-width="2.5"/>
+                <text x="340" y="255" text-anchor="middle" font-size="14" font-weight="800" fill="#115e59">🙏 Thank You</text>
+                <text x="340" y="272" text-anchor="middle" font-size="11" fill="#134e4a">When someone holds a door or helps you</text>
+                <text x="340" y="289" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 謝謝你（帶點不好意思）</text>
+              </g>
+
+              <g class="cursor-pointer" onclick="speakText('すみません', 'ja-JP')">
+                <rect x="268" y="132" width="144" height="52" rx="14" fill="#ffffff" stroke="#e11d48" stroke-width="2.5"/>
+                <text x="340" y="155" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">すみません 🔊</text>
+                <text x="340" y="173" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">Sumimasen</text>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Diagram 2: 大丈夫です -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-md bg-emerald-600 text-white text-xs font-bold">Diagram 2 👍✋</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">「大丈夫 です (Daijoubu desu)」YES & NO Gesture Venn Diagram</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4">
+            "Daijoubu desu" means both <strong>YES (I'm fine / No problem)</strong> and <strong>NO, THANK YOU</strong>! Your hand gesture or head nod makes the meaning 100% clear.
+          </p>
+
+          <div class="bg-emerald-50/40 rounded-2xl border border-emerald-200/80 p-3 overflow-x-auto">
+            <svg viewBox="0 0 680 240" class="w-full min-w-[480px] max-w-2xl mx-auto h-auto">
+              <g class="cursor-pointer" onclick="speakText('はい、大丈夫です', 'ja-JP')">
+                <circle cx="245" cy="120" r="102" fill="#6ee7b7" fill-opacity="0.38" stroke="#059669" stroke-width="2.5"/>
+                <text x="188" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#065f46">😊 Nod Head = YES</text>
+                <text x="188" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">"I'm okay / No problem"</text>
+                <text x="188" y="128" text-anchor="middle" font-size="11" fill="#065f46">はい、だいじょうぶ です</text>
+                <text x="188" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 沒問題／我沒事</text>
+              </g>
+
+              <g class="cursor-pointer" onclick="speakText('いいえ、大丈夫です', 'ja-JP')">
+                <circle cx="435" cy="120" r="102" fill="#fcd34d" fill-opacity="0.38" stroke="#d97706" stroke-width="2.5"/>
+                <text x="492" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">✋ Wave Hand = NO</text>
+                <text x="492" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">"No, thank you"</text>
+                <text x="492" y="128" text-anchor="middle" font-size="11" fill="#92400e">いいえ、だいじょうぶ です</text>
+                <text x="492" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 不用了，謝謝</text>
+              </g>
+
+              <g class="cursor-pointer" onclick="speakText('大丈夫です', 'ja-JP')">
+                <rect x="262" y="92" width="156" height="56" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2.5"/>
+                <text x="340" y="114" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">大丈夫 です 🔊</text>
+                <text x="340" y="130" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e11d48">だいじょうぶ です</text>
+                <text x="340" y="143" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4338ca">Daijoubu desu</text>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Diagram 3: どうも -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-md bg-purple-600 text-white text-xs font-bold">Diagram 3 😊</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">「どうも (Doumo)」All-Purpose Friendly Greeting Diagram</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4">
+            Add a light nod and say <strong>"Doumo"</strong>—it works as a casual <strong>Hi</strong>, a warm <strong>Thanks</strong>, or a quick <strong>Excuse me</strong>!
+          </p>
+
+          <div class="bg-purple-50/40 rounded-2xl border border-purple-200/80 p-3 overflow-x-auto">
+            <svg viewBox="0 0 680 300" class="w-full min-w-[480px] max-w-2xl mx-auto h-auto">
+              <g class="cursor-pointer" onclick="speakText('あ、どうも！こんにちは', 'ja-JP')">
+                <circle cx="255" cy="115" r="98" fill="#d8b4fe" fill-opacity="0.38" stroke="#9333ea" stroke-width="2.5"/>
+                <text x="200" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#581c87">👋 Casual Hello</text>
+                <text x="200" y="108" text-anchor="middle" font-size="11" fill="#6b21a8">Making eye contact</text>
+                <text x="200" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 你好／嗨</text>
+              </g>
+
+              <g class="cursor-pointer" onclick="speakText('どうも ありがとうございます', 'ja-JP')">
+                <circle cx="425" cy="115" r="98" fill="#f9a8d4" fill-opacity="0.38" stroke="#db2777" stroke-width="2.5"/>
+                <text x="480" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#831843">💐 Warm Thanks</text>
+                <text x="480" y="108" text-anchor="middle" font-size="11" fill="#9d174d">Receiving change / food</text>
+                <text x="480" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 非常謝謝</text>
+              </g>
+
+              <g class="cursor-pointer" onclick="speakText('どうも すみません', 'ja-JP')">
+                <circle cx="340" cy="195" r="98" fill="#a5b4fc" fill-opacity="0.38" stroke="#4f46e5" stroke-width="2.5"/>
+                <text x="340" y="246" text-anchor="middle" font-size="14" font-weight="800" fill="#312e81">🙇 Excuse Me</text>
+                <text x="340" y="264" text-anchor="middle" font-size="11" fill="#3730a3">Stepping aside / Quick apology</text>
+                <text x="340" y="281" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 不好意思</text>
+              </g>
+
+              <g class="cursor-pointer" onclick="speakText('どうも', 'ja-JP')">
+                <rect x="275" y="126" width="130" height="52" rx="14" fill="#ffffff" stroke="#9333ea" stroke-width="2.5"/>
+                <text x="340" y="149" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">どうも 🔊</text>
+                <text x="340" y="167" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">Doumo (+ Slight Bow)</text>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Diagram 4: 失礼します -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-md bg-indigo-600 text-white text-xs font-bold">Diagram 4 🙇</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">「失礼します (Shitsurei shimasu)」3-Scene Politeness Venn Diagram</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4">
+            A super polite phrase for <strong>passing in front of someone</strong>, <strong>entering a room</strong>, or <strong>leaving before others</strong>.
+          </p>
+
+          <div class="bg-indigo-50/40 rounded-2xl border border-indigo-200/80 p-3 overflow-x-auto">
+            <svg viewBox="0 0 680 305" class="w-full min-w-[480px] max-w-2xl mx-auto h-auto">
+              <g class="cursor-pointer" onclick="speakText('すみません、失礼します', 'ja-JP')">
+                <circle cx="255" cy="118" r="100" fill="#bae6fd" fill-opacity="0.4" stroke="#0284c7" stroke-width="2.5"/>
+                <text x="195" y="86" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0c4a6e">🚶 Passing in Front</text>
+                <text x="195" y="105" text-anchor="middle" font-size="11" fill="#0369a1">Getting off a crowded train</text>
+                <text x="195" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 借過一下</text>
+              </g>
+
+              <g class="cursor-pointer" onclick="speakText('失礼します', 'ja-JP')">
+                <circle cx="425" cy="118" r="100" fill="#c7d2fe" fill-opacity="0.4" stroke="#4f46e5" stroke-width="2.5"/>
+                <text x="485" y="86" text-anchor="middle" font-size="13.5" font-weight="800" fill="#312e81">🚪 Entering a Room</text>
+                <text x="485" y="105" text-anchor="middle" font-size="11" fill="#3730a3">Tatami room / Clinic</text>
+                <text x="485" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 打擾了</text>
+              </g>
+
+              <g class="cursor-pointer" onclick="speakText('お先に失礼します', 'ja-JP')">
+                <circle cx="340" cy="198" r="100" fill="#f5d0fe" fill-opacity="0.4" stroke="#c026d3" stroke-width="2.5"/>
+                <text x="340" y="250" text-anchor="middle" font-size="13.5" font-weight="800" fill="#701a75">👋 Leaving First</text>
+                <text x="340" y="268" text-anchor="middle" font-size="11" fill="#86198f">お先に失礼します (Osaki ni shitsurei shimasu)</text>
+                <text x="340" y="285" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 我先走了／先告辭了</text>
+              </g>
+
+              <g class="cursor-pointer" onclick="speakText('失礼します', 'ja-JP')">
+                <rect x="258" y="128" width="164" height="56" rx="14" fill="#ffffff" stroke="#4f46e5" stroke-width="2.5"/>
+                <text x="340" y="149" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">失礼します 🔊</text>
+                <text x="340" y="164" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e11d48">しつれい します</text>
+                <text x="340" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4338ca">Shitsurei shimasu</text>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Diagram 5: 〜をください vs 〜をお願いします -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-md bg-teal-600 text-white text-xs font-bold">Diagram 5 🛍️</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">「〜を ください (Kudasai)」vs「〜を お願いします (Onegaishimasu)」</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4">
+            Use <strong>Kudasai</strong> for physical items, <strong>Onegaishimasu</strong> for services/actions—and <strong>BOTH work</strong> when ordering food & drinks!
+          </p>
+
+          <div class="bg-teal-50/40 rounded-2xl border border-teal-200/80 p-3 overflow-x-auto">
+            <svg viewBox="0 0 680 250" class="w-full min-w-[480px] max-w-2xl mx-auto h-auto">
+              <g class="cursor-pointer" onclick="speakText('お水を ください', 'ja-JP')">
+                <circle cx="240" cy="125" r="106" fill="#99f6e4" fill-opacity="0.4" stroke="#0d9488" stroke-width="2.5"/>
+                <text x="175" y="88" text-anchor="middle" font-size="13.5" font-weight="800" fill="#115e59">🎁 Physical Items</text>
+                <text x="175" y="110" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">〜を ください 🔊</text>
+                <text x="175" y="128" text-anchor="middle" font-size="11" fill="#134e4a">お水を ください (Water)</text>
+                <text x="175" y="145" text-anchor="middle" font-size="11" fill="#134e4a">お箸を ください (Chopsticks)</text>
+                <text x="175" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 請給我〜</text>
+              </g>
+
+              <g class="cursor-pointer" onclick="speakText('チェックイン お願いします', 'ja-JP')">
+                <circle cx="440" cy="125" r="106" fill="#c7d2fe" fill-opacity="0.4" stroke="#4f46e5" stroke-width="2.5"/>
+                <text x="505" y="88" text-anchor="middle" font-size="13.5" font-weight="800" fill="#312e81">🛎️ Services / Actions</text>
+                <text x="505" y="110" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">〜を お願いします 🔊</text>
+                <text x="505" y="128" text-anchor="middle" font-size="11" fill="#3730a3">チェックイン お願いします</text>
+                <text x="505" y="145" text-anchor="middle" font-size="11" fill="#3730a3">お会計 お願いします</text>
+                <text x="505" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">🇹🇼 麻煩幫我〜</text>
+              </g>
+
+              <g class="cursor-pointer" onclick="speakText('ラーメンを お願いします', 'ja-JP')">
+                <rect x="268" y="88" width="144" height="76" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+                <text x="340" y="109" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">🍜 BOTH OK!</text>
+                <text x="340" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Ordering Food & Drinks</text>
+                <text x="340" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">ラーメンを ください /</text>
+                <text x="340" y="157" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">お願いします 🔊</text>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Diagram 6: 方向・場所マップ -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-md bg-blue-600 text-white text-xs font-bold">Diagram 6 🗺️</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">「あそこ・あっち・こっち・右・左・奥」Direction & Location Map</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4">
+            Understand what Japanese locals mean when pointing out restrooms, exits, and train platforms!
+          </p>
+          ${renderDirectionMapHtml(null)}
+        </section>
+
+        <!-- Diagram 7: 1単語キャッチ術 & 旅行者の黄金ルール -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-md bg-amber-500 text-amber-950 text-xs font-bold">Diagram 7 👂</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">1単語キャッチ術（袋・温め）＆ 旅行者の黄金ルール</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4">
+            Don't worry about long polite cashier sentences—just catch the <strong>1 core keyword</strong> in yellow!
+          </p>
+          ${renderKeywordRadarHtml("all")}
+        </section>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 章別4択クイズ描画
+     * =========================================================================
+     */
+    function selectQuizOption(chapterId, qIdx, optIdx) {
+      const key = `${chapterId}-${qIdx}`;
+      state.quizAnswers[key] = optIdx;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      const ch = chaptersData.find(c => c.id === state.currentChapterId);
+      const questions = quizzesData[state.currentChapterId] || [];
+      if (!container || !ch) return;
+
+      const cardsHtml = questions.map((item, qIdx) => {
+        const key = `${ch.id}-${qIdx}`;
+        const chosen = state.quizAnswers[key];
+        const answered = chosen !== undefined;
+        const isCorrect = chosen === item.answer;
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-xs font-bold">Q${qIdx + 1}</span>
+              <h3 class="text-base font-bold text-slate-900">${escapeHtml(item.q)}</h3>
+            </div>
+            <div class="space-y-2 mt-4">
+              ${item.options.map((opt, oIdx) => {
+                let cls = "bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100";
+                if (answered) {
+                  if (oIdx === item.answer) {
+                    cls = "bg-emerald-50 border-emerald-500 text-emerald-950 font-bold";
+                  } else if (oIdx === chosen) {
+                    cls = "bg-rose-50 border-rose-400 text-rose-900";
+                  }
+                }
+                return `
+                  <button onclick="selectQuizOption(${ch.id}, ${qIdx}, ${oIdx})" class="w-full text-left px-4 py-3 rounded-xl border-2 text-sm transition flex items-center justify-between gap-2 ${cls}">
+                    <span>${escapeHtml(opt)}</span>
+                    ${answered && oIdx === item.answer ? "<span>⭕</span>" : ""}
+                    ${answered && oIdx === chosen && oIdx !== item.answer ? "<span>❌</span>" : ""}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            ${answered ? `
+              <div class="mt-4 p-3.5 rounded-xl text-xs sm:text-sm ${isCorrect ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-amber-50 text-amber-950 border border-amber-200"}">
+                <p class="font-bold mb-1">${isCorrect ? "🎉 正解です！" : "💡 解説"}</p>
+                <p>${escapeHtml(item.exp)}</p>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = `<div class="space-y-4">${cardsHtml}</div>`;
+    }
+
+    /**
+     * =========================================================================
+     * 初期化処理
+     * =========================================================================
+     */
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      updateToggleButtonsUI();
+      renderVoicePanels();
+      renderNavigation();
+      renderChapter();
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.onvoiceschanged = () => {
+          renderVoicePanels();
+        };
+      }
+    });
+  </script>
+</body>
+</html>
