@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台湾探訪録｜3回の旅の軌跡マップ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Leaflet CSS & JS (インタラクティブ地図) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Google Fonts: Inter & Noto Sans JP & Zen Maru Gothic -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            background-color: #faf8f5;
+            color: #2d2a26;
+        }
+        .font-maru {
+            font-family: 'Zen Maru Gothic', sans-serif;
+        }
+        /* カスタムマーカーのスタイル */
+        .custom-pin {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            color: white;
+            font-weight: 700;
+            font-size: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+            border: 2.5px solid #ffffff;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .custom-pin:hover {
+            transform: scale(1.25);
+            z-index: 1000 !important;
+        }
+        /* Leafletポップアップのカスタマイズ */
+        .leaflet-popup-content-wrapper {
+            border-radius: 16px;
+            padding: 4px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+        }
+        .leaflet-popup-content {
+            margin: 10px 14px;
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        /* スクロールバー非表示（横スクロール用） */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ヘッダーセクション -->
+    <header class="bg-gradient-to-r from-teal-800 via-emerald-800 to-teal-900 text-white shadow-lg relative overflow-hidden">
+        <!-- 装飾パターン -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1.5px, transparent 1.5px); background-size: 20px 20px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 relative z-10">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium tracking-wider text-amber-200 mb-2">
+                        <span>🇹🇼 TAIWAN TRAVEL ARCHIVE</span>
+                        <span>•</span>
+                        <span>全23スポット制覇</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-bold font-maru tracking-tight flex items-center gap-2">
+                        <span>台湾探訪録 ＆ 思い出マップ</span>
+                    </h1>
+                    <p class="text-teal-100 text-xs sm:text-sm mt-1">
+                        台北市内の文化・グルメ散策から、九份・猫村・北海岸の絶景まで3回の旅の軌跡
+                    </p>
+                </div>
+
+                <!-- 統計バッジ -->
+                <div class="flex items-center gap-2 sm:gap-3 self-start md:self-auto">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-3.5 py-2 text-center">
+                        <div class="text-[11px] text-teal-200">旅の回数</div>
+                        <div class="text-lg sm:text-xl font-bold text-white">3 <span class="text-xs font-normal">Trips</span></div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-3.5 py-2 text-center">
+                        <div class="text-[11px] text-teal-200">訪問スポット</div>
+                        <div class="text-lg sm:text-xl font-bold text-amber-300">23 <span class="text-xs font-normal text-white">Places</span></div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-3.5 py-2 text-center">
+                        <div class="text-[11px] text-teal-200">エリア</div>
+                        <div class="text-lg sm:text-xl font-bold text-white">台北・新北</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- フィルター＆エリア切り替えコントロール -->
+            <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+                <!-- 旅程フィルタータブ -->
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0" id="trip-filters">
+                    <button onclick="filterTrip('all')" data-trip="all" class="filter-btn active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-white text-teal-900 shadow-sm cursor-pointer whitespace-nowrap">
+                        ✨ すべて表示 (23)
+                    </button>
+                    <button onclick="filterTrip(1)" data-trip="1" class="filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-white/15 text-white hover:bg-white/25 cursor-pointer whitespace-nowrap flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-400 inline-block"></span>
+                        1. 前回 (3)
+                    </button>
+                    <button onclick="filterTrip(2)" data-trip="2" class="filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-white/15 text-white hover:bg-white/25 cursor-pointer whitespace-nowrap flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span>
+                        2. 今回 (10)
+                    </button>
+                    <button onclick="filterTrip(3)" data-trip="3" class="filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-white/15 text-white hover:bg-white/25 cursor-pointer whitespace-nowrap flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+                        3. 12/1-2 (10)
+                    </button>
+                </div>
+
+                <!-- ズームショートカット -->
+                <div class="flex items-center gap-1.5 text-xs">
+                    <span class="text-teal-200 hidden sm:inline">視点移動:</span>
+                    <button onclick="zoomToRegion('all')" class="px-2.5 py-1.5 rounded-xl bg-teal-950/60 hover:bg-teal-950 text-teal-100 border border-teal-700/50 transition cursor-pointer">
+                        🗺️ 全体俯瞰
+                    </button>
+                    <button onclick="zoomToRegion('taipei')" class="px-2.5 py-1.5 rounded-xl bg-teal-950/60 hover:bg-teal-950 text-teal-100 border border-teal-700/50 transition cursor-pointer">
+                        🏙️ 台北市内
+                    </button>
+                    <button onclick="zoomToRegion('northcoast')" class="px-2.5 py-1.5 rounded-xl bg-teal-950/60 hover:bg-teal-950 text-teal-100 border border-teal-700/50 transition cursor-pointer">
+                        🌊 九份・瑞芳・海沿い
+                    </button>
+                    <button onclick="downloadKML()" class="px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-teal-950 font-bold shadow-sm transition cursor-pointer flex items-center gap-1" title="Googleマイマップに読み込めるKMLファイルを保存">
+                        📥 Googleマイマップ用保存
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ（地図 ＋ スポットリスト） -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        
+        <!-- 左側：インタラクティブマップ (7カラム) -->
+        <div class="lg:col-span-7 flex flex-col gap-3">
+            <div class="bg-white rounded-2xl shadow-md border border-stone-200/80 overflow-hidden flex flex-col h-[420px] sm:h-[540px] lg:h-[640px] relative">
+                <!-- マップ本体 -->
+                <div id="map" class="w-full h-full z-0"></div>
+
+                <!-- マップ上の凡例オーバーレイ -->
+                <div class="absolute bottom-3 left-3 z-[400] bg-white/95 backdrop-blur-md px-3.5 py-2.5 rounded-xl shadow-md border border-stone-200 text-xs space-y-1.5">
+                    <div class="font-bold text-stone-700 text-[11px] uppercase tracking-wider">旅程カラー凡例</div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-rose-500 border border-white shadow-sm"></span>
+                        <span class="text-stone-700 font-medium">1. 前回の旅（九份・西門・二二八）</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-sky-500 border border-white shadow-sm"></span>
+                        <span class="text-stone-700 font-medium">2. 今回の旅（台北101・士林・市内名所）</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-amber-500 border border-white shadow-sm"></span>
+                        <span class="text-stone-700 font-medium">3. 12/1-2の旅（故宮・猫空・下町・北海岸）</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右側：旅程別スポット一覧カード (5カラム) -->
+        <div class="lg:col-span-5 flex flex-col h-[540px] lg:h-[640px]">
+            <div class="bg-white rounded-2xl shadow-md border border-stone-200/80 flex flex-col h-full overflow-hidden">
+                <div class="px-4 py-3.5 border-b border-stone-100 bg-stone-50/70 flex items-center justify-between">
+                    <h2 class="font-bold text-stone-800 text-sm sm:text-base flex items-center gap-2">
+                        <span>📍 訪問スポット一覧</span>
+                        <span id="visible-count" class="text-xs font-normal bg-stone-200/80 text-stone-700 px-2 py-0.5 rounded-full">23件</span>
+                    </h2>
+                    <span class="text-[11px] text-stone-500">タップで地図へジャンプ</span>
+                </div>
+
+                <!-- スクロール可能なリストエリア -->
+                <div id="spot-list" class="flex-1 overflow-y-auto p-3.5 space-y-5">
+                    <!-- JavaScriptで動的に生成されます -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 text-center text-xs text-stone-400">
+        台湾の素敵な思い出の記録 • ピンやリストをタップすると詳細とGoogleマップリンクが表示されます
+    </footer>
+
+    <script>
+        // 訪問スポット全データ（正確な緯度経度・カテゴリ・メモ付き）
+        const spotsData = [
+            // --- 1. 前回 ---
+            {
+                id: "1-1",
+                trip: 1,
+                tripLabel: "1. 前回",
+                number: 1,
+                name: "九份（九份老街）",
+                category: "絶景・レトロ街並み",
+                area: "新北市瑞芳区",
+                lat: 25.1098,
+                lng: 121.8452,
+                desc: "赤い提灯が灯る山あいのノスタルジックな街並みと海の絶景。",
+                icon: "🏮"
+            },
+            {
+                id: "1-2",
+                trip: 1,
+                tripLabel: "1. 前回",
+                number: 2,
+                name: "二二八和平公園",
+                category: "公園・歴史",
+                area: "台北市中正区",
+                lat: 25.0422,
+                lng: 121.5150,
+                desc: "台北駅近くにある緑豊かな歴史公園。リスに出会える憩いの場。",
+                icon: "🌳"
+            },
+            {
+                id: "1-3",
+                trip: 1,
+                tripLabel: "1. 前回",
+                number: 3,
+                name: "西門（西門町・西門紅楼）",
+                category: "繁華街・歴史建築",
+                area: "台北市万華区",
+                lat: 25.0421,
+                lng: 121.5074,
+                desc: "活気あふれる若者の街・西門町と、赤レンガが美しい八角形の西門紅楼。",
+                icon: "🧱"
+            },
+
+            // --- 2. 今回 ---
+            {
+                id: "2-1",
+                trip: 2,
+                tripLabel: "2. 今回",
+                number: 1,
+                name: "台北101",
+                category: "ランドマーク",
+                area: "台北市信義区",
+                lat: 25.0339,
+                lng: 121.5645,
+                desc: "台北の空を象徴する超高層ランドマークタワー。",
+                icon: "🏙️"
+            },
+            {
+                id: "2-2",
+                trip: 2,
+                tripLabel: "2. 今回",
+                number: 2,
+                name: "士林夜市",
+                category: "夜市・グルメ",
+                area: "台北市士林区",
+                lat: 25.0878,
+                lng: 121.5241,
+                desc: "台北最大級の規模を誇る定番夜市。食べ歩きと賑わいの中心。",
+                icon: "🍢"
+            },
+            {
+                id: "2-3",
+                trip: 2,
+                tripLabel: "2. 今回",
+                number: 3,
+                name: "中山エリア（心中山線形公園・誠品生活南西）",
+                category: "ショッピング・散策",
+                area: "台北市中山区",
+                lat: 25.0528,
+                lng: 121.5204,
+                desc: "おしゃれなカフェや雑貨店、緑の遊歩道が集まるトレンドエリア。",
+                icon: "🛍️"
+            },
+            {
+                id: "2-4",
+                trip: 2,
+                tripLabel: "2. 今回",
+                number: 4,
+                name: "二二八和平公園（再訪）",
+                category: "公園・歴史",
+                area: "台北市中正区",
+                lat: 25.0416,
+                lng: 121.5158,
+                desc: "博物館と隣接する都会のオアシスを再び散策。",
+                icon: "🌿"
+            },
+            {
+                id: "2-5",
+                trip: 2,
+                tripLabel: "2. 今回",
+                number: 5,
+                name: "国立台湾博物館",
+                category: "博物館・建築",
+                area: "台北市中正区",
+                lat: 25.0428,
+                lng: 121.5151,
+                desc: "重厚なギリシャ神殿風の建築が美しい台湾最古の博物館。",
+                icon: "🏛️"
+            },
+            {
+                id: "2-6",
+                trip: 2,
+                tripLabel: "2. 今回",
+                number: 6,
+                name: "中正紀念堂（自由広場）",
+                category: "歴史・建築",
+                area: "台北市中正区",
+                lat: 25.0355,
+                lng: 121.5197,
+                desc: "白と青のコントラストが壮大な台北を代表する歴史的モニュメント。",
+                icon: "⛩️"
+            },
+            {
+                id: "2-7",
+                trip: 2,
+                tripLabel: "2. 今回",
+                number: 7,
+                name: "永康街（ヨンカンジェ）",
+                category: "グルメ・街歩き",
+                area: "台北市大安区",
+                lat: 25.0332,
+                lng: 121.5296,
+                desc: "小籠包やマンゴーかき氷、台湾茶カフェが軒を連ねるグルメストリート。",
+                icon: "🥟"
+            },
+            {
+                id: "2-8",
+                trip: 2,
+                tripLabel: "2. 今回",
+                number: 8,
+                name: "国立台湾師範大学（和平キャンパス）",
+                category: "キャンパス・建築",
+                area: "台北市大安区",
+                lat: 25.0263,
+                lng: 121.5275,
+                desc: "趣ある赤レンガ校舎と緑が調和する歴史ある大学キャンパス。",
+                icon: "🎓"
+            },
+            {
+                id: "2-9",
+                trip: 2,
+                tripLabel: "2. 今回",
+                number: 9,
+                name: "華山1914文化創意産業園区",
+                category: "アート・カルチャー",
+                area: "台北市中正区",
+                lat: 25.0441,
+                lng: 121.5294,
+                desc: "日本統治時代の酒造工場をリノベーションしたアート＆カルチャー空間。",
+                icon: "🎨"
+            },
+            {
+                id: "2-10",
+                trip: 2,
+                tripLabel: "2. 今回",
+                number: 10,
+                name: "三創生活園区・光華商場（電気街モール）",
+                category: "ガジェット・電気街",
+                area: "台北市中正区",
+                lat: 25.0453,
+                lng: 121.5318,
+                desc: "最新ガジェットからPCパーツまで揃う台北の秋葉原エリア。",
+                icon: "💻"
+            },
+
+            // --- 3. 12月1日-2日 ---
+            {
+                id: "3-1",
+                trip: 3,
+                tripLabel: "3. 12/1-2",
+                number: 1,
+                name: "国立故宮博物院",
+                category: "博物館・国宝",
+                area: "台北市士林区",
+                lat: 25.1023,
+                lng: 121.5485,
+                desc: "世界四大博物館のひとつ。翠玉白菜や肉形石など圧巻のコレクション。",
+                icon: "🏺"
+            },
+            {
+                id: "3-2",
+                trip: 3,
+                tripLabel: "3. 12/1-2",
+                number: 2,
+                name: "猫空（マオコン）",
+                category: "ロープウェイ・茶芸",
+                area: "台北市文山区",
+                lat: 24.9685,
+                lng: 121.5882,
+                desc: "ロープウェイで登る茶畑の里。絶景とともに味わう鉄観音茶。",
+                icon: "🚡"
+            },
+            {
+                id: "3-3",
+                trip: 3,
+                tripLabel: "3. 12/1-2",
+                number: 3,
+                name: "龍山寺",
+                category: "寺院・パワースポット",
+                area: "台北市万華区",
+                lat: 25.0372,
+                lng: 121.4999,
+                desc: "台北最古の寺院。絢爛豪華な装飾と線香の香りに包まれる祈りの場。",
+                icon: "🏮"
+            },
+            {
+                id: "3-4",
+                trip: 3,
+                tripLabel: "3. 12/1-2",
+                number: 4,
+                name: "剥皮寮歴史街区 / 臺北市鄉土教育中心",
+                category: "歴史街並み・文化",
+                area: "台北市万華区",
+                lat: 25.0368,
+                lng: 121.5021,
+                desc: "清代から日本統治時代の街並みがそのまま残る赤レンガの歴史保存区。",
+                icon: "🏘️"
+            },
+            {
+                id: "3-5",
+                trip: 3,
+                tripLabel: "3. 12/1-2",
+                number: 5,
+                name: "玉泉公園",
+                category: "公園・休憩",
+                area: "台北市大同区",
+                lat: 25.0505,
+                lng: 121.5094,
+                desc: "迪化街の南側入り口近くにある市民の憩いの公園。",
+                icon: "🌲"
+            },
+            {
+                id: "3-6",
+                trip: 3,
+                tripLabel: "3. 12/1-2",
+                number: 6,
+                name: "迪化街（ディーホアジエ）",
+                category: "問屋街・レトロ建築",
+                area: "台北市大同区",
+                lat: 25.0558,
+                lng: 121.5097,
+                desc: "バロック様式の建物と乾物・漢方・おしゃれ雑貨が並ぶ台北最古の問屋街。",
+                icon: "🏮"
+            },
+            {
+                id: "3-7",
+                trip: 3,
+                tripLabel: "3. 12/1-2",
+                number: 7,
+                name: "猴硐（ホウトン・猫村）",
+                category: "猫村・鉄道",
+                area: "新北市瑞芳区",
+                lat: 25.0868,
+                lng: 121.8273,
+                desc: "平渓線の山あいの駅にたくさんの猫たちが暮らす癒やしの猫村。",
+                icon: "🐱"
+            },
+            {
+                id: "3-8",
+                trip: 3,
+                tripLabel: "3. 12/1-2",
+                number: 8,
+                name: "黄金博物館（金瓜石）",
+                category: "歴史・鉱山跡",
+                area: "新北市瑞芳区",
+                lat: 25.1076,
+                lng: 121.8576,
+                desc: "かつて東洋一の金山として栄えた金瓜石の歴史と巨大金塊に出会える博物館。",
+                icon: "✨"
+            },
+            {
+                id: "3-9",
+                trip: 3,
+                tripLabel: "3. 12/1-2",
+                number: 9,
+                name: "陰陽海（水湳洞）",
+                category: "自然絶景",
+                area: "新北市瑞芳区",
+                lat: 25.1257,
+                lng: 121.8626,
+                desc: "黄金色と深いブルーの海が二層に分かれる不思議な海岸絶景。",
+                icon: "🌊"
+            },
+            {
+                id: "3-10",
+                trip: 3,
+                tripLabel: "3. 12/1-2",
+                number: 10,
+                name: "深澳岬角・水豚岩（カピバラ岩）",
+                category: "奇岩・海岸絶景",
+                area: "新北市瑞芳区",
+                lat: 25.1342,
+                lng: 121.8211,
+                desc: "海風と波が作り出した、カピバラの横顔そっくりのユニークな海岸奇岩！",
+                icon: "🦫"
+            }
+        ];
+
+        // 旅程ごとのカラーテーマ定義
+        const tripStyles = {
+            1: {
+                color: "#f43f5e", // rose-500
+                bgLight: "bg-rose-50",
+                borderLight: "border-rose-200",
+                textDark: "text-rose-700",
+                badgeBg: "bg-rose-500",
+                title: "1. 前回の旅（九份・西門・二二八）"
+            },
+            2: {
+                color: "#0ea5e9", // sky-500
+                bgLight: "bg-sky-50",
+                borderLight: "border-sky-200",
+                textDark: "text-sky-700",
+                badgeBg: "bg-sky-500",
+                title: "2. 今回の旅（台北市内・王道＆カルチャー巡り）"
+            },
+            3: {
+                color: "#f59e0b", // amber-500
+                bgLight: "bg-amber-50",
+                borderLight: "border-amber-200",
+                textDark: "text-amber-800",
+                badgeBg: "bg-amber-500",
+                title: "3. 12月1日-2日の旅（故宮・猫空・下町・北海岸）"
+            }
+        };
+
+        // Leafletマップの初期化
+        const map = L.map('map', {
+            zoomControl: false
+        }).setView([25.065, 121.66], 11);
+
+        // ズームコントロールを右上に配置
+        L.control.zoom({ position: 'topright' }).addTo(map);
+
+        // APIキー不要で表示できるGoogleマップ風タイル（標準・航空写真・OpenStreetMap切り替え付き）
+        const googleStreets = L.tileLayer('https://mt1.google.com/vt/lyrs=m&hl=ja&x={x}&y={y}&z={z}', {
+            attribution: '&copy; Google Maps',
+            maxZoom: 20
+        });
+
+        const googleHybrid = L.tileLayer('https://mt1.google.com/vt/lyrs=y&hl=ja&x={x}&y={y}&z={z}', {
+            attribution: '&copy; Google Maps',
+            maxZoom: 20
+        });
+
+        const osmFallback = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 19
+        });
+
+        // デフォルトでGoogleマップ（日本語表記）を表示
+        googleStreets.addTo(map);
+
+        // 右上に地図スタイル切り替えレイヤーを追加
+        L.control.layers({
+            "🗺️ Googleマップ": googleStreets,
+            "🛰️ 航空写真": googleHybrid,
+            "🧭 標準地図(OSM)": osmFallback
+        }, null, { position: 'topright' }).addTo(map);
+
+        // マーカーとポリラインを管理するレイヤーグループ
+        const markersLayer = L.layerGroup().addTo(map);
+        const markerInstances = {};
+
+        // 現在のフィルター状態
+        let currentFilter = 'all';
+
+        // カスタムピンアイコン生成関数
+        function createPinIcon(trip, number) {
+            const bgColor = tripStyles[trip].color;
+            return L.divIcon({
+                className: '',
+                html: `<div class="custom-pin" style="background-color: ${bgColor}; width: 28px; height: 28px;">${number}</div>`,
+                iconSize: [28, 28],
+                iconAnchor: [14, 14],
+                popupAnchor: [0, -14]
+            });
+        }
+
+        // マップとリストを描画する関数
+        function renderAll(filterTripId) {
+            markersLayer.clearLayers();
+            const listContainer = document.getElementById('spot-list');
+            listContainer.innerHTML = '';
+
+            const filteredSpots = filterTripId === 'all'
+                ? spotsData
+                : spotsData.filter(s => s.trip === filterTripId);
+
+            document.getElementById('visible-count').textContent = `${filteredSpots.length}件`;
+
+            // マーカーの追加
+            filteredSpots.forEach(spot => {
+                const marker = L.marker([spot.lat, spot.lng], {
+                    icon: createPinIcon(spot.trip, spot.number)
+                });
+
+                const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.name + ' 台湾')}`;
+                const style = tripStyles[spot.trip];
+
+                const popupHtml = `
+                    <div class="min-w-[200px] max-w-[250px]">
+                        <div class="flex items-center gap-1.5 mb-1">
+                            <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold text-white" style="background-color:${style.color}">
+                                ${spot.tripLabel} #${spot.number}
+                            </span>
+                            <span class="text-[11px] text-stone-500">${spot.area}</span>
+                        </div>
+                        <div class="font-bold text-stone-900 text-sm leading-snug mb-1">
+                            ${spot.icon} ${spot.name}
+                        </div>
+                        <p class="text-xs text-stone-600 leading-relaxed mb-2.5">
+                            ${spot.desc}
+                        </p>
+                        <a href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center w-full py-1.5 px-3 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-medium transition">
+                            🗺️ Googleマップで見る ↗
+                        </a>
+                    </div>
+                `;
+
+                marker.bindPopup(popupHtml);
+                marker.addTo(markersLayer);
+                markerInstances[spot.id] = marker;
+            });
+
+            // 旅程グループごとに右側のリストを描画
+            const tripsToRender = filterTripId === 'all' ? [1, 2, 3] : [filterTripId];
+
+            tripsToRender.forEach(tripNum => {
+                const groupSpots = filteredSpots.filter(s => s.trip === tripNum);
+                if (groupSpots.length === 0) return;
+
+                const style = tripStyles[tripNum];
+
+                const section = document.createElement('div');
+                section.className = 'space-y-2';
+
+                // グループ見出し
+                section.innerHTML = `
+                    <div class="sticky top-0 z-10 ${style.bgLight} ${style.borderLight} border px-3 py-2 rounded-xl flex items-center justify-between">
+                        <span class="font-bold text-xs sm:text-sm ${style.textDark}">${style.title}</span>
+                        <span class="text-[11px] font-semibold ${style.textDark}">${groupSpots.length}ヶ所</span>
+                    </div>
+                `;
+
+                const cardsWrapper = document.createElement('div');
+                cardsWrapper.className = 'space-y-2 pl-1';
+
+                groupSpots.forEach(spot => {
+                    const card = document.createElement('div');
+                    card.className = 'group p-2.5 rounded-xl border border-stone-200/80 hover:border-teal-400 bg-white hover:bg-teal-50/30 transition-all cursor-pointer flex items-start gap-3 shadow-xs';
+                    card.onclick = () => focusSpot(spot);
+
+                    card.innerHTML = `
+                        <div class="w-6 h-6 rounded-full ${style.badgeBg} text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-xs group-hover:scale-110 transition-transform">
+                            ${spot.number}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-bold text-stone-800 text-xs sm:text-sm truncate group-hover:text-teal-800">
+                                    ${spot.icon} ${spot.name}
+                                </h3>
+                                <span class="text-[10px] text-stone-400 shrink-0">${spot.area}</span>
+                            </div>
+                            <p class="text-[11px] text-stone-500 mt-0.5 line-clamp-1">
+                                ${spot.desc}
+                            </p>
+                        </div>
+                    `;
+                    cardsWrapper.appendChild(card);
+                });
+
+                section.appendChild(cardsWrapper);
+                listContainer.appendChild(section);
+            });
+        }
+
+        // スポットをクリックした時に地図をズームしてポップアップを開く
+        function focusSpot(spot) {
+            map.flyTo([spot.lat, spot.lng], 15, {
+                duration: 0.9
+            });
+            setTimeout(() => {
+                const marker = markerInstances[spot.id];
+                if (marker) {
+                    marker.openPopup();
+                }
+            }, 400);
+        }
+
+        // 旅程フィルター切り替え
+        function filterTrip(tripId) {
+            currentFilter = tripId;
+
+            // ボタンのアクティブ表示切り替え
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const btnTrip = btn.getAttribute('data-trip');
+                if (String(btnTrip) === String(tripId)) {
+                    btn.className = 'filter-btn active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-white text-teal-900 shadow-sm cursor-pointer whitespace-nowrap flex items-center gap-1.5';
+                } else {
+                    btn.className = 'filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-white/15 text-white hover:bg-white/25 cursor-pointer whitespace-nowrap flex items-center gap-1.5';
+                }
+            });
+
+            renderAll(tripId);
+
+            // 選択された旅程の全ピンが収まるように地図範囲を自動調整
+            const targetSpots = tripId === 'all' ? spotsData : spotsData.filter(s => s.trip === tripId);
+            if (targetSpots.length > 0) {
+                const bounds = L.latLngBounds(targetSpots.map(s => [s.lat, s.lng]));
+                map.fitBounds(bounds, { padding: [45, 45], maxZoom: 13 });
+            }
+        }
+
+        // エリア視点ショートカット
+        function zoomToRegion(region) {
+            if (region === 'all') {
+                const bounds = L.latLngBounds(spotsData.map(s => [s.lat, s.lng]));
+                map.fitBounds(bounds, { padding: [40, 40] });
+            } else if (region === 'taipei') {
+                map.flyTo([25.045, 121.525], 13, { duration: 0.8 });
+            } else if (region === 'northcoast') {
+                map.flyTo([25.110, 121.842], 13, { duration: 0.8 });
+            }
+        }
+
+        // Googleマイマップ（My Maps）に直接インポートできるKMLファイルを生成＆ダウンロード
+        function downloadKML() {
+            let kml = `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>台湾探訪録（全3回・23スポット）</name>
+    <description>1.前回 / 2.今回 / 3.12月1日-2日の訪問スポット記録</description>
+`;
+            [1, 2, 3].forEach(tripNum => {
+                const style = tripStyles[tripNum];
+                const groupSpots = spotsData.filter(s => s.trip === tripNum);
+                kml += `    <Folder>\n      <name>${style.title}</name>\n`;
+                groupSpots.forEach(spot => {
+                    kml += `      <Placemark>
+        <name>${spot.icon} ${spot.name}</name>
+        <description><![CDATA[${spot.area}｜${spot.category}<br>${spot.desc}]]></description>
+        <Point>
+          <coordinates>${spot.lng},${spot.lat},0</coordinates>
+        </Point>
+      </Placemark>\n`;
+                });
+                kml += `    </Folder>\n`;
+            });
+            kml += `  </Document>\n</kml>`;
+
+            const blob = new Blob([kml], { type: 'application/vnd.google-earth.kml+xml' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'taiwan_travel_memories.kml';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // 初期描画
+        window.onload = function () {
+            renderAll('all');
+            const bounds = L.latLngBounds(spotsData.map(s => [s.lat, s.lng]));
+            map.fitBounds(bounds, { padding: [40, 40] });
+        };
+    </script>
+</body>
+</html>
