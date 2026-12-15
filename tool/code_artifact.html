@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>制御盤 分割撮影＆自動リネームアシスタント</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+        @keyframes pulse-red {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+        }
+        .pin-pending {
+            animation: pulse-red 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+
+    <!-- ヘッダー -->
+    <header class="bg-slate-800 border-b border-slate-700 px-4 py-3 sticky top-0 z-30 shadow-md">
+        <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <div class="bg-blue-600 p-1.5 rounded-lg">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </div>
+                <h1 class="font-bold text-base sm:text-lg tracking-tight">制御盤 撮影アシスタント</h1>
+            </div>
+            <div id="progressBadge" class="hidden bg-slate-700 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold border border-slate-600">
+                完了: <span id="completedCount" class="text-emerald-400">0</span> / <span id="totalCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="flex-1 max-w-3xl w-full mx-auto p-4 pb-28 space-y-5">
+
+        <!-- ステップ1: 盤名称・ファイル名設定 -->
+        <section class="bg-slate-800 rounded-2xl p-4 border border-slate-700 shadow-sm">
+            <label for="panelNameInput" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">
+                STEP 1. 盤番号・案件名（ファイル名の先頭に付きます）
+            </label>
+            <div class="flex gap-2">
+                <input type="text" id="panelNameInput" value="CP-01" placeholder="例: CP-01_主制御盤"
+                    class="flex-1 min-w-0 bg-slate-900 border border-slate-600 rounded-xl px-3.5 py-2.5 text-white font-semibold focus:outline-none focus:border-blue-500 transition">
+                <label class="flex items-center gap-1.5 bg-slate-700/70 px-2.5 rounded-xl text-xs text-slate-300 cursor-pointer select-none border border-slate-600 flex-shrink-0">
+                    <input type="checkbox" id="includeDateCheck" checked class="rounded text-blue-500 focus:ring-0">
+                    <span>日付付与</span>
+                </label>
+                <label class="flex items-center gap-1.5 bg-blue-950/70 px-2.5 rounded-xl text-xs text-blue-200 cursor-pointer select-none border border-blue-700/60 flex-shrink-0">
+                    <input type="checkbox" id="autoSaveCheck" checked class="rounded text-blue-500 focus:ring-0">
+                    <span>即時保存</span>
+                </label>
+            </div>
+            <p class="text-xs text-slate-400 mt-1.5 truncate">
+                保存例: <span id="filenamePreview" class="text-blue-300 font-mono">CP-01_左扉_00_全体_20261215.jpg</span>
+            </p>
+        </section>
+
+        <!-- ステップ2: 全体写真エリア -->
+        <section class="bg-slate-800 rounded-2xl p-4 border border-slate-700 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-sm font-bold text-slate-200">STEP 2. 全体写真（5箇所）＆ ピン配置</h2>
+                    <p id="instructionText" class="text-xs text-slate-400 mt-0.5">まずは制御盤の全体写真を撮影または選択してください</p>
+                </div>
+                <button id="retakeOverviewBtn" type="button" class="hidden text-xs bg-slate-700 hover:bg-slate-600 text-slate-200 px-3 py-2 rounded-xl border border-slate-600 transition">
+                    この全体を変更
+                </button>
+            </div>
+
+            <!-- 全体写真切り替えタブ（5箇所） -->
+            <div id="overviewTabs" class="grid grid-cols-5 gap-1.5 bg-slate-900/80 p-1.5 rounded-xl border border-slate-700">
+                <button type="button" id="ovTab_0" onclick="switchOverviewSlot(0)"
+                    class="py-2 px-1 rounded-lg text-[11px] sm:text-xs font-bold transition flex items-center justify-center gap-1 bg-blue-600 text-white shadow">
+                    <span id="ovDot_0" class="w-1.5 h-1.5 rounded-full bg-slate-400 flex-shrink-0"></span>
+                    <span class="truncate">左扉</span>
+                </button>
+                <button type="button" id="ovTab_1" onclick="switchOverviewSlot(1)"
+                    class="py-2 px-1 rounded-lg text-[11px] sm:text-xs font-bold transition flex items-center justify-center gap-1 bg-slate-800 text-slate-400 hover:text-slate-200">
+                    <span id="ovDot_1" class="w-1.5 h-1.5 rounded-full bg-slate-600 flex-shrink-0"></span>
+                    <span class="truncate">左側面</span>
+                </button>
+                <button type="button" id="ovTab_2" onclick="switchOverviewSlot(2)"
+                    class="py-2 px-1 rounded-lg text-[11px] sm:text-xs font-bold transition flex items-center justify-center gap-1 bg-slate-800 text-slate-400 hover:text-slate-200">
+                    <span id="ovDot_2" class="w-1.5 h-1.5 rounded-full bg-slate-600 flex-shrink-0"></span>
+                    <span class="truncate">正面</span>
+                </button>
+                <button type="button" id="ovTab_3" onclick="switchOverviewSlot(3)"
+                    class="py-2 px-1 rounded-lg text-[11px] sm:text-xs font-bold transition flex items-center justify-center gap-1 bg-slate-800 text-slate-400 hover:text-slate-200">
+                    <span id="ovDot_3" class="w-1.5 h-1.5 rounded-full bg-slate-600 flex-shrink-0"></span>
+                    <span class="truncate">右側面</span>
+                </button>
+                <button type="button" id="ovTab_4" onclick="switchOverviewSlot(4)"
+                    class="py-2 px-1 rounded-lg text-[11px] sm:text-xs font-bold transition flex items-center justify-center gap-1 bg-slate-800 text-slate-400 hover:text-slate-200">
+                    <span id="ovDot_4" class="w-1.5 h-1.5 rounded-full bg-slate-600 flex-shrink-0"></span>
+                    <span class="truncate">右扉</span>
+                </button>
+            </div>
+
+            <!-- 全体写真未設定時のアップロードボタン -->
+            <div id="overviewUploadBox" class="border-2 border-dashed border-slate-600 rounded-2xl p-6 text-center hover:border-blue-500 transition bg-slate-900/50 space-y-3">
+                <input type="file" id="overviewCameraDirectInput" accept="image/*" capture="environment" class="hidden">
+                <input type="file" id="overviewGalleryInput" accept="image/*" class="hidden">
+                <div class="flex flex-col sm:flex-row justify-center gap-2.5">
+                    <button type="button" onclick="handleCameraTrigger('overview')"
+                        class="bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-bold py-3.5 px-5 rounded-xl shadow-lg inline-flex items-center justify-center gap-2 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        カメラで全体撮影
+                    </button>
+                    <button type="button" onclick="document.getElementById('overviewGalleryInput').click()"
+                        class="bg-slate-700 hover:bg-slate-600 active:scale-95 text-slate-200 font-semibold py-3.5 px-5 rounded-xl border border-slate-600 inline-flex items-center justify-center gap-2 transition text-sm">
+                        写真フォルダから選択
+                    </button>
+                </div>
+                <p class="text-[11px] text-slate-400">※HTTPS環境（GitHub Pages等）では標準カメラまたは内蔵カメラが直接開きます</p>
+            </div>
+
+            <!-- 全体写真表示＆ピン配置キャンバス -->
+            <div id="overviewCanvasWrapper" class="hidden space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/80 p-2 rounded-xl border border-slate-700">
+                    <div class="flex gap-1.5">
+                        <button type="button" id="modeAddPinBtn" onclick="setMode('add')"
+                            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition shadow">
+                            ＋ ピンを追加
+                        </button>
+                        <button type="button" id="modeShootBtn" onclick="setMode('shoot')"
+                            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-700 text-slate-300 transition">
+                            📷 ピンをタップして撮影
+                        </button>
+                    </div>
+                    <button type="button" onclick="clearCurrentSlotPins()" class="text-xs text-rose-400 hover:text-rose-300 px-2 py-1">
+                        この全体のピン削除
+                    </button>
+                </div>
+
+                <!-- 画像とピンを重ねるコンテナ -->
+                <div id="imageContainer" class="relative w-full rounded-xl overflow-hidden border border-slate-600 bg-black select-none cursor-crosshair">
+                    <img id="overviewImg" src="" alt="制御盤全体写真" class="w-full h-auto block pointer-events-none">
+                    <div id="pinsLayer" class="absolute inset-0"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ステップ3: 分割撮影ブロック一覧 -->
+        <section id="pinListSection" class="hidden space-y-3">
+            <div class="flex items-center justify-between px-1">
+                <h2 class="text-sm font-bold text-slate-200">STEP 3. 分割撮影リスト（撮り忘れチェック）</h2>
+                <span class="text-xs text-slate-400">赤＝未撮影 / 緑＝完了</span>
+            </div>
+            <div id="pinCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </section>
+
+    </main>
+
+    <!-- 隠しファイル入力 -->
+    <input type="file" id="blockCameraDirectInput" accept="image/*" capture="environment" class="hidden">
+    <input type="file" id="blockGalleryInput" accept="image/*" class="hidden">
+
+    <!-- 内蔵カメラ撮影モーダル -->
+    <div id="cameraModal" class="hidden fixed inset-0 bg-black z-50 flex flex-col">
+        <div class="flex items-center justify-between px-4 py-3 bg-slate-900/90 text-white border-b border-slate-800">
+            <div class="flex items-center gap-2">
+                <span id="cameraTargetBadge" class="bg-blue-600 text-xs font-bold px-2.5 py-1 rounded-md">全体写真</span>
+                <span id="cameraTargetName" class="text-sm font-semibold truncate max-w-[180px]">制御盤 全体</span>
+            </div>
+            <button type="button" onclick="closeCameraModal()" class="bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-600">
+                閉じる ✕
+            </button>
+        </div>
+
+        <div class="relative flex-1 bg-black flex items-center justify-center overflow-hidden">
+            <video id="cameraVideo" autoplay playsinline muted class="w-full h-full object-contain"></video>
+            <div class="absolute inset-4 border border-white/30 rounded-xl pointer-events-none"></div>
+            <div id="cameraErrorBox" class="hidden absolute inset-0 bg-slate-900/95 flex flex-col items-center justify-center p-6 text-center space-y-4">
+                <p class="text-sm text-rose-400 font-bold">カメラの直接起動がブロックされています</p>
+                <p class="text-xs text-slate-300 leading-relaxed max-w-xs">
+                    アプリ内プレビュー画面ではセキュリティ制限によりカメラ映像が映りません。Chromeブラウザで開くか、下のボタンから写真を選択してください。
+                </p>
+                <button type="button" id="fallbackGalleryBtn" class="bg-blue-600 text-white font-bold py-3 px-6 rounded-xl text-sm shadow-lg">
+                    写真フォルダから選択する
+                </button>
+            </div>
+        </div>
+
+        <div class="bg-slate-900 px-4 py-5 flex items-center justify-between gap-4 border-t border-slate-800">
+            <button type="button" id="cameraGalleryShortcutBtn" class="text-xs text-slate-300 bg-slate-800 border border-slate-600 px-3 py-2.5 rounded-xl font-semibold">
+                フォルダ選択
+            </button>
+            <button type="button" id="shutterBtn" onclick="captureFromVideo()"
+                class="w-16 h-16 rounded-full bg-white border-4 border-slate-400 active:scale-90 transition shadow-xl flex items-center justify-center">
+                <div class="w-12 h-12 rounded-full border-2 border-slate-900"></div>
+            </button>
+            <button type="button" id="zoomToggleBtn" onclick="toggleCameraZoom()"
+                class="text-xs text-amber-300 bg-slate-800 border border-slate-600 px-3 py-2.5 rounded-xl font-bold min-w-[68px]">
+                1.0x
+            </button>
+        </div>
+        <canvas id="captureCanvas" class="hidden"></canvas>
+    </div>
+
+    <!-- 下部固定アクションバー -->
+    <footer id="bottomBar" class="hidden fixed bottom-0 inset-x-0 bg-slate-800/95 backdrop-blur border-t border-slate-700 p-3 z-30 shadow-2xl">
+        <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+            <button id="nextPendingBtn" type="button" onclick="shootNextPending()"
+                class="flex-1 bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-bold py-3 px-4 rounded-xl text-sm shadow transition flex items-center justify-center gap-1.5">
+                <span>次の未撮影を撮る</span>
+            </button>
+            <button id="downloadZipBtn" type="button" onclick="downloadAllAsZip()"
+                class="flex-1 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold py-3 px-4 rounded-xl text-sm shadow transition flex items-center justify-center gap-1.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                </svg>
+                <span>ZIP一括保存</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- トースト通知 -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 bg-slate-800 text-white border border-slate-600 px-4 py-2.5 rounded-xl shadow-xl text-xs sm:text-sm font-medium z-50 transition-all duration-300 opacity-0 pointer-events-none">
+        メッセージ
+    </div>
+
+    <!-- 確認モーダル -->
+    <div id="confirmModal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-800 border border-slate-600 rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
+            <h3 id="modalTitle" class="font-bold text-base text-white">確認</h3>
+            <p id="modalMessage" class="text-sm text-slate-300">実行してもよろしいですか？</p>
+            <div class="flex justify-end gap-2 pt-2">
+                <button id="modalCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-700 text-slate-200 text-sm font-semibold">キャンセル</button>
+                <button id="modalConfirmBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-semibold">実行する</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const state = {
+            panelName: 'CP-01',
+            includeDate: true,
+            autoSave: true,
+            activeOverviewIndex: 0,
+            overviews: [
+                { file: null, url: null, label: '左扉' },
+                { file: null, url: null, label: '左側面' },
+                { file: null, url: null, label: '正面' },
+                { file: null, url: null, label: '右側面' },
+                { file: null, url: null, label: '右扉' }
+            ],
+            mode: 'add',
+            pins: [],
+            activePinId: null,
+            cameraTarget: 'overview',
+            mediaStream: null,
+            zoomLevel: 1,
+            ocrWorker: null
+        };
+
+        // OCRワーカーの事前初期化（英数字・記号に特化）
+        async function initOcrWorker() {
+            if (state.ocrWorker || typeof Tesseract === 'undefined') return state.ocrWorker;
+            try {
+                const worker = await Tesseract.createWorker('eng');
+                await worker.setParameters({
+                    tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-/_.'
+                });
+                state.ocrWorker = worker;
+                return worker;
+            } catch (e) {
+                console.warn('OCR初期化スキップ:', e);
+                return null;
+            }
+        }
+        setTimeout(initOcrWorker, 1000);
+
+        // ピンボケ（鮮明度）＋OCR文字認識チェック
+        async function analyzeImageLegibility(file, pin) {
+            pin.checkStatus = 'checking';
+            pin.ocrText = '';
+            pin.sharpness = 0;
+            renderPinCards();
+
+            try {
+                const img = new Image();
+                const objUrl = URL.createObjectURL(file);
+                await new Promise((res, rej) => {
+                    img.onload = res;
+                    img.onerror = rej;
+                    img.src = objUrl;
+                });
+
+                const canvas = document.createElement('canvas');
+                const maxDim = 800;
+                const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+                canvas.width = Math.round(img.width * scale);
+                canvas.height = Math.round(img.height * scale);
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                let edgeSum = 0;
+                let count = 0;
+                const w = canvas.width;
+                for (let y = 1; y < canvas.height - 1; y += 2) {
+                    for (let x = 1; x < w - 1; x += 2) {
+                        const i = (y * w + x) * 4;
+                        const c = imgData[i] * 0.3 + imgData[i + 1] * 0.59 + imgData[i + 2] * 0.11;
+                        const r = imgData[i + 4] * 0.3 + imgData[i + 5] * 0.59 + imgData[i + 6] * 0.11;
+                        const d = imgData[i + w * 4] * 0.3 + imgData[i + w * 4 + 1] * 0.59 + imgData[i + w * 4 + 2] * 0.11;
+                        edgeSum += Math.abs(c - r) + Math.abs(c - d);
+                        count++;
+                    }
+                }
+                const sharpness = count > 0 ? (edgeSum / count) : 0;
+                pin.sharpness = Math.round(sharpness * 10) / 10;
+
+                let detectedTokens = [];
+                const worker = await initOcrWorker();
+                if (worker) {
+                    const { data } = await worker.recognize(canvas);
+                    detectedTokens = (data.words || [])
+                        .filter(word => word.confidence > 55 && word.text.trim().length >= 2)
+                        .map(word => word.text.trim())
+                        .slice(0, 5);
+                }
+                URL.revokeObjectURL(objUrl);
+
+                pin.ocrText = detectedTokens.join(', ');
+
+                if (detectedTokens.length >= 2 && sharpness >= 7.5) {
+                    pin.checkStatus = 'ok';
+                } else if (detectedTokens.length >= 1 || sharpness >= 6.0) {
+                    pin.checkStatus = 'warn';
+                } else {
+                    pin.checkStatus = 'blur';
+                }
+            } catch (err) {
+                pin.checkStatus = 'warn';
+            }
+            renderAll();
+        }
+
+        // DOM要素の取得
+        const panelNameInput = document.getElementById('panelNameInput');
+        const includeDateCheck = document.getElementById('includeDateCheck');
+        const autoSaveCheck = document.getElementById('autoSaveCheck');
+        const filenamePreview = document.getElementById('filenamePreview');
+        const overviewCameraDirectInput = document.getElementById('overviewCameraDirectInput');
+        const overviewGalleryInput = document.getElementById('overviewGalleryInput');
+        const blockCameraDirectInput = document.getElementById('blockCameraDirectInput');
+        const blockGalleryInput = document.getElementById('blockGalleryInput');
+        const overviewUploadBox = document.getElementById('overviewUploadBox');
+        const overviewCanvasWrapper = document.getElementById('overviewCanvasWrapper');
+        const retakeOverviewBtn = document.getElementById('retakeOverviewBtn');
+        const imageContainer = document.getElementById('imageContainer');
+        const overviewImg = document.getElementById('overviewImg');
+        const pinsLayer = document.getElementById('pinsLayer');
+        const pinListSection = document.getElementById('pinListSection');
+        const pinCardsGrid = document.getElementById('pinCardsGrid');
+        const bottomBar = document.getElementById('bottomBar');
+        const progressBadge = document.getElementById('progressBadge');
+        const completedCountEl = document.getElementById('completedCount');
+        const totalCountEl = document.getElementById('totalCount');
+        const nextPendingBtn = document.getElementById('nextPendingBtn');
+        const instructionText = document.getElementById('instructionText');
+
+        function sanitizeFilename(str) {
+            return (str || 'CP-01').trim().replace(/[\\/:*?"<>|\s]+/g, '_');
+        }
+
+        function getFormattedDate() {
+            const d = new Date();
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `${yyyy}${mm}${dd}`;
+        }
+
+        function buildFilename(num, label, file, areaLabel = null) {
+            const base = sanitizeFilename(state.panelName);
+            const areaPart = areaLabel ? `_${sanitizeFilename(areaLabel)}` : '';
+            const numStr = typeof num === 'string' ? num : String(num).padStart(2, '0');
+            const cleanLabel = sanitizeFilename(label || `ブロック${num}`);
+            const datePart = state.includeDate ? `_${getFormattedDate()}` : '';
+            let ext = 'jpg';
+            if (file && file.name && file.name.includes('.')) {
+                ext = file.name.split('.').pop().toLowerCase();
+            }
+            return `${base}${areaPart}_${numStr}_${cleanLabel}${datePart}.${ext}`;
+        }
+
+        // 1枚ずつスマホ本体へ直接ダウンロード保存する関数
+        function saveSingleFileToDevice(file, filename) {
+            if (!state.autoSave || !file) return;
+            try {
+                const url = URL.createObjectURL(file);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 2000);
+            } catch (e) {
+                console.warn('個別自動保存エラー:', e);
+            }
+        }
+
+        function renumberPinsPerSlot() {
+            for (let idx = 0; idx < state.overviews.length; idx++) {
+                const slotPins = state.pins.filter(p => p.overviewIndex === idx);
+                slotPins.forEach((p, i) => {
+                    const oldNum = p.number;
+                    p.number = i + 1;
+                    if (p.label === `ブロック${oldNum}`) {
+                        p.label = `ブロック${p.number}`;
+                    }
+                });
+            }
+        }
+
+        function updatePreviewFilename() {
+            const activeOv = state.overviews[state.activeOverviewIndex];
+            filenamePreview.textContent = buildFilename('00', '全体', activeOv.file, activeOv.label);
+            state.pins.forEach(pin => {
+                const ovLabel = state.overviews[pin.overviewIndex]?.label || '';
+                const el = document.getElementById(`fname_${pin.id}`);
+                if (el) el.textContent = buildFilename(pin.number, pin.label, pin.photoFile, ovLabel);
+            });
+        }
+
+        let toastTimer = null;
+        // 全体写真タブの切り替え
+        function switchOverviewSlot(index) {
+            state.activeOverviewIndex = index;
+            updateOverviewTabsUI();
+            renderOverviewView();
+            updatePreviewFilename();
+        }
+
+        function updateOverviewTabsUI() {
+            for (let i = 0; i < state.overviews.length; i++) {
+                const tab = document.getElementById(`ovTab_${i}`);
+                const dot = document.getElementById(`ovDot_${i}`);
+                if (!tab || !dot) continue;
+                const hasFile = !!state.overviews[i].file;
+                const isActive = state.activeOverviewIndex === i;
+
+                dot.className = `w-1.5 h-1.5 rounded-full flex-shrink-0 ${hasFile ? 'bg-emerald-400' : 'bg-slate-500'}`;
+                if (isActive) {
+                    tab.className = 'py-2 px-1 rounded-lg text-[11px] sm:text-xs font-bold transition flex items-center justify-center gap-1 bg-blue-600 text-white shadow';
+                } else {
+                    tab.className = 'py-2 px-1 rounded-lg text-[11px] sm:text-xs font-bold transition flex items-center justify-center gap-1 bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700';
+                }
+            }
+        }
+
+        function renderOverviewView() {
+            const currentOv = state.overviews[state.activeOverviewIndex];
+            const anyOverviewExists = state.overviews.some(o => !!o.file);
+
+            if (currentOv.file && currentOv.url) {
+                overviewImg.src = currentOv.url;
+                overviewUploadBox.classList.add('hidden');
+                overviewCanvasWrapper.classList.remove('hidden');
+                retakeOverviewBtn.classList.remove('hidden');
+            } else {
+                overviewImg.src = '';
+                overviewUploadBox.classList.remove('hidden');
+                overviewCanvasWrapper.classList.add('hidden');
+                retakeOverviewBtn.classList.add('hidden');
+                instructionText.textContent = `「${currentOv.label}」の全体写真を撮影または選択してください`;
+            }
+
+            if (anyOverviewExists) {
+                pinListSection.classList.remove('hidden');
+                bottomBar.classList.remove('hidden');
+                progressBadge.classList.remove('hidden');
+            }
+
+            renderAll();
+        }
+
+        // 全体写真の設定処理
+        function setOverviewFile(file) {
+            if (!file) return;
+            const slot = state.overviews[state.activeOverviewIndex];
+            if (slot.url) URL.revokeObjectURL(slot.url);
+            slot.file = file;
+            slot.url = URL.createObjectURL(file);
+
+            const savedName = buildFilename('00', '全体', file, slot.label);
+            saveSingleFileToDevice(file, savedName);
+
+            updateOverviewTabsUI();
+            setMode('add');
+            renderOverviewView();
+            updatePreviewFilename();
+            showToast(state.autoSave
+                ? `「${savedName}」をスマホに保存しました。タップしてピンを追加してください`
+                : `「${slot.label}」をセットしました。画面をタップしてピンを追加してください`);
+        }
+
+        overviewCameraDirectInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) setOverviewFile(e.target.files[0]);
+            overviewCameraDirectInput.value = '';
+        });
+        overviewGalleryInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) setOverviewFile(e.target.files[0]);
+            overviewGalleryInput.value = '';
+        });
+
+        retakeOverviewBtn.addEventListener('click', () => {
+            overviewGalleryInput.click();
+        });
+
+        // カメラ起動・フォールバック処理（ローカルHTML時は標準カメラを直接起動）
+        async function handleCameraTrigger(target, pinId = null) {
+            state.cameraTarget = target;
+            if (pinId) state.activePinId = pinId;
+
+            // content:// や file:// で開いている場合、またはHTTPSでない場合は標準カメラ(input capture)を直接呼び出す
+            const isSecureWeb = window.location.protocol === 'https:' || window.location.hostname === 'localhost';
+            if (!isSecureWeb) {
+                if (target === 'overview') {
+                    overviewCameraDirectInput.click();
+                } else {
+                    blockCameraDirectInput.click();
+                }
+                return;
+            }
+
+            const badge = document.getElementById('cameraTargetBadge');
+            const nameEl = document.getElementById('cameraTargetName');
+            if (target === 'overview') {
+                const slot = state.overviews[state.activeOverviewIndex];
+                badge.textContent = 'STEP 2';
+                nameEl.textContent = `制御盤 ${slot.label}`;
+            } else {
+                const pin = state.pins.find(p => p.id === pinId);
+                badge.textContent = pin ? `ピン ${String(pin.number).padStart(2, '0')}` : '分割撮影';
+                nameEl.textContent = pin ? pin.label : 'ブロック撮影';
+            }
+
+            const modal = document.getElementById('cameraModal');
+            const video = document.getElementById('cameraVideo');
+            const errorBox = document.getElementById('cameraErrorBox');
+            const fallbackBtn = document.getElementById('fallbackGalleryBtn');
+            const shortcutBtn = document.getElementById('cameraGalleryShortcutBtn');
+
+            const openGallery = () => {
+                closeCameraModal();
+                if (target === 'overview') {
+                    overviewGalleryInput.click();
+                } else {
+                    blockGalleryInput.click();
+                }
+            };
+            fallbackBtn.onclick = openGallery;
+            shortcutBtn.onclick = openGallery;
+
+            modal.classList.remove('hidden');
+            errorBox.classList.add('hidden');
+            state.zoomLevel = 1;
+            document.getElementById('zoomToggleBtn').textContent = '1.0x';
+            video.style.transform = 'scale(1)';
+
+            try {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    throw new Error('MediaDevices API unavailable');
+                }
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        facingMode: { ideal: 'environment' },
+                        width: { ideal: 3840 },
+                        height: { ideal: 2160 }
+                    },
+                    audio: false
+                });
+                state.mediaStream = stream;
+                video.srcObject = stream;
+            } catch (err) {
+                // 内蔵カメラが使えない場合は標準カメラ入力へフォールバック
+                closeCameraModal();
+                if (target === 'overview') {
+                    overviewCameraDirectInput.click();
+                } else {
+                    blockCameraDirectInput.click();
+                }
+            }
+        }
+
+        function closeCameraModal() {
+            const modal = document.getElementById('cameraModal');
+            const video = document.getElementById('cameraVideo');
+            if (state.mediaStream) {
+                state.mediaStream.getTracks().forEach(track => track.stop());
+                state.mediaStream = null;
+            }
+            video.srcObject = null;
+            modal.classList.add('hidden');
+        }
+
+        function toggleCameraZoom() {
+            const video = document.getElementById('cameraVideo');
+            const btn = document.getElementById('zoomToggleBtn');
+            state.zoomLevel = state.zoomLevel === 1 ? 2 : 1;
+            btn.textContent = state.zoomLevel === 2 ? '2.0x' : '1.0x';
+            video.style.transform = `scale(${state.zoomLevel})`;
+        }
+
+        function captureFromVideo() {
+            const video = document.getElementById('cameraVideo');
+            const canvas = document.getElementById('captureCanvas');
+            if (!video.videoWidth || !video.videoHeight) {
+                showToast('カメラ映像が準備できていません。「フォルダ選択」をご利用ください');
+                return;
+            }
+
+            const vw = video.videoWidth;
+            const vh = video.videoHeight;
+            const cropW = vw / state.zoomLevel;
+            const cropH = vh / state.zoomLevel;
+            const sx = (vw - cropW) / 2;
+            const sy = (vh - cropH) / 2;
+
+            canvas.width = cropW;
+            canvas.height = cropH;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, sx, sy, cropW, cropH, 0, 0, cropW, cropH);
+
+            canvas.toBlob((blob) => {
+                if (!blob) return;
+                const file = new File([blob], `capture_${Date.now()}.jpg`, { type: 'image/jpeg' });
+                const target = state.cameraTarget;
+                const pinId = state.activePinId;
+                closeCameraModal();
+
+                if (target === 'overview') {
+                    setOverviewFile(file);
+                } else if (pinId) {
+                    applyPinFile(pinId, file);
+                }
+            }, 'image/jpeg', 0.95);
+        }
+
+        // モード切替（ピン追加 / 撮影）
+        function setMode(newMode) {
+            state.mode = newMode;
+            const addBtn = document.getElementById('modeAddPinBtn');
+            const shootBtn = document.getElementById('modeShootBtn');
+
+            if (newMode === 'add') {
+                addBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition shadow';
+                shootBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-700 text-slate-300 transition';
+                imageContainer.classList.add('cursor-crosshair');
+                instructionText.textContent = '全体写真の上をタップして撮影箇所にピンを配置してください';
+            } else {
+                shootBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition shadow';
+                addBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-700 text-slate-300 transition';
+                imageContainer.classList.remove('cursor-crosshair');
+                instructionText.textContent = '赤いピンをタップして各ブロックを順番に撮影・選択してください';
+            }
+        }
+
+        // 画像上のタップでピン追加
+        imageContainer.addEventListener('click', (e) => {
+            if (state.mode !== 'add') return;
+            if (e.target.closest('.pin-marker')) return;
+
+            const rect = imageContainer.getBoundingClientRect();
+            const xPercent = ((e.clientX - rect.left) / rect.width) * 100;
+            const yPercent = ((e.clientY - rect.top) / rect.height) * 100;
+
+            const slotPins = state.pins.filter(p => p.overviewIndex === state.activeOverviewIndex);
+            const nextNumber = slotPins.length > 0
+                ? Math.max(...slotPins.map(p => p.number)) + 1
+                : 1;
+
+            const newPin = {
+                id: 'pin_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                overviewIndex: state.activeOverviewIndex,
+                number: nextNumber,
+                label: `ブロック${nextNumber}`,
+                xPercent: Math.max(3, Math.min(97, xPercent)),
+                yPercent: Math.max(3, Math.min(97, yPercent)),
+                photoFile: null,
+                photoUrl: null,
+                checkStatus: null,
+                ocrText: '',
+                sharpness: 0
+            };
+
+            state.pins.push(newPin);
+            renderAll();
+            const slotLabel = state.overviews[state.activeOverviewIndex].label;
+            showToast(`「${slotLabel}」にピン ${String(nextNumber).padStart(2, '0')} を追加しました`);
+        });
+
+        function clearCurrentSlotPins() {
+            const targetPins = state.pins.filter(p => p.overviewIndex === state.activeOverviewIndex);
+            if (targetPins.length === 0) return;
+            const slotLabel = state.overviews[state.activeOverviewIndex].label;
+            showConfirm(`「${slotLabel}」のピンを削除`, '現在表示中の全体写真に配置したピンと分割写真をリセットしますか？', () => {
+                targetPins.forEach(p => { if (p.photoUrl) URL.revokeObjectURL(p.photoUrl); });
+                state.pins = state.pins.filter(p => p.overviewIndex !== state.activeOverviewIndex);
+                renumberPinsPerSlot();
+                setMode('add');
+                renderAll();
+                showToast(`「${slotLabel}」のピンを削除しました`);
+            });
+        }
+
+        function deletePin(pinId) {
+            const idx = state.pins.findIndex(p => p.id === pinId);
+            if (idx === -1) return;
+            if (state.pins[idx].photoUrl) URL.revokeObjectURL(state.pins[idx].photoUrl);
+            state.pins.splice(idx, 1);
+            renumberPinsPerSlot();
+            renderAll();
+        }
+
+        function updatePinLabel(pinId, newLabel) {
+            const pin = state.pins.find(p => p.id === pinId);
+            if (pin) {
+                pin.label = newLabel;
+                const ovLabel = state.overviews[pin.overviewIndex]?.label || '';
+                const el = document.getElementById(`fname_${pin.id}`);
+                if (el) el.textContent = buildFilename(pin.number, pin.label, pin.photoFile, ovLabel);
+            }
+        }
+
+        function triggerPinCapture(pinId) {
+            handleCameraTrigger('block', pinId);
+        }
+
+        function shootNextPending() {
+            const nextPin = state.pins.find(p => !p.photoFile);
+            if (!nextPin) {
+                showToast('すべてのピンの撮影が完了しています！');
+                return;
+            }
+            triggerPinCapture(nextPin.id);
+        }
+
+        blockCameraDirectInput.addEventListener('change', (e) => {
+            if (e.target.files[0] && state.activePinId) applyPinFile(state.activePinId, e.target.files[0]);
+            blockCameraDirectInput.value = '';
+        });
+        blockGalleryInput.addEventListener('change', (e) => {
+            if (e.target.files[0] && state.activePinId) applyPinFile(state.activePinId, e.target.files[0]);
+            blockGalleryInput.value = '';
+        });
+
+        function applyPinFile(pinId, file) {
+            const pin = state.pins.find(p => p.id === pinId);
+            if (pin) {
+                if (pin.photoUrl) URL.revokeObjectURL(pin.photoUrl);
+                pin.photoFile = file;
+                pin.photoUrl = URL.createObjectURL(file);
+
+                const ovLabel = state.overviews[pin.overviewIndex]?.label || '';
+                const savedName = buildFilename(pin.number, pin.label, file, ovLabel);
+                saveSingleFileToDevice(file, savedName);
+
+                showToast(state.autoSave
+                    ? `「${savedName}」をスマホに保存しました（文字判定中...）`
+                    : `「${String(pin.number).padStart(2, '0')}_${pin.label}」を保存しました（文字判定中...）`);
+                analyzeImageLegibility(file, pin);
+            }
+            state.activePinId = null;
+            renderAll();
+        }
+
+        function renderAll() {
+            renderPinsOnImage();
+            renderPinCards();
+            updateProgress();
+        }
+
+        function renderPinsOnImage() {
+            pinsLayer.innerHTML = '';
+            const currentSlotPins = state.pins.filter(p => p.overviewIndex === state.activeOverviewIndex);
+            currentSlotPins.forEach(pin => {
+                const isDone = !!pin.photoFile;
+                const marker = document.createElement('button');
+                marker.type = 'button';
+                marker.className = `pin-marker absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full font-bold text-xs sm:text-sm flex items-center justify-center border-2 border-white shadow-lg transition transform active:scale-90 ${
+                    isDone ? 'bg-emerald-500 text-white' : 'bg-rose-600 text-white pin-pending'
+                }`;
+                marker.style.left = `${pin.xPercent}%`;
+                marker.style.top = `${pin.yPercent}%`;
+                marker.textContent = String(pin.number).padStart(2, '0');
+                marker.onclick = (e) => {
+                    e.stopPropagation();
+                    triggerPinCapture(pin.id);
+                };
+                pinsLayer.appendChild(marker);
+            });
+        }
+
+        function renderPinCards() {
+            pinCardsGrid.innerHTML = '';
+            if (state.pins.length === 0) {
+                pinCardsGrid.innerHTML = `
+                    <div class="col-span-full text-center py-6 text-xs text-slate-400 bg-slate-800/50 rounded-2xl border border-dashed border-slate-700">
+                        上の全体写真をタップしてピンを追加すると、ここに撮影リストが並びます
+                    </div>
+                `;
+                return;
+            }
+
+            state.pins.forEach(pin => {
+                const isDone = !!pin.photoFile;
+                const numStr = String(pin.number).padStart(2, '0');
+                const ovIndex = pin.overviewIndex ?? 0;
+                const ovLabel = state.overviews[ovIndex] ? state.overviews[ovIndex].label : '正面';
+                const generatedName = buildFilename(pin.number, pin.label, pin.photoFile, ovLabel);
+
+                // 文字判別ステータスバッジの生成
+                let checkBadgeHtml = '';
+                if (isDone) {
+                    if (pin.checkStatus === 'checking') {
+                        checkBadgeHtml = `<div class="text-[11px] text-blue-300 bg-blue-950/60 border border-blue-700/50 rounded-lg px-2 py-1 animate-pulse">🔍 文字の鮮明度をチェック中...</div>`;
+                    } else if (pin.checkStatus === 'ok') {
+                        checkBadgeHtml = `<div class="text-[11px] text-emerald-300 bg-emerald-950/60 border border-emerald-700/50 rounded-lg px-2 py-1 truncate">🟢 文字OK ${pin.ocrText ? `(${pin.ocrText})` : ''}</div>`;
+                    } else if (pin.checkStatus === 'warn') {
+                        checkBadgeHtml = `<div class="text-[11px] text-amber-300 bg-amber-950/60 border border-amber-700/50 rounded-lg px-2 py-1 truncate">🟡 やや不鮮明 ${pin.ocrText ? `(${pin.ocrText})` : '・拡大確認推奨'}</div>`;
+                    } else if (pin.checkStatus === 'blur') {
+                        checkBadgeHtml = `<div class="text-[11px] text-rose-300 bg-rose-950/60 border border-rose-700/50 rounded-lg px-2 py-1">🔴 ピンボケ/文字読取不可（撮り直し推奨）</div>`;
+                    }
+                }
+
+                const card = document.createElement('div');
+                card.className = `rounded-2xl p-3 border transition flex items-center gap-3 ${
+                    isDone ? 'bg-slate-800 border-emerald-500/60' : 'bg-slate-800 border-rose-500/60'
+                }`;
+
+                card.innerHTML = `
+                    <button type="button" onclick="triggerPinCapture('${pin.id}')"
+                        class="relative w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 flex flex-col items-center justify-center border transition active:scale-95 ${
+                            isDone ? 'border-emerald-400 bg-black' : 'border-rose-500/50 bg-rose-950/40 text-rose-300'
+                        }">
+                        ${isDone
+                            ? `<img src="${pin.photoUrl}" class="w-full h-full object-cover">
+                               <span class="absolute bottom-1 right-1 bg-emerald-600 text-white text-[10px] px-1.5 py-0.5 rounded font-bold shadow">済</span>`
+                            : `<svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                               </svg>
+                               <span class="text-[11px] font-bold">撮影/選択</span>`
+                        }
+                    </button>
+
+                    <div class="flex-1 min-w-0 space-y-1.5">
+                        <div class="flex items-center gap-1.5">
+                            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-700 text-blue-300 border border-slate-600 flex-shrink-0">${ovLabel}</span>
+                            <span class="px-2 py-0.5 rounded-md text-xs font-bold ${
+                                isDone ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'
+                            }">${numStr}</span>
+                            <input type="text" value="${pin.label}"
+                                oninput="updatePinLabel('${pin.id}', this.value)"
+                                placeholder="部位名（例: 左上リレー）"
+                                class="flex-1 min-w-0 bg-slate-900 border border-slate-600 rounded-lg px-2 py-1 text-xs text-white font-medium focus:outline-none focus:border-blue-500">
+                            <button type="button" onclick="deletePin('${pin.id}')" title="削除" class="p-1 text-slate-400 hover:text-rose-400">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <p id="fname_${pin.id}" class="text-[11px] text-slate-400 font-mono truncate">${generatedName}</p>
+                        ${checkBadgeHtml}
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="triggerPinCapture('${pin.id}')"
+                                class="flex-1 py-1.5 rounded-lg text-xs font-bold transition ${
+                                    isDone ? 'bg-slate-700 hover:bg-slate-600 text-slate-200' : 'bg-blue-600 hover:bg-blue-500 text-white shadow'
+                                }">
+                                ${isDone ? '撮り直す' : 'カメラ'}
+                            </button>
+                            <button type="button" onclick="state.activePinId='${pin.id}'; document.getElementById('blockGalleryInput').click();"
+                                class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-slate-300 border border-slate-600">
+                                選択
+                            </button>
+                        </div>
+                    </div>
+                `;
+                pinCardsGrid.appendChild(card);
+            });
+        }
+
+        function updateProgress() {
+            const total = state.pins.length;
+            const done = state.pins.filter(p => !!p.photoFile).length;
+            completedCountEl.textContent = done;
+            totalCountEl.textContent = total;
+
+            if (total > 0 && done === total) {
+                nextPendingBtn.className = 'flex-1 bg-slate-700 text-emerald-400 font-bold py-3 px-4 rounded-xl text-sm shadow transition flex items-center justify-center gap-1.5';
+                nextPendingBtn.innerHTML = '<span>✓ 全ブロック撮影完了</span>';
+            } else {
+                nextPendingBtn.className = 'flex-1 bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-bold py-3 px-4 rounded-xl text-sm shadow transition flex items-center justify-center gap-1.5';
+                nextPendingBtn.innerHTML = `<span>次の未撮影を撮る (残${total - done})</span>`;
+            }
+        }
+
+        async function downloadAllAsZip() {
+            const validOverviews = state.overviews
+                .map((ov, idx) => ({ ...ov, index: idx }))
+                .filter(ov => !!ov.file);
+
+            if (validOverviews.length === 0) {
+                showToast('全体写真が1枚も撮影されていません');
+                return;
+            }
+
+            const unshotPins = state.pins.filter(p => !p.photoFile);
+            const executeZip = async () => {
+                const btn = document.getElementById('downloadZipBtn');
+                const originalHtml = btn.innerHTML;
+                btn.disabled = true;
+                btn.innerHTML = '<span>ZIP作成中...</span>';
+
+                try {
+                    const zip = new JSZip();
+                    const folderName = sanitizeFilename(state.panelName);
+                    const folder = zip.folder(folderName);
+
+                    validOverviews.forEach(ov => {
+                        folder.file(buildFilename('00', '全体', ov.file, ov.label), ov.file);
+                    });
+
+                    state.pins.forEach(pin => {
+                        if (pin.photoFile) {
+                            const ovLabel = state.overviews[pin.overviewIndex]?.label || '';
+                            folder.file(buildFilename(pin.number, pin.label, pin.photoFile, ovLabel), pin.photoFile);
+                        }
+                    });
+
+                    const blob = await zip.generateAsync({ type: 'blob' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    const dateSuffix = state.includeDate ? `_${getFormattedDate()}` : '';
+                    a.download = `${folderName}${dateSuffix}.zip`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+
+                    showToast('ZIPファイルを保存しました！');
+                } catch (err) {
+                    showToast('ZIPの作成中にエラーが発生しました');
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = originalHtml;
+                }
+            };
+
+            if (unshotPins.length > 0) {
+                showConfirm('未撮影のピンがあります', `まだ撮影していないピンが ${unshotPins.length} 箇所あります。撮影済みの写真だけでZIP保存しますか？`, executeZip);
+            } else {
+                await executeZip();
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 3000);
+        }
+
+        function showConfirm(title, message, onConfirm) {
+            const modal = document.getElementById('confirmModal');
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            modal.classList.remove('hidden');
+
+            const cancelBtn = document.getElementById('modalCancelBtn');
+            const confirmBtn = document.getElementById('modalConfirmBtn');
+
+            const cleanup = () => {
+                modal.classList.add('hidden');
+                cancelBtn.onclick = null;
+                confirmBtn.onclick = null;
+            };
+
+            cancelBtn.onclick = cleanup;
+            confirmBtn.onclick = () => {
+                cleanup();
+                onConfirm();
+            };
+        }
+
+        panelNameInput.addEventListener('input', (e) => {
+            state.panelName = e.target.value;
+            updatePreviewFilename();
+        });
+        includeDateCheck.addEventListener('change', (e) => {
+            state.includeDate = e.target.checked;
+            updatePreviewFilename();
+        });
+        autoSaveCheck.addEventListener('change', (e) => {
+            state.autoSave = e.target.checked;
+            showToast(state.autoSave ? '撮影時にスマホへ自動保存（ON）' : '撮影時の個別保存をオフにしました');
+        });
+
+        updatePreviewFilename();
+    </script>
+</body>
+</html>

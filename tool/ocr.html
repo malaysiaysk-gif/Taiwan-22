@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>電気制御盤 OCR 検品チェッカー（一括判定対応）</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tesseract.js (ブラウザ上で動作するOCRエンジン) -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <!-- Google Fonts: Inter & Noto Sans JP -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: #0f172a; /* 工業系ダークテーマ */
+            color: #f8fafc;
+        }
+        /* キャンバス上の選択枠のアニメーション */
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(56, 189, 248, 0.9); }
+            50% { border-color: rgba(14, 165, 233, 0.4); }
+        }
+        .canvas-container {
+            position: relative;
+            overflow: hidden;
+            touch-action: none; /* スマホでのドラッグ操作時にスクロールを防止 */
+            background-image: radial-gradient(#334155 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ヘッダー -->
+    <header class="bg-slate-900 border-b border-slate-800 px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-2 shadow-md">
+        <div class="flex items-center gap-3">
+            <div class="bg-sky-500/20 border border-sky-500/50 p-2 rounded-lg text-sky-400">
+                <!-- 制御盤アイコン SVG -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">電気制御盤 OCR 検品ツール</h1>
+                <p class="text-xs text-slate-400">複数画像の一括読み込み・指定エリアの文字鮮明度自動判定</p>
+            </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+            <button id="sampleBatchBtn" class="text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-2 rounded-lg transition cursor-pointer">
+                サンプル5枚を一括読込
+            </button>
+            <label for="imageInput" class="text-xs sm:text-sm bg-sky-600 hover:bg-sky-500 text-white font-semibold px-4 py-2 rounded-lg shadow transition cursor-pointer flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                </svg>
+                写真を複数選択（15枚可）
+            </label>
+            <input type="file" id="imageInput" accept="image/*" multiple class="hidden">
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- 左側：画像リスト＆ビューア＆エリア指定エリア (7カラム) -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+
+            <!-- 読み込んだ画像キュー（サムネイル一覧） -->
+            <div id="queuePanel" class="hidden bg-slate-900 border border-slate-800 rounded-xl p-3 shadow-lg flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-slate-300">
+                        読込済み画像リスト（<span id="queueCount" class="text-sky-400 font-bold">0</span> 枚） - クリックでプレビュー切替
+                    </span>
+                    <button id="clearQueueBtn" class="text-xs text-rose-400 hover:text-rose-300 cursor-pointer">すべてクリア</button>
+                </div>
+                <div id="thumbnailList" class="flex gap-2.5 overflow-x-auto pb-2 pt-1">
+                    <!-- サムネイルが動的に追加されます -->
+                </div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-lg flex flex-col gap-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-sm font-semibold text-slate-200 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span>
+                        1. 判定したい文字の周辺をドラッグして囲む（任意）
+                    </span>
+                    <div class="flex items-center gap-3">
+                        <label class="text-xs text-slate-300 flex items-center gap-1.5 cursor-pointer" title="ONにすると、1枚目で囲んだ相対位置を他の画像にも適用します">
+                            <input type="checkbox" id="applyAllSelection" checked class="rounded bg-slate-800 border-slate-700 text-sky-500">
+                            選択枠を全画像に共通適用
+                        </label>
+                        <button id="resetSelectionBtn" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">
+                            枠クリア
+                        </button>
+                    </div>
+                </div>
+
+                <!-- キャンバス表示領域 -->
+                <div id="canvasWrapper" class="canvas-container w-full h-[340px] sm:h-[420px] rounded-lg border-2 border-dashed border-slate-700 flex items-center justify-center relative">
+                    <canvas id="mainCanvas" class="max-w-full max-h-full block cursor-crosshair"></canvas>
+                    
+                    <!-- 初期プレースホルダー -->
+                    <div id="emptyState" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 pointer-events-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-slate-600 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <p class="text-slate-300 font-medium">制御盤の写真をここにドラッグ＆ドロップ（15枚など複数枚OK）</p>
+                        <p class="text-slate-500 text-xs mt-1">または右上の「写真を複数選択」ボタンを押してください</p>
+                    </div>
+                </div>
+
+                <!-- 切り出しプレビュー＆画像前処理コントロール -->
+                <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-3 grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-400 mb-1.5">OCRエンジンに入力される画像（前処理後）</p>
+                        <div class="h-20 bg-slate-900 border border-slate-800 rounded flex items-center justify-center overflow-hidden p-1">
+                            <canvas id="cropCanvas" class="max-h-full max-w-full object-contain"></canvas>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2.5">
+                        <div class="flex items-center justify-between">
+                            <label class="text-xs font-medium text-slate-300 flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="binarizeToggle" class="rounded bg-slate-800 border-slate-700 text-sky-500 focus:ring-sky-500">
+                                白黒強調（二値化）を有効にする
+                            </label>
+                        </div>
+                        <div id="thresholdControl" class="opacity-50 pointer-events-none transition-opacity">
+                            <div class="flex justify-between text-xs text-slate-400 mb-1">
+                                <span>しきい値（文字の濃さ調整）</span>
+                                <span id="thresholdVal">128</span>
+                            </div>
+                            <input type="range" id="thresholdSlider" min="40" max="220" value="128" class="w-full accent-sky-500 cursor-pointer">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右側：判定条件設定＆判定結果パネル (5カラム) -->
+        <div class="lg:col-span-5 flex flex-col gap-4">
+            
+            <!-- 判定条件カード -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 sm:p-5 shadow-lg flex flex-col gap-4">
+                <h2 class="text-sm font-semibold text-slate-200 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
+                    2. 判定条件の設定
+                </h2>
+
+                <!-- 言語選択 -->
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">認識言語モード</label>
+                    <select id="langSelect" class="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-lg px-3 py-2.5 focus:outline-none focus:border-sky-500">
+                        <option value="eng">英数字・記号のみ（型番・ブレーカー番号向け / 高速）</option>
+                        <option value="jpn+eng">日本語 ＋ 英数字（銘板・警告ラベル向け）</option>
+                    </select>
+                </div>
+
+                <!-- 期待する文字列（オプション） -->
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">
+                        期待する文字（任意：全画像に共通して含まれるべき文字があれば入力）
+                    </label>
+                    <input type="text" id="expectedText" placeholder="例: AC200V, MCCB, 動力盤（空欄なら鮮明度のみで判定）" 
+                        class="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-lg px-3 py-2.5 placeholder-slate-500 focus:outline-none focus:border-sky-500">
+                </div>
+
+                <!-- ケーブル文字などの除外設定（新規追加） -->
+                <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-3 flex flex-col gap-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-sky-300 flex items-center gap-1.5">
+                            ケーブル印字・ノイズ除外フィルター
+                        </span>
+                        <label class="text-[11px] text-slate-300 flex items-center gap-1 cursor-pointer">
+                            <input type="checkbox" id="enableCableFilter" checked class="rounded bg-slate-800 border-slate-700 text-sky-500">
+                            有効にする
+                        </label>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1">除外キーワード（カンマ区切り・部分一致）</label>
+                        <input type="text" id="excludeKeywords" value="VCTF, VCT, IV, CV, KIV, 600V, 300V, 2SQ, 1.25SQ, 0.75SQ, UL, CSA, JET" 
+                            class="w-full bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded px-2.5 py-1.5 placeholder-slate-500 focus:outline-none focus:border-sky-500">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                            <span>極小文字の除外（ケーブルの細い印字などを無視）</span>
+                            <span class="text-sky-400 font-semibold">高さ <span id="minCharHeightVal">12</span>px 未満を除外</span>
+                        </div>
+                        <input type="range" id="minCharHeight" min="0" max="40" value="12" class="w-full accent-sky-500 cursor-pointer">
+                    </div>
+                </div>
+
+                <!-- 光の反射（白飛び・ハレーション）NG判定設定（新規追加） -->
+                <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-3 flex flex-col gap-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-amber-300 flex items-center gap-1.5">
+                            ☀️ 光の反射（白飛び）自動NG判定
+                        </span>
+                        <label class="text-[11px] text-slate-300 flex items-center gap-1 cursor-pointer">
+                            <input type="checkbox" id="enableGlareCheck" checked class="rounded bg-slate-800 border-slate-700 text-amber-500">
+                            有効にする
+                        </label>
+                    </div>
+                    <div id="glareThresholdControl">
+                        <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                            <span>白飛び許容上限（これを超えると即NG）</span>
+                            <span class="text-amber-400 font-semibold">白飛び率 <span id="glareThresholdVal">35</span>% 以上でNG</span>
+                        </div>
+                        <input type="range" id="glareThreshold" min="10" max="85" value="35" class="w-full accent-amber-500 cursor-pointer">
+                    </div>
+                </div>
+
+                <!-- 合格ライン（信頼度しきい値） -->
+                <div>
+                    <div class="flex justify-between text-xs mb-1">
+                        <span class="font-medium text-slate-400">合格基準（OCR認識信頼度）</span>
+                        <span class="font-bold text-sky-400"><span id="confThresholdVal">70</span>% 以上</span>
+                    </div>
+                    <input type="range" id="confThreshold" min="40" max="95" value="70" class="w-full accent-sky-500 cursor-pointer">
+                </div>
+
+                <!-- 一括判定実行ボタン -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button id="runSingleBtn" disabled 
+                        class="py-3 px-3 bg-slate-800 hover:bg-slate-700 disabled:bg-slate-900 disabled:text-slate-600 border border-slate-700 text-slate-200 font-semibold text-sm rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer disabled:cursor-not-allowed">
+                        <span>表示中の1枚のみ判定</span>
+                    </button>
+                    <button id="runBatchBtn" disabled 
+                        class="py-3 px-4 bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 text-white font-bold text-sm rounded-xl shadow-lg transition flex items-center justify-center gap-1.5 cursor-pointer disabled:cursor-not-allowed">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span id="runBatchBtnText">全画像をまとめて判定</span>
+                    </button>
+                </div>
+
+                <!-- プログレスバー -->
+                <div id="progressArea" class="hidden flex flex-col gap-1.5 bg-slate-950/70 p-3 rounded-lg border border-slate-800">
+                    <div class="flex justify-between text-xs text-sky-400 font-medium">
+                        <span id="progressStatus">OCRエンジン初期化中...</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                        <div id="progressBar" class="bg-sky-500 h-2 rounded-full transition-all duration-200" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 判定結果カード（サマリー＆一覧） -->
+            <div id="resultCard" class="bg-slate-900 border border-slate-800 rounded-xl p-4 sm:p-5 shadow-lg flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-semibold text-slate-200 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+                        3. 判定結果一覧
+                    </h2>
+                    <button id="exportCsvBtn" class="hidden text-xs bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/40 px-2.5 py-1 rounded-lg transition cursor-pointer">
+                        CSVダウンロード
+                    </button>
+                </div>
+
+                <!-- サマリー集計バー -->
+                <div id="summaryBar" class="hidden grid grid-cols-3 gap-2 text-center">
+                    <div class="bg-emerald-950/50 border border-emerald-500/30 rounded-lg p-2">
+                        <span class="text-[11px] text-emerald-300 block">OK（鮮明）</span>
+                        <span id="passCount" class="text-lg font-bold text-emerald-400">0</span>
+                    </div>
+                    <div class="bg-amber-950/50 border border-amber-500/30 rounded-lg p-2">
+                        <span class="text-[11px] text-amber-300 block">要確認</span>
+                        <span id="warnCount" class="text-lg font-bold text-amber-400">0</span>
+                    </div>
+                    <div class="bg-rose-950/50 border border-rose-500/30 rounded-lg p-2">
+                        <span class="text-[11px] text-rose-300 block">NG（不鮮明）</span>
+                        <span id="failCount" class="text-lg font-bold text-rose-400">0</span>
+                    </div>
+                </div>
+
+                <!-- 結果リストコンテナ -->
+                <div id="batchResultList" class="flex flex-col gap-2 max-h-[380px] overflow-y-auto pr-1">
+                    <div class="rounded-xl p-4 border border-slate-800 bg-slate-950/50 text-center">
+                        <p class="text-sm text-slate-400">写真を読み込んで「全画像をまとめて判定」を押してください</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- カスタム通知トースト -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-slate-800 border border-slate-700 text-white text-sm px-4 py-3 rounded-xl shadow-2xl transition-all duration-300 translate-y-20 opacity-0 pointer-events-none">
+        <span id="toastIcon">ℹ️</span>
+        <span id="toastMessage">通知メッセージ</span>
+    </div>
+
+    <script>
+        /**
+         * 電気制御盤 OCR 検品アプリケーション（複数画像一括判定対応版）
+         */
+
+        // DOM要素の取得
+        const imageInput = document.getElementById('imageInput');
+        const sampleBatchBtn = document.getElementById('sampleBatchBtn');
+        const queuePanel = document.getElementById('queuePanel');
+        const queueCount = document.getElementById('queueCount');
+        const thumbnailList = document.getElementById('thumbnailList');
+        const clearQueueBtn = document.getElementById('clearQueueBtn');
+
+        const canvasWrapper = document.getElementById('canvasWrapper');
+        const mainCanvas = document.getElementById('mainCanvas');
+        const ctx = mainCanvas.getContext('2d');
+        const cropCanvas = document.getElementById('cropCanvas');
+        const cropCtx = cropCanvas.getContext('2d');
+        const emptyState = document.getElementById('emptyState');
+        const resetSelectionBtn = document.getElementById('resetSelectionBtn');
+        const applyAllSelection = document.getElementById('applyAllSelection');
+
+        const binarizeToggle = document.getElementById('binarizeToggle');
+        const thresholdControl = document.getElementById('thresholdControl');
+        const thresholdSlider = document.getElementById('thresholdSlider');
+        const thresholdVal = document.getElementById('thresholdVal');
+
+        const langSelect = document.getElementById('langSelect');
+        const expectedText = document.getElementById('expectedText');
+        const enableCableFilter = document.getElementById('enableCableFilter');
+        const excludeKeywords = document.getElementById('excludeKeywords');
+        const minCharHeight = document.getElementById('minCharHeight');
+        const minCharHeightVal = document.getElementById('minCharHeightVal');
+        const enableGlareCheck = document.getElementById('enableGlareCheck');
+        const glareThresholdControl = document.getElementById('glareThresholdControl');
+        const glareThreshold = document.getElementById('glareThreshold');
+        const glareThresholdVal = document.getElementById('glareThresholdVal');
+        const confThreshold = document.getElementById('confThreshold');
+        const confThresholdVal = document.getElementById('confThresholdVal');
+        const runSingleBtn = document.getElementById('runSingleBtn');
+        const runBatchBtn = document.getElementById('runBatchBtn');
+        const runBatchBtnText = document.getElementById('runBatchBtnText');
+
+        const progressArea = document.getElementById('progressArea');
+        const progressStatus = document.getElementById('progressStatus');
+        const progressPercent = document.getElementById('progressPercent');
+        const progressBar = document.getElementById('progressBar');
+
+        const summaryBar = document.getElementById('summaryBar');
+        const passCountEl = document.getElementById('passCount');
+        const warnCountEl = document.getElementById('warnCount');
+        const failCountEl = document.getElementById('failCount');
+        const batchResultList = document.getElementById('batchResultList');
+        const exportCsvBtn = document.getElementById('exportCsvBtn');
+
+        // アプリケーション状態管理
+        // items: { id, name, img, dataUrl, normSelection: {x,y,w,h}|null, result: null|{status, confidence, text, reason} }
+        let imageItems = [];
+        let activeIndex = -1;
+        let isDragging = false;
+        let startX = 0, startY = 0;
+        let tempSelectionPx = null; // ドラッグ中のピクセル座標
+
+        // トースト通知関数
+        function showToast(message, icon = 'ℹ️') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            document.getElementById('toastIcon').textContent = icon;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // UIイベント連動
+        confThreshold.addEventListener('input', (e) => {
+            confThresholdVal.textContent = e.target.value;
+        });
+
+        minCharHeight.addEventListener('input', (e) => {
+            minCharHeightVal.textContent = e.target.value;
+        });
+
+        glareThreshold.addEventListener('input', (e) => {
+            glareThresholdVal.textContent = e.target.value;
+        });
+
+        enableGlareCheck.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                glareThresholdControl.classList.remove('opacity-50', 'pointer-events-none');
+            } else {
+                glareThresholdControl.classList.add('opacity-50', 'pointer-events-none');
+            }
+        });
+
+        binarizeToggle.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                thresholdControl.classList.remove('opacity-50', 'pointer-events-none');
+            } else {
+                thresholdControl.classList.add('opacity-50', 'pointer-events-none');
+            }
+            updateCropPreview();
+        });
+
+        thresholdSlider.addEventListener('input', (e) => {
+            thresholdVal.textContent = e.target.value;
+            updateCropPreview();
+        });
+
+        // 複数ファイル選択
+        imageInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files.length > 0) {
+                handleFiles(Array.from(e.target.files));
+                imageInput.value = ''; // 同じファイルを再選択できるようにリセット
+            }
+        });
+
+        // ドラッグ＆ドロップ（複数枚対応）
+        canvasWrapper.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            canvasWrapper.classList.add('border-sky-500', 'bg-slate-800/40');
+        });
+        canvasWrapper.addEventListener('dragleave', () => {
+            canvasWrapper.classList.remove('border-sky-500', 'bg-slate-800/40');
+        });
+        canvasWrapper.addEventListener('drop', (e) => {
+            e.preventDefault();
+            canvasWrapper.classList.remove('border-sky-500', 'bg-slate-800/40');
+            const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+            if (files.length > 0) {
+                handleFiles(files);
+            } else {
+                showToast('画像ファイルをドロップしてください', '⚠️');
+            }
+        });
+
+        // 複数ファイルの読み込み処理
+        async function handleFiles(files) {
+            const startLen = imageItems.length;
+            for (const file of files) {
+                const dataUrl = await readFileAsDataURL(file);
+                const img = await loadImageObj(dataUrl);
+                // 共通選択枠がONで、既に枠がある場合は引き継ぐ
+                const inheritedSel = (applyAllSelection.checked && startLen > 0 && imageItems[0].normSelection)
+                    ? { ...imageItems[0].normSelection }
+                    : null;
+
+                imageItems.push({
+                    id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+                    name: file.name,
+                    img: img,
+                    dataUrl: dataUrl,
+                    normSelection: inheritedSel,
+                    result: null
+                });
+            }
+
+            if (activeIndex === -1 && imageItems.length > 0) {
+                selectImage(0);
+            } else {
+                renderThumbnails();
+                updateButtons();
+            }
+            showToast(`${files.length}枚の画像を読み込みました（合計 ${imageItems.length}枚）`, '✅');
+        }
+
+        function readFileAsDataURL(file) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = e => resolve(e.target.result);
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function loadImageObj(src) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => resolve(img);
+                img.src = src;
+            });
+        }
+
+        // クリアボタン
+        clearQueueBtn.addEventListener('click', () => {
+            imageItems = [];
+            activeIndex = -1;
+            queuePanel.classList.add('hidden');
+            emptyState.classList.remove('hidden');
+            ctx.clearRect(0, 0, mainCanvas.width, mainCanvas.height);
+            cropCtx.clearRect(0, 0, cropCanvas.width, cropCanvas.height);
+            summaryBar.classList.add('hidden');
+            exportCsvBtn.classList.add('hidden');
+            batchResultList.innerHTML = `<div class="rounded-xl p-4 border border-slate-800 bg-slate-950/50 text-center"><p class="text-sm text-slate-400">写真を読み込んで「全画像をまとめて判定」を押してください</p></div>`;
+            updateButtons();
+        });
+
+        // サンプル5枚一括生成（テスト用：鮮明な盤・ピンボケ・反射などを混ぜて生成）
+        sampleBatchBtn.addEventListener('click', async () => {
+            const samples = [
+                { name: '01_主幹ブレーカー_正常.png', code: 'MCCB-101', spec: 'AC200V 100A', blur: 0, dark: false, glare: false },
+                { name: '02_動力回路1_正常.png', code: 'ELCB-201', spec: 'AC200V 50A', blur: 0, dark: false, glare: false },
+                { name: '03_照明回路_ピンボケ.png', code: 'MCB-305', spec: 'AC100V 20A', blur: 3.5, dark: false, glare: false },
+                { name: '04_カバー反射強め_NG例.png', code: 'INV-402', spec: '3PH 400V', blur: 0, dark: false, glare: true },
+                { name: '05_予備回路_激しくブレ.png', code: 'SPARE-509', spec: 'AC200V 30A', blur: 5.5, dark: false, glare: false }
+            ];
+
+            for (const s of samples) {
+                const c = document.createElement('canvas');
+                c.width = 640;
+                c.height = 420;
+                const cx = c.getContext('2d');
+
+                cx.fillStyle = s.dark ? '#334155' : '#cbd5e1';
+                cx.fillRect(0, 0, 640, 420);
+
+                if (s.blur > 0) cx.filter = `blur(${s.blur}px)`;
+
+                // ブレーカー本体
+                cx.fillStyle = s.dark ? '#64748b' : '#f8fafc';
+                cx.fillRect(120, 60, 400, 300);
+                cx.strokeStyle = '#1e293b';
+                cx.lineWidth = 4;
+                cx.strokeRect(120, 60, 400, 300);
+
+                // 黄色銘板ラベル
+                cx.fillStyle = s.dark ? '#a16207' : '#fef08a';
+                cx.fillRect(150, 90, 340, 65);
+                cx.fillStyle = '#0f172a';
+                cx.font = 'bold 34px monospace';
+                cx.fillText(s.code, 175, 134);
+
+                // スイッチ表現
+                cx.fillStyle = '#0f172a';
+                cx.fillRect(270, 185, 100, 70);
+                cx.fillStyle = '#ef4444';
+                cx.fillRect(285, 195, 70, 25);
+
+                // 定格文字
+                cx.fillStyle = s.dark ? '#cbd5e1' : '#334155';
+                cx.font = 'bold 24px sans-serif';
+                cx.fillText(s.spec, 175, 315);
+
+                // ケーブルの被覆印字（除外テスト用）
+                cx.fillStyle = '#0f172a';
+                cx.fillRect(40, 370, 560, 22);
+                cx.fillStyle = '#94a3b8';
+                cx.font = '11px monospace';
+                cx.fillText('VCTF 2SQx3C 600V JET-01234', 60, 385);
+
+                // 光の強い反射（フラッシュ・照明の白飛び）を再現
+                if (s.glare) {
+                    cx.filter = 'none';
+                    const grad = cx.createRadialGradient(320, 120, 10, 320, 120, 175);
+                    grad.addColorStop(0, 'rgba(255, 255, 255, 1.0)');
+                    grad.addColorStop(0.55, 'rgba(255, 255, 255, 0.94)');
+                    grad.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
+                    cx.fillStyle = grad;
+                    cx.fillRect(130, 70, 380, 140);
+                }
+
+                const dataUrl = c.toDataURL('image/png');
+                const img = await loadImageObj(dataUrl);
+                imageItems.push({
+                    id: String(Date.now() + Math.random()),
+                    name: s.name,
+                    img: img,
+                    dataUrl: dataUrl,
+                    // 銘板エリアを初期選択状態にしておく
+                    normSelection: { x: 0.22, y: 0.20, w: 0.56, h: 0.18 },
+                    result: null
+                });
+            }
+
+            selectImage(0);
+            showToast('サンプル制御盤5枚を生成しました。「全画像をまとめて判定」をお試しください。', '⚡');
+        });
+
+        // アクティブ画像の切り替え
+        function selectImage(index) {
+            if (index < 0 || index >= imageItems.length) return;
+            activeIndex = index;
+            emptyState.classList.add('hidden');
+            queuePanel.classList.remove('hidden');
+            fitCanvasToImage();
+            updateCropPreview();
+            renderThumbnails();
+            updateButtons();
+        }
+
+        function updateButtons() {
+            const hasItems = imageItems.length > 0;
+            runSingleBtn.disabled = !hasItems;
+            runBatchBtn.disabled = !hasItems;
+            runBatchBtnText.textContent = hasItems ? `全 ${imageItems.length} 枚をまとめて判定` : '全画像をまとめて判定';
+            queueCount.textContent = imageItems.length;
+        }
+
+        // サムネイル一覧の描画
+        function renderThumbnails() {
+            thumbnailList.innerHTML = '';
+            imageItems.forEach((item, idx) => {
+                const isActive = idx === activeIndex;
+                const div = document.createElement('div');
+                div.className = `relative flex-shrink-0 w-24 rounded-lg overflow-hidden border-2 cursor-pointer transition ${
+                    isActive ? 'border-sky-400 ring-2 ring-sky-400/30' : 'border-slate-700 hover:border-slate-500'
+                }`;
+                div.onclick = () => selectImage(idx);
+
+                // ステータスバッジ
+                let badgeHtml = '';
+                if (item.result) {
+                    if (item.result.status === 'PASS') {
+                        badgeHtml = `<span class="absolute top-1 right-1 bg-emerald-500 text-slate-950 text-[10px] font-bold px-1.5 rounded">OK</span>`;
+                    } else if (item.result.status === 'WARN') {
+                        badgeHtml = `<span class="absolute top-1 right-1 bg-amber-400 text-slate-950 text-[10px] font-bold px-1.5 rounded">要確認</span>`;
+                    } else {
+                        badgeHtml = `<span class="absolute top-1 right-1 bg-rose-500 text-white text-[10px] font-bold px-1.5 rounded">NG</span>`;
+                    }
+                }
+
+                div.innerHTML = `
+                    <img src="${item.dataUrl}" class="w-full h-14 object-cover bg-slate-800">
+                    ${badgeHtml}
+                    <div class="bg-slate-950 px-1.5 py-1 text-[10px] text-slate-300 truncate">${item.name}</div>
+                `;
+                thumbnailList.appendChild(div);
+            });
+        }
+
+        // キャンバスサイズ調整
+        function fitCanvasToImage() {
+            if (activeIndex < 0) return;
+            const img = imageItems[activeIndex].img;
+            const wrapperRect = canvasWrapper.getBoundingClientRect();
+            const maxW = wrapperRect.width - 16;
+            const maxH = wrapperRect.height - 16;
+            const ratio = Math.min(maxW / img.width, maxH / img.height);
+            mainCanvas.width = img.width * ratio;
+            mainCanvas.height = img.height * ratio;
+            drawMainCanvas();
+        }
+
+        window.addEventListener('resize', () => {
+            if (activeIndex >= 0) fitCanvasToImage();
+        });
+
+        // メインキャンバス描画
+        function drawMainCanvas() {
+            if (activeIndex < 0) return;
+            const item = imageItems[activeIndex];
+            const img = item.img;
+
+            ctx.clearRect(0, 0, mainCanvas.width, mainCanvas.height);
+            ctx.drawImage(img, 0, 0, mainCanvas.width, mainCanvas.height);
+
+            // 表示すべき選択枠（ドラッグ中 or 正規化済み座標から復元）
+            let selPx = tempSelectionPx;
+            if (!selPx && item.normSelection) {
+                selPx = {
+                    x: item.normSelection.x * mainCanvas.width,
+                    y: item.normSelection.y * mainCanvas.height,
+                    w: item.normSelection.w * mainCanvas.width,
+                    h: item.normSelection.h * mainCanvas.height
+                };
+            }
+
+            if (selPx && selPx.w > 5 && selPx.h > 5) {
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+                ctx.fillRect(0, 0, mainCanvas.width, mainCanvas.height);
+
+                ctx.drawImage(
+                    img,
+                    (selPx.x / mainCanvas.width) * img.width,
+                    (selPx.y / mainCanvas.height) * img.height,
+                    (selPx.w / mainCanvas.width) * img.width,
+                    (selPx.h / mainCanvas.height) * img.height,
+                    selPx.x, selPx.y, selPx.w, selPx.h
+                );
+
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 2.5;
+                ctx.strokeRect(selPx.x, selPx.y, selPx.w, selPx.h);
+            }
+        }
+
+        // マウス・タッチ範囲選択イベント
+        function getPointerPos(e) {
+            const rect = mainCanvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: Math.max(0, Math.min(clientX - rect.left, mainCanvas.width)),
+                y: Math.max(0, Math.min(clientY - rect.top, mainCanvas.height))
+            };
+        }
+
+        function startSelection(e) {
+            if (activeIndex < 0) return;
+            isDragging = true;
+            const pos = getPointerPos(e);
+            startX = pos.x;
+            startY = pos.y;
+            tempSelectionPx = { x: startX, y: startY, w: 0, h: 0 };
+        }
+
+        function moveSelection(e) {
+            if (!isDragging || activeIndex < 0) return;
+            e.preventDefault();
+            const pos = getPointerPos(e);
+            tempSelectionPx = {
+                x: Math.min(startX, pos.x),
+                y: Math.min(startY, pos.y),
+                w: Math.abs(pos.x - startX),
+                h: Math.abs(pos.y - startY)
+            };
+            drawMainCanvas();
+        }
+
+        function endSelection() {
+            if (!isDragging) return;
+            isDragging = false;
+            if (tempSelectionPx && tempSelectionPx.w >= 10 && tempSelectionPx.h >= 10) {
+                const norm = {
+                    x: tempSelectionPx.x / mainCanvas.width,
+                    y: tempSelectionPx.y / mainCanvas.height,
+                    w: tempSelectionPx.w / mainCanvas.width,
+                    h: tempSelectionPx.h / mainCanvas.height
+                };
+                if (applyAllSelection.checked) {
+                    imageItems.forEach(item => { item.normSelection = { ...norm }; });
+                } else {
+                    imageItems[activeIndex].normSelection = norm;
+                }
+            }
+            tempSelectionPx = null;
+            drawMainCanvas();
+            updateCropPreview();
+        }
+
+        mainCanvas.addEventListener('mousedown', startSelection);
+        mainCanvas.addEventListener('mousemove', moveSelection);
+        window.addEventListener('mouseup', endSelection);
+
+        mainCanvas.addEventListener('touchstart', startSelection, { passive: false });
+        mainCanvas.addEventListener('touchmove', moveSelection, { passive: false });
+        window.addEventListener('touchend', endSelection);
+
+        resetSelectionBtn.addEventListener('click', () => {
+            if (activeIndex < 0) return;
+            if (applyAllSelection.checked) {
+                imageItems.forEach(item => { item.normSelection = null; });
+            } else {
+                imageItems[activeIndex].normSelection = null;
+            }
+            tempSelectionPx = null;
+            drawMainCanvas();
+            updateCropPreview();
+            showToast('選択枠をクリアしました（画像全体を判定します）', '🔄');
+        });
+
+        // 前処理・切り出し済みキャンバスと光の反射（白飛び）率を生成する関数
+        function createProcessedCanvas(item) {
+            const img = item.img;
+            let sx = 0, sy = 0, sw = img.width, sh = img.height;
+
+            if (item.normSelection && item.normSelection.w > 0.01 && item.normSelection.h > 0.01) {
+                sx = Math.floor(item.normSelection.x * img.width);
+                sy = Math.floor(item.normSelection.y * img.height);
+                sw = Math.max(1, Math.floor(item.normSelection.w * img.width));
+                sh = Math.max(1, Math.floor(item.normSelection.h * img.height));
+            }
+
+            const offCanvas = document.createElement('canvas');
+            offCanvas.width = sw;
+            offCanvas.height = sh;
+            const offCtx = offCanvas.getContext('2d');
+            offCtx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+
+            // 二値化前の元画像データから「光の反射（白飛び・ハレーション）」割合を算出
+            const rawImgData = offCtx.getImageData(0, 0, sw, sh);
+            const rawData = rawImgData.data;
+            let blownOutPixels = 0;
+            const totalPixels = sw * sh;
+
+            for (let i = 0; i < rawData.length; i += 4) {
+                const r = rawData[i];
+                const g = rawData[i + 1];
+                const b = rawData[i + 2];
+                // RGBすべてが極めて高い（白飛び・強い光沢反射）ピクセルをカウント
+                if (r >= 245 && g >= 245 && b >= 245) {
+                    blownOutPixels++;
+                }
+            }
+            const glareRatio = Math.round((blownOutPixels / totalPixels) * 100);
+
+            // 白黒強調（二値化）処理
+            if (binarizeToggle.checked) {
+                const threshold = parseInt(thresholdSlider.value, 10);
+                for (let i = 0; i < rawData.length; i += 4) {
+                    const gray = 0.299 * rawData[i] + 0.587 * rawData[i + 1] + 0.114 * rawData[i + 2];
+                    const val = gray >= threshold ? 255 : 0;
+                    rawData[i] = val;
+                    rawData[i + 1] = val;
+                    rawData[i + 2] = val;
+                }
+                offCtx.putImageData(rawImgData, 0, 0);
+            }
+
+            return { canvas: offCanvas, glareRatio };
+        }
+
+        // 左下のOCR入力プレビューを更新
+        function updateCropPreview() {
+            if (activeIndex < 0) return;
+            const { canvas: processed } = createProcessedCanvas(imageItems[activeIndex]);
+            cropCanvas.width = processed.width;
+            cropCanvas.height = processed.height;
+            cropCtx.clearRect(0, 0, cropCanvas.width, cropCanvas.height);
+            cropCtx.drawImage(processed, 0, 0);
+        }
+
+        // 文字列比較用の正規化（全角英数を半角へ変換、空白・記号除去、大文字化）
+        function normalizeText(str) {
+            return str
+                .replace(/[！-～]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+                .replace(/[\s\-_]/g, '')
+                .toUpperCase();
+        }
+
+        // 1枚のOCR結果を評価してオブジェクトを返す（光の反射NG・ケーブル文字除外対応）
+        function evaluateOcrData(data, glareRatio = 0) {
+            const useFilter = enableCableFilter.checked;
+            const minH = parseInt(minCharHeight.value, 10);
+            const kwList = excludeKeywords.value
+                .split(',')
+                .map(k => normalizeText(k))
+                .filter(k => k.length > 0);
+
+            let validWords = [];
+            let excludedWords = [];
+
+            // Tesseractの単語(words)単位でサイズとキーワードを検査
+            if (useFilter && data.words && data.words.length > 0) {
+                for (const w of data.words) {
+                    const wordText = w.text.trim();
+                    if (!wordText) continue;
+
+                    const normW = normalizeText(wordText);
+                    const boxH = w.bbox ? (w.bbox.y1 - w.bbox.y0) : 999;
+
+                    // 1. 極小文字判定（ケーブル印字など）
+                    const isTooSmall = minH > 0 && boxH < minH;
+                    // 2. ケーブル等の除外キーワード判定
+                    const isCableKeyword = kwList.some(kw => normW.includes(kw) || (kw.length >= 2 && normW === kw));
+
+                    if (isTooSmall || isCableKeyword) {
+                        excludedWords.push(wordText);
+                    } else {
+                        validWords.push(w);
+                    }
+                }
+            } else if (data.words && data.words.length > 0) {
+                validWords = data.words.filter(w => w.text.trim().length > 0);
+            }
+
+            // 有効な単語からテキストと平均信頼度を再計算
+            const rawText = validWords.length > 0
+                ? validWords.map(w => w.text.trim()).join(' ')
+                : (useFilter ? '' : data.text.trim());
+
+            const cleanText = rawText.replace(/\s+/g, '');
+            const charCount = cleanText.length;
+
+            // 有効単語のみの平均信頼度を算出（除外したケーブル文字の低信頼度に引っ張られないようにする）
+            let confidence = 0;
+            if (validWords.length > 0) {
+                const sumConf = validWords.reduce((acc, w) => acc + (w.confidence || 0), 0);
+                confidence = Math.round(sumConf / validWords.length);
+            } else if (!useFilter && charCount > 0) {
+                confidence = Math.round(data.confidence);
+            }
+
+            const requiredConf = parseInt(confThreshold.value, 10);
+            const expected = expectedText.value.trim();
+            const excludedNote = excludedWords.length > 0 ? `（除外済: ${excludedWords.slice(0, 3).join(', ')}${excludedWords.length > 3 ? '...' : ''}）` : '';
+
+            // 1. 光の反射（白飛び）が許容上限を超えている場合は自動NG
+            const maxGlare = parseInt(glareThreshold.value, 10);
+            if (enableGlareCheck.checked && glareRatio >= maxGlare) {
+                return {
+                    status: 'FAIL',
+                    confidence,
+                    glareRatio,
+                    text: rawText,
+                    excluded: excludedWords,
+                    reason: `☀️ 光の反射（白飛び率 ${glareRatio}% ≧ ${maxGlare}%）が強すぎるため自動NG`
+                };
+            }
+
+            if (charCount === 0) {
+                return {
+                    status: 'FAIL',
+                    confidence: 0,
+                    glareRatio,
+                    text: '',
+                    excluded: excludedWords,
+                    reason: excludedWords.length > 0
+                        ? `ケーブル等の除外文字のみ検出されました ${excludedNote}`
+                        : `有効な文字が検出されませんでした（ピンボケ・反射・範囲ずれ / 白飛び率 ${glareRatio}%）`
+                };
+            }
+
+            if (expected) {
+                const isMatched = normalizeText(rawText).includes(normalizeText(expected));
+                if (isMatched && confidence >= requiredConf) {
+                    return { status: 'PASS', confidence, glareRatio, text: rawText, excluded: excludedWords, reason: `期待文字「${expected}」と一致（鮮明度 ${confidence}% / 白飛び ${glareRatio}%）${excludedNote}` };
+                } else if (isMatched) {
+                    return { status: 'WARN', confidence, glareRatio, text: rawText, excluded: excludedWords, reason: `文字は一致しましたが鮮明度不足（${confidence}% < ${requiredConf}%）${excludedNote}` };
+                } else {
+                    return { status: 'FAIL', confidence, glareRatio, text: rawText, excluded: excludedWords, reason: `期待文字「${expected}」が見つかりません ${excludedNote}` };
+                }
+            } else {
+                if (confidence >= requiredConf) {
+                    return { status: 'PASS', confidence, glareRatio, text: rawText, excluded: excludedWords, reason: `鮮明に読み取り可能（信頼度 ${confidence}% / 白飛び ${glareRatio}%）${excludedNote}` };
+                } else if (confidence >= requiredConf - 15) {
+                    return { status: 'WARN', confidence, glareRatio, text: rawText, excluded: excludedWords, reason: `やや不鮮明です（信頼度 ${confidence}% / 白飛び ${glareRatio}%）${excludedNote}` };
+                } else {
+                    return { status: 'FAIL', confidence, glareRatio, text: rawText, excluded: excludedWords, reason: `不鮮明で誤認識の恐れがあります（信頼度 ${confidence}%）${excludedNote}` };
+                }
+            }
+        }
+
+        // バッチ（複数枚）または単体OCR実行の共通関数
+        async function processQueue(targetIndices) {
+            if (targetIndices.length === 0) return;
+
+            runSingleBtn.disabled = true;
+            runBatchBtn.disabled = true;
+            progressArea.classList.remove('hidden');
+            progressBar.style.width = '2%';
+            progressPercent.textContent = '0%';
+            progressStatus.textContent = 'OCRエンジンを起動中...';
+
+            try {
+                const lang = langSelect.value;
+                // 1つのワーカーを使い回すことで15枚でも高速に処理
+                const worker = await Tesseract.createWorker(lang);
+
+                for (let i = 0; i < targetIndices.length; i++) {
+                    const idx = targetIndices[i];
+                    const item = imageItems[idx];
+
+                    const pct = Math.round((i / targetIndices.length) * 100);
+                    progressBar.style.width = `${pct}%`;
+                    progressPercent.textContent = `${pct}%`;
+                    progressStatus.textContent = `判定中 (${i + 1} / ${targetIndices.length} 枚目): ${item.name}`;
+
+                    const { canvas: processedCanvas, glareRatio } = createProcessedCanvas(item);
+                    const { data } = await worker.recognize(processedCanvas.toDataURL('image/png'));
+                    item.result = evaluateOcrData(data, glareRatio);
+
+                    // 1枚ごとにリアルタイムでリストとサムネイルを更新
+                    renderThumbnails();
+                    renderBatchResults();
+                }
+
+                await worker.terminate();
+
+                progressBar.style.width = '100%';
+                progressPercent.textContent = '100%';
+                progressStatus.textContent = 'すべての判定が完了しました！';
+                showToast(`${targetIndices.length}枚の判定が完了しました`, '🎉');
+
+            } catch (err) {
+                console.error(err);
+                showToast('OCR処理中にエラーが発生しました', '❌');
+            } finally {
+                updateButtons();
+                setTimeout(() => {
+                    progressArea.classList.add('hidden');
+                }, 1500);
+            }
+        }
+
+        runSingleBtn.addEventListener('click', () => {
+            if (activeIndex >= 0) processQueue([activeIndex]);
+        });
+
+        runBatchBtn.addEventListener('click', () => {
+            const allIndices = imageItems.map((_, idx) => idx);
+            processQueue(allIndices);
+        });
+
+        // 判定結果一覧の描画
+        function renderBatchResults() {
+            const evaluated = imageItems.filter(it => it.result !== null);
+            if (evaluated.length === 0) return;
+
+            summaryBar.classList.remove('hidden');
+            exportCsvBtn.classList.remove('hidden');
+
+            let pass = 0, warn = 0, fail = 0;
+            evaluated.forEach(it => {
+                if (it.result.status === 'PASS') pass++;
+                else if (it.result.status === 'WARN') warn++;
+                else fail++;
+            });
+
+            passCountEl.textContent = pass;
+            warnCountEl.textContent = warn;
+            failCountEl.textContent = fail;
+
+            batchResultList.innerHTML = '';
+            imageItems.forEach((item, idx) => {
+                const res = item.result;
+                const card = document.createElement('div');
+                card.onclick = () => selectImage(idx);
+
+                let borderClass = 'border-slate-800 bg-slate-950/60';
+                let badgeHtml = `<span class="text-xs text-slate-500">未判定</span>`;
+
+                if (res) {
+                    if (res.status === 'PASS') {
+                        borderClass = 'border-emerald-500/40 bg-emerald-950/20 hover:bg-emerald-950/40';
+                        badgeHtml = `<span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-2 py-0.5 rounded">✅ OK (${res.confidence}%)</span>`;
+                    } else if (res.status === 'WARN') {
+                        borderClass = 'border-amber-500/40 bg-amber-950/20 hover:bg-amber-950/40';
+                        badgeHtml = `<span class="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold px-2 py-0.5 rounded">⚠️ 要確認 (${res.confidence}%)</span>`;
+                    } else {
+                        borderClass = 'border-rose-500/40 bg-rose-950/20 hover:bg-rose-950/40';
+                        badgeHtml = `<span class="bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-bold px-2 py-0.5 rounded">❌ NG (${res.confidence}%)</span>`;
+                    }
+                }
+
+                card.className = `p-3 rounded-xl border ${borderClass} transition cursor-pointer flex flex-col gap-1.5`;
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-slate-200 truncate">${idx + 1}. ${item.name}</span>
+                        <div class="flex-shrink-0">${badgeHtml}</div>
+                    </div>
+                    ${res ? `
+                        <p class="text-[11px] text-slate-400">${res.reason}</p>
+                        <div class="bg-slate-950/80 border border-slate-800/80 rounded px-2 py-1 text-xs font-mono text-sky-300 truncate">
+                            読取: ${res.text ? res.text.replace(/\n+/g, ' ') : '（なし）'}
+                        </div>
+                        ${res.excluded && res.excluded.length > 0 ? `
+                            <div class="text-[10px] text-slate-500 truncate">
+                                除外されたケーブル文字等: ${res.excluded.join(', ')}
+                            </div>
+                        ` : ''}
+                    ` : ''}
+                `;
+                batchResultList.appendChild(card);
+            });
+        }
+
+        // CSVエクスポート機能（Excel文字化け防止のBOM付きUTF-8）
+        exportCsvBtn.addEventListener('click', () => {
+            const headers = ['No', 'ファイル名', '判定結果', '鮮明度スコア(%)', '白飛び反射率(%)', '判定理由', '読み取り文字'];
+            const rows = imageItems.map((item, idx) => {
+                const r = item.result;
+                if (!r) return [idx + 1, item.name, '未判定', '', '', '', ''];
+                const statusLabel = r.status === 'PASS' ? 'OK' : (r.status === 'WARN' ? '要確認' : 'NG');
+                const cleanText = r.text.replace(/\r?\n/g, ' ').replace(/"/g, '""');
+                return [
+                    idx + 1,
+                    `"${item.name.replace(/"/g, '""')}"`,
+                    statusLabel,
+                    r.confidence,
+                    r.glareRatio ?? 0,
+                    `"${r.reason}"`,
+                    `"${cleanText}"`
+                ];
+            });
+
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `制御盤OCR検品結果_${new Date().toISOString().slice(0,10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('CSVファイルをダウンロードしました', '📥');
+        });
+    </script>
+</body>
+</html>
