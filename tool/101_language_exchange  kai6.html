@@ -210,8 +210,8 @@
         <!-- 学習シナリオ目次カード -->
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4">
           <div class="flex items-center justify-between mb-2.5 px-2">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">学習シナリオ（全14章）</h2>
-            <span id="totalProgressBadge" class="text-xs font-semibold text-jade-700 bg-jade-50 px-2 py-0.5 rounded-full">0 / 14 完了</span>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">学習シナリオ（全15章）</h2>
+            <span id="totalProgressBadge" class="text-xs font-semibold text-jade-700 bg-jade-50 px-2 py-0.5 rounded-full">0 / 15 完了</span>
           </div>
           <div id="desktopChapterNav" class="space-y-1 max-h-[calc(100vh-16.5rem)] overflow-y-auto pr-1">
             <!-- JSで動的生成 -->
@@ -280,7 +280,7 @@
         <button id="prevChapterBtn" onclick="navigateChapter(-1)" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-2">
           <span>← 前の章へ</span>
         </button>
-        <span id="footerChapterIndicator" class="text-xs font-medium text-slate-500">1 / 14</span>
+        <span id="footerChapterIndicator" class="text-xs font-medium text-slate-500">1 / 15</span>
         <button id="nextChapterBtn" onclick="navigateChapter(1)" class="px-4 py-2.5 rounded-xl bg-jade-600 text-white text-sm font-semibold hover:bg-jade-700 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-2 shadow-sm">
           <span>次の章へ →</span>
         </button>
@@ -305,10 +305,11 @@
   <script>
     /**
      * =========================================================================
-     * 華語101（Huayu101）全14章 対話・語彙・発音回避言い換えデータセット
+     * 華語101（Huayu101）全15章 対話・語彙・発音回避言い換えデータセット
      * - 第1章〜第12章：華語101の全例文を1文ずつ細かく分割して対話形式化
      * - 第13章：スモールトーク（日常閒聊・全16パターン＋短いリアクション表現）
      * - 第14章：コンビニ・スーパー・パン屋（値札シール・お会計・砂糖/氷フルスケール含む）
+     * - 第15章：タクシー編（計程車・行き先・ルート・運転手との世間話・降車・お会計）
      * - 全章に「日本人初心者向け：発音しにくい表現の回避・言い換えガイド」を収録
      * =========================================================================
      */
@@ -332,10 +333,10 @@
               { speaker: "B", tc: "很高興認識你！", py: "Hěn gāoxìng rènshí nǐ!", en: "Nice to meet you!", ja: "お会いできて嬉しいです！" },
               {
                 speaker: "A",
-                tcTemplate: "{slot}，我叫田中。",
-                pyTemplate: "{slot}, wǒ jiào Tiánzhōng.",
-                enTemplate: "{slot}, my name is Tanaka.",
-                jaTemplate: "{slot}、田中と申します。",
+                tcTemplate: "{slot}。",
+                pyTemplate: "{slot}.",
+                enTemplate: "{slot}.",
+                jaTemplate: "{slot}。",
                 slotLabel: "Nationality / 出身・自己紹介（そり舌音回避あり）",
                 options: [
                   { tc: "我從日本來", py: "Wǒ cóng Rìběn lái", en: "I'm from Japan (easier r-sound)", ja: "日本から来ました（💡日本人より発音しやすい）" },
@@ -343,6 +344,7 @@
                   { tc: "我在學中文", py: "Wǒ zài xué Zhōngwén", en: "I'm learning Mandarin", ja: "中国語を勉強しています" }
                 ]
               },
+              { speaker: "A", tc: "叫我 Yoshi 就好了。", py: "Jiào wǒ Yoshi jiù hǎo le.", en: "Please just call me Yoshi.", ja: "Yoshiって呼んでくれればいいよ（Yoshiと呼んでください）。" },
               { speaker: "A", tc: "請多多指教！", py: "Qǐng duōduō zhǐjiào!", en: "Nice to meet you / Looking forward to learning with you!", ja: "どうぞよろしくお願いします！（ちん どーどー ずーじゃお）" }
             ]
           },
@@ -466,6 +468,7 @@
         ],
         vocabNotes: [
           { tc: "你好", py: "Nǐ hǎo", en: "Hello", ja: "こんにちは" },
+          { tc: "叫我 Yoshi 就好了。", py: "Jiào wǒ Yoshi jiù hǎo le.", en: "Please just call me Yoshi.", ja: "Yoshiって呼んでくれればいいよ。" },
           { tc: "您好，請多關照。", py: "Nínhǎo, qǐng duō guānzhào.", en: "Hello, please take care of me (polite)", ja: "こんにちは、どうぞよろしくお願いいたします。（職場・ビジネス）" },
           { tc: "幸會，幸會！", py: "Xìnghuì, xìnghuì!", en: "It's an honor to meet you!", ja: "お目にかかれて光栄です！" },
           { tc: "這是我的名片。", py: "Zhè shì wǒ de míngpiàn.", en: "Here is my business card.", ja: "こちら私の名刺です。" },
@@ -2069,6 +2072,186 @@
           { tc: "請幫我標價。", py: "Qǐng bāng wǒ biāojià.", en: "Please put price tags on these.", ja: "値札シールを貼ってください。" },
           { tc: "我要結帳。", py: "Wǒ yào jiézhàng.", en: "I'd like to check out.", ja: "お会計をお願いします。" },
           { tc: "茶葉蛋 / 御飯糰", py: "cháyèdàn / yùfàntuán", en: "tea egg / rice ball", ja: "台湾風煮卵 / おにぎり" }
+        ]
+      },
+      {
+        id: 15,
+        enTitle: "Taxi",
+        title: "タクシー",
+        tcTitle: "計程車",
+        icon: "🚕",
+        enDesc: "Giving destinations, showing maps/addresses, route preferences, dropping off, and paying.",
+        desc: "台湾のタクシー（小黃）での行き先伝達、地図・住所の提示、ルート指定、降車指示、お支払い。",
+        dialogues: [
+          {
+            title: "Dialogue 1: Boarding, Trunk & Destination / 乗車・トランク・行き先を伝える",
+            context: "Putting luggage in the trunk and telling or showing the driver your destination.",
+            lines: [
+              { speaker: "A", tc: "你好，我要放行李，麻煩幫我開後車廂。", py: "Nǐ hǎo, wǒ yào fàng xínglǐ, máfan bāng wǒ kāi hòuchēxiāng.", en: "Hello, I want to put my luggage in—please open the trunk.", ja: "こんにちは、荷物を入れたいのでトランクを開けていただけますか。" },
+              {
+                speaker: "A",
+                tcTemplate: "你好，我要去{slot}。",
+                pyTemplate: "Nǐ hǎo, wǒ yào qù {slot}.",
+                enTemplate: "Hello, I'd like to go to {slot}.",
+                jaTemplate: "こんにちは、{slot}に行きたいです。",
+                slotLabel: "Destination / 行き先（定番スポット・駅・住所）",
+                options: [
+                  { tc: "台北101", py: "Táiběi 101", en: "Taipei 101", ja: "台北101" },
+                  { tc: "高鐵新竹站", py: "Gāotiě Xīnzhú Zhàn", en: "HSR Hsinchu Station", ja: "新幹線（高鉄）新竹駅" },
+                  { tc: "桃園機場", py: "Táoyuán Jīchǎng", en: "Taoyuan Airport", ja: "桃園国際空港" },
+                  { tc: "這個地址", py: "zhège dìzhǐ", en: "this address (showing phone)", ja: "この住所（スマホを見せながら）" },
+                  { tc: "這間飯店", py: "zhè jiān fàndiàn", en: "this hotel", ja: "このホテル" }
+                ]
+              },
+              { speaker: "A", tc: "麻煩你看這個地圖。", py: "Máfan nǐ kàn zhège dìtú.", en: "Please take a look at this map.", ja: "すみません、こちらの地図を見ていただけますか。" },
+              { speaker: "B", tc: "好，沒問題，後座請繫好安全帶。", py: "Hǎo, méi wèntí, hòuzuò qǐng jì hǎo ānquándài.", en: "Sure, no problem—please fasten your seatbelt in the back.", ja: "はい、大丈夫ですよ、後部座席もシートベルトを締めてくださいね。" }
+            ]
+          },
+          {
+            title: "Dialogue 2: Route, Highway & AC Requests / ルート・高速道路・車内リクエスト",
+            context: "Answering whether to take the highway and adjusting the air conditioning.",
+            lines: [
+              { speaker: "B", tc: "請問要走高速公路嗎？", py: "Qǐngwèn yào zǒu gāosù gōnglù ma?", en: "Would you like to take the highway?", ja: "高速道路を使いますか？" },
+              {
+                speaker: "A",
+                tcTemplate: "{slot}。",
+                pyTemplate: "{slot}.",
+                enTemplate: "{slot}.",
+                jaTemplate: "{slot}。",
+                slotLabel: "Route Choice / ルートの返答",
+                options: [
+                  { tc: "好，走高速公路比較快", py: "Hǎo, zǒu gāosù gōnglù bǐjiào kuài", en: "Yes, taking the highway is faster", ja: "はい、高速道路を使った方が早いです" },
+                  { tc: "不用，走一般道路就好", py: "Búyòng, zǒu yìbān dàolù jiù hǎo", en: "No need, regular roads are fine", ja: "いいえ、一般道で大丈夫です" },
+                  { tc: "看哪一條路比較快，謝謝", py: "Kàn nǎ yì tiáo lù bǐjiào kuài, xièxie", en: "Whichever route is faster is fine, thanks", ja: "どちらの道が早いかお任せします、ありがとう" }
+                ]
+              },
+              {
+                speaker: "A",
+                tcTemplate: "不好意思，{slot}？",
+                pyTemplate: "Bù hǎoyìsi, {slot}?",
+                enTemplate: "Excuse me, {slot}?",
+                jaTemplate: "すみません、{slot}？",
+                slotLabel: "In-Car Request / 車内でのちょっとしたお願い",
+                options: [
+                  { tc: "冷氣可以開強一點嗎", py: "lěngqì kěyǐ kāi qiáng yìdiǎn ma", en: "could you turn up the AC a bit", ja: "エアコンをもう少し強くしてもらえますか" },
+                  { tc: "冷氣可以關小一點嗎", py: "lěngqì kěyǐ guān xiǎo yìdiǎn ma", en: "could you turn down the AC a bit", ja: "エアコンをもう少し弱くしてもらえますか" },
+                  { tc: "請問可以用手機充電嗎", py: "qǐngwèn kěyǐ yòng shǒujī chōngdiàn ma", en: "may I charge my phone", ja: "スマホを充電してもいいですか" }
+                ]
+              }
+            ]
+          },
+          {
+            title: "Dialogue 3: Chatting with the Driver / 台湾の運転手さんとの世間話（定番！）",
+            context: "Friendly Taiwanese taxi drivers (運將) love chatting with Japanese passengers!",
+            lines: [
+              { speaker: "B", tc: "你是日本人嗎？來台灣玩還是工作？", py: "Nǐ shì Rìběnrén ma? Lái Táiwān wán háishì gōngzuò?", en: "Are you Japanese? Are you here in Taiwan for sightseeing or work?", ja: "日本人ですか？台湾には遊びに来たの、それとも仕事？" },
+              {
+                speaker: "A",
+                tcTemplate: "{slot}。",
+                pyTemplate: "{slot}.",
+                enTemplate: "{slot}.",
+                jaTemplate: "{slot}。",
+                slotLabel: "Reply to Driver / 運転手さんへの返答",
+                options: [
+                  { tc: "我從日本來，現在在台灣工作", py: "Wǒ cóng Rìběn lái, xiànzài zài Táiwān gōngzuò", en: "I'm from Japan, and I work in Taiwan now", ja: "日本から来ました、今台湾で働いています" },
+                  { tc: "我從日本來，來台灣旅遊", py: "Wǒ cóng Rìběn lái, lái Táiwān lǚyóu", en: "I'm from Japan, visiting Taiwan for travel", ja: "日本から来ました、台湾に旅行に来ました" },
+                  { tc: "對，我在學中文", py: "Duì, wǒ zài xué Zhōngwén", en: "Yes, I'm learning Mandarin", ja: "はい、中国語を勉強しています" }
+                ]
+              },
+              { speaker: "B", tc: "歡迎來台灣！你的中文說得很標準耶！", py: "Huānyíng lái Táiwān! Nǐ de Zhōngwén shuō de hěn biāozhǔn ye!", en: "Welcome to Taiwan! You speak Mandarin really well!", ja: "台湾へようこそ！中国語の発音すごく上手だね！" },
+              { speaker: "A", tc: "哪裡哪裡，謝謝你！", py: "Nǎlǐ nǎlǐ, xièxie nǐ!", en: "Not at all, thank you!", ja: "いえいえ、ありがとうございます！" }
+            ]
+          },
+          {
+            title: "Dialogue 4: Telling Where to Stop & Drop Off / 目的地付近での降車指示",
+            context: "Guiding the driver to the exact drop-off spot and watching out for scooters.",
+            lines: [
+              { speaker: "B", tc: "快到了，請問要在哪裡下車？", py: "Kuài dào le, qǐngwèn yào zài nǎlǐ xiàchē?", en: "We're almost there—where would you like to get off?", ja: "もうすぐ着きますが、どこで降りますか？" },
+              {
+                speaker: "A",
+                tcTemplate: "{slot}，謝謝。",
+                pyTemplate: "{slot}, xièxie.",
+                enTemplate: "{slot}, thank you.",
+                jaTemplate: "{slot}、ありがとうございます。",
+                slotLabel: "Drop-off Spot / 降車場所の指示",
+                options: [
+                  { tc: "就在這裡停就好", py: "Jiù zài zhèlǐ tíng jiù hǎo", en: "Stopping right here is fine", ja: "まさにここで止めてくれれば大丈夫です" },
+                  { tc: "在前面7-11門口停就好", py: "Zài qiánmiàn 7-11 ménkǒu tíng jiù hǎo", en: "Please stop in front of the 7-Eleven ahead", ja: "前のセブンイレブンの入口で止めてくれれば大丈夫です" },
+                  { tc: "前面路口右轉就到了", py: "Qiánmiàn lùkǒu yòuzhuǎn jiù dào le", en: "Turn right at the intersection ahead and we're there", ja: "前の交差点を右に曲がったら着きます" },
+                  { tc: "前面轉角停就可以了", py: "Qiánmiàn zhuǎnjiǎo tíng jiù kěyǐ le", en: "Stopping at the corner ahead is great", ja: "前の角で止めていただければ結構です" }
+                ]
+              },
+              { speaker: "B", tc: "好，開門小心後方機車喔！", py: "Hǎo, kāimén xiǎoxīn hòufāng jīchē ō!", en: "Okay, watch out for scooters behind you when opening the door!", ja: "はい、ドアを開けるときは後ろから来るバイクに気をつけてね！" }
+            ]
+          },
+          {
+            title: "Dialogue 5: Paying & Asking for Receipt / お会計・カード払い・領収書（收據）",
+            context: "Paying by EasyCard, credit card, or cash and asking for a receipt.",
+            lines: [
+              { speaker: "B", tc: "一共235元。", py: "Yígòng èrbǎi sānshíwǔ yuán.", en: "That's 235 NTD in total.", ja: "全部で235元です。" },
+              {
+                speaker: "A",
+                tcTemplate: "{slot}。",
+                pyTemplate: "{slot}.",
+                enTemplate: "{slot}.",
+                jaTemplate: "{slot}。",
+                slotLabel: "Taxi Payment / タクシーでの支払い方法",
+                options: [
+                  { tc: "請問可以刷悠遊卡嗎？", py: "Qǐngwèn kěyǐ shuā Yōuyóukǎ ma?", en: "Can I tap with my EasyCard?", ja: "悠遊カードで支払えますか？" },
+                  { tc: "請問可以刷卡嗎？", py: "Qǐngwèn kěyǐ shuākǎ ma?", en: "Can I pay by credit card?", ja: "クレジットカードで支払えますか？" },
+                  { tc: "我付現金，給你300元", py: "Wǒ fù xiànjīn, gěi nǐ sānbǎi yuán", en: "I'll pay cash—here is 300 NTD", ja: "現金で払います、300元どうぞ" }
+                ]
+              },
+              { speaker: "A", tc: "請問可以給我收據嗎？", py: "Qǐngwèn kěyǐ gěi wǒ shōujù ma?", en: "Could you please give me a receipt?", ja: "領収書（レシート）をいただけますか？" },
+              { speaker: "B", tc: "好，這是你的收據，謝謝！", py: "Hǎo, zhè shì nǐ de shōujù, xièxie!", en: "Sure, here is your receipt—thank you!", ja: "はい、こちらが領収書です、ありがとうございます！" }
+            ]
+          }
+        ],
+        pronunciationTips: [
+          {
+            hardTc: "我要搭計程車",
+            hardPy: "Wǒ yào dā jìchéngchē",
+            easyTc: "我要搭小黃 / 我要叫 Uber",
+            easyPy: "Wǒ yào dā xiǎohuáng / Wǒ yào jiào Uber",
+            en: "I want to take a taxi / call an Uber (avoids chéngchē retroflexes)",
+            ja: "「計程車（jìchéngchē）」はそり舌音が2回連続で難しいため、台湾の愛称「小黃（xiǎohuáng）」や「叫車（jiàochē）」と言うと簡単です。"
+          },
+          {
+            hardTc: "麻煩請開後車廂",
+            hardPy: "Máfan qǐng kāi hòuchēxiāng",
+            easyTc: "我要放行李",
+            easyPy: "Wǒ yào fàng xínglǐ",
+            en: "I want to put my luggage in (driver automatically pops the trunk)",
+            ja: "「後車廂（hòuchēxiāng）」が言いにくい場合、スーツケースを指して「我要放行李（荷物を入れたいです）」と言えばすぐトランクを開けてくれます。"
+          },
+          {
+            hardTc: "前面紅綠燈右轉",
+            hardPy: "Qiánmiàn hónglǜdēng yòuzhuǎn",
+            easyTc: "前面路口右轉 / 就在這裡停就好",
+            easyPy: "Qiánmiàn lùkǒu yòuzhuǎn / Jiù zài zhèlǐ tíng jiù hǎo",
+            en: "Turn right at the intersection ahead / Stopping right here is fine (avoids lǜ ü-sound)",
+            ja: "「紅綠燈（hónglǜdēng）」の「綠（lǜ）」のü音を避け、「前面路口（前の交差点）」や「在這裡停就好（ここで止めて）」に言い換えられます。"
+          },
+          {
+            hardTc: "請問可以給我收據嗎？",
+            hardPy: "Qǐngwèn kěyǐ gěi wǒ shōujù ma?",
+            easyTc: "可以給我單子嗎？",
+            easyPy: "Kěyǐ gěi wǒ dānzi ma?",
+            en: "Can you give me the slip/receipt? (avoids shōu retroflex & jù ü-sound)",
+            ja: "「收據（shōujù）」はそり舌音とü音の組み合わせで難しいですが、タクシーの印字レシートは「單子（dānzi）」でも通じます。"
+          }
+        ],
+        vocabNotes: [
+          { tc: "計程車 / 小黃", py: "jìchéngchē / xiǎohuáng", en: "taxi / yellow cab", ja: "タクシー（台湾では小黃とも呼ぶ）" },
+          { tc: "我要去這個地址。", py: "Wǒ yào qù zhège dìzhǐ.", en: "I want to go to this address.", ja: "この住所に行きたいです。" },
+          { tc: "我要放行李。", py: "Wǒ yào fàng xínglǐ.", en: "I want to put my luggage in.", ja: "荷物を（トランクに）入れたいです。" },
+          { tc: "走高速公路", py: "zǒu gāosù gōnglù", en: "take the highway", ja: "高速道路を使う" },
+          { tc: "走一般道路", py: "zǒu yìbān dàolù", en: "take regular roads", ja: "一般道を使う" },
+          { tc: "冷氣可以開強一點嗎？", py: "Lěngqì kěyǐ kāi qiáng yìdiǎn ma?", en: "Could you turn up the AC?", ja: "エアコンをもう少し強くしてもらえますか？" },
+          { tc: "就在這裡停就好。", py: "Jiù zài zhèlǐ tíng jiù hǎo.", en: "Stopping right here is fine.", ja: "ここで止めてくれれば大丈夫です。" },
+          { tc: "前面路口右轉", py: "qiánmiàn lùkǒu yòuzhuǎn", en: "turn right at the intersection ahead", ja: "前の交差点を右折" },
+          { tc: "小心後方機車！", py: "Xiǎoxīn hòufāng jīchē!", en: "Watch out for scooters behind!", ja: "後ろから来るバイクに気をつけて！" },
+          { tc: "請問可以給我收據嗎？", py: "Qǐngwèn kěyǐ gěi wǒ shōujù ma?", en: "Could you give me a receipt?", ja: "領収書をいただけますか？" }
         ]
       }
     ];
