@@ -505,13 +505,64 @@
         .cam-body { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
         .cam-body video { width: 100%; height: 100%; object-fit: contain; }
         .cam-frame { position: absolute; inset: 16px; border: 1px solid rgba(255,255,255,0.3); border-radius: 12px; pointer-events: none; }
+        .cam-countdown {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 72px;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.85);
+            background: rgba(0,0,0,0.25);
+            pointer-events: none;
+            z-index: 5;
+        }
+        .cam-flash {
+            position: absolute;
+            inset: 0;
+            background: #fff;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.12s;
+            z-index: 6;
+        }
+        .cam-flash.active { opacity: 0.75; }
         .cam-footer {
             background: #0f172a;
-            padding: 18px 16px;
+            padding: 12px 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border-top: 1px solid #1e293b;
+        }
+        .cam-options {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .cam-opt-btn {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: #1e293b;
+            color: #cbd5e1;
+            border: 1px solid #475569;
+        }
+        .cam-opt-btn.active {
+            background: #f59e0b;
+            color: #020617;
+            border-color: #f59e0b;
+        }
+        .cam-controls-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-top: 1px solid #1e293b;
+            width: 100%;
         }
         .shutter-btn {
             width: 64px;
@@ -523,6 +574,7 @@
             align-items: center;
             justify-content: center;
         }
+        .shutter-btn:disabled { opacity: 0.5; }
         .shutter-inner { width: 48px; height: 48px; border-radius: 50%; border: 2px solid #0f172a; }
 
         /* トースト・確認モーダル */
@@ -584,7 +636,7 @@
                 </div>
                 <h1>制御盤 撮影アシスタント</h1>
             </div>
-            <div id="progressBadge" class="progress-badge hidden">
+            <div id="progressBadge" class="progress-badge">
                 完了: <span id="completedCount" class="text-emerald">0</span> / <span id="totalCount">0</span>
             </div>
         </div>
@@ -663,7 +715,7 @@
                         写真フォルダから選択
                     </button>
                 </div>
-                <p class="hint-text">通信ゼロで動作します（外部CDN・サーバー不要）</p>
+                <p class="hint-text">通信ゼロで動作します（※タイマー・2連射はHTTPS環境の内蔵カメラで動作）</p>
             </div>
 
             <div id="overviewCanvasWrapper" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
@@ -684,8 +736,8 @@
             </div>
         </section>
 
-        <!-- STEP 3 -->
-        <section id="pinListSection" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+        <!-- STEP 3（最初から常時表示） -->
+        <section id="pinListSection" style="display:flex; flex-direction:column; gap:10px;">
             <div style="display:flex; align-items:center; justify-content:space-between; padding:0 4px;">
                 <h2 class="section-title">STEP 3. 分割撮影リスト（撮り忘れチェック）</h2>
                 <span class="hint-text">赤＝未撮影 / 緑＝完了</span>
@@ -697,7 +749,7 @@
     <input type="file" id="blockCameraDirectInput" accept="image/*" capture="environment" class="hidden">
     <input type="file" id="blockGalleryInput" accept="image/*" class="hidden">
 
-    <!-- 内蔵カメラモーダル（HTTPS時のみ利用） -->
+    <!-- 内蔵カメラモーダル（タイマー0.5s/1.0s・2連射対応） -->
     <div id="cameraModal" class="modal-camera hidden">
         <div class="cam-header">
             <div style="display:flex; align-items:center; gap:8px;">
@@ -709,17 +761,27 @@
         <div class="cam-body">
             <video id="cameraVideo" autoplay playsinline muted></video>
             <div class="cam-frame"></div>
+            <div id="camCountdown" class="cam-countdown hidden"></div>
+            <div id="camFlash" class="cam-flash"></div>
         </div>
         <div class="cam-footer">
-            <button type="button" id="cameraGalleryShortcutBtn" class="btn-sub">フォルダ選択</button>
-            <button type="button" onclick="captureFromVideo()" class="shutter-btn"><div class="shutter-inner"></div></button>
-            <button type="button" id="zoomToggleBtn" onclick="toggleCameraZoom()" class="btn-sub" style="min-width:68px; color:#fcd34d;">1.0x</button>
+            <div class="cam-options">
+                <button type="button" id="timerOffBtn" onclick="setCameraTimer(0)" class="cam-opt-btn">タイマーOFF</button>
+                <button type="button" id="timer05Btn" onclick="setCameraTimer(0.5)" class="cam-opt-btn active">0.5秒</button>
+                <button type="button" id="timer10Btn" onclick="setCameraTimer(1)" class="cam-opt-btn">1.0秒</button>
+                <button type="button" id="burstToggleBtn" onclick="toggleCameraBurst()" class="cam-opt-btn active">2連射: ON</button>
+            </div>
+            <div class="cam-controls-row">
+                <button type="button" id="cameraGalleryShortcutBtn" class="btn-sub">フォルダ選択</button>
+                <button type="button" id="shutterBtn" onclick="captureFromVideo()" class="shutter-btn"><div class="shutter-inner"></div></button>
+                <button type="button" id="zoomToggleBtn" onclick="toggleCameraZoom()" class="btn-sub" style="min-width:68px; color:#fcd34d;">1.0x</button>
+            </div>
         </div>
         <canvas id="captureCanvas" class="hidden"></canvas>
     </div>
 
-    <!-- 下部固定バー -->
-    <footer id="bottomBar" class="hidden">
+    <!-- 下部固定バー（最初から常時表示） -->
+    <footer id="bottomBar">
         <div class="footer-inner">
             <button id="nextPendingBtn" type="button" onclick="shootNextPending()" class="btn-footer btn-rose">
                 <span>次の未撮影を撮る</span>
@@ -762,7 +824,10 @@
             activePinId: null,
             cameraTarget: 'overview',
             mediaStream: null,
-            zoomLevel: 1
+            zoomLevel: 1,
+            timerSeconds: 0.5,
+            burstEnabled: true,
+            isCapturing: false
         };
 
         // 外部ライブラリ不要の純粋JavaScript製ZIPビルダー（STORE無圧縮形式）
@@ -796,13 +861,12 @@
                 const crc = calcCrc32(data);
                 const size = data.length;
 
-                // Local file header (30 bytes + name)
                 const lh = new ArrayBuffer(30 + nameBytes.length);
                 const ldv = new DataView(lh);
                 ldv.setUint32(0, 0x04034b50, true);
                 ldv.setUint16(4, 20, true);
-                ldv.setUint16(6, 0x0800, true); // UTF-8 flag
-                ldv.setUint16(8, 0, true);      // STORE (無圧縮)
+                ldv.setUint16(6, 0x0800, true);
+                ldv.setUint16(8, 0, true);
                 ldv.setUint16(10, dosTime, true);
                 ldv.setUint16(12, dosDate, true);
                 ldv.setUint32(14, crc, true);
@@ -813,7 +877,6 @@
                 new Uint8Array(lh, 30).set(nameBytes);
                 fileChunks.push(lh, data);
 
-                // Central directory header (46 bytes + name)
                 const ch = new ArrayBuffer(46 + nameBytes.length);
                 const cdv = new DataView(ch);
                 cdv.setUint32(0, 0x02014b50, true);
@@ -917,10 +980,7 @@
         const imageContainer = document.getElementById('imageContainer');
         const overviewImg = document.getElementById('overviewImg');
         const pinsLayer = document.getElementById('pinsLayer');
-        const pinListSection = document.getElementById('pinListSection');
         const pinCardsGrid = document.getElementById('pinCardsGrid');
-        const bottomBar = document.getElementById('bottomBar');
-        const progressBadge = document.getElementById('progressBadge');
         const completedCountEl = document.getElementById('completedCount');
         const totalCountEl = document.getElementById('totalCount');
         const nextPendingBtn = document.getElementById('nextPendingBtn');
@@ -1005,9 +1065,18 @@
             }
         }
 
+        function setMode(mode) {
+            state.mode = mode;
+            const addBtn = document.getElementById('modeAddPinBtn');
+            const shootBtn = document.getElementById('modeShootBtn');
+            if (addBtn) addBtn.classList.toggle('add-active', mode === 'add');
+            if (shootBtn) shootBtn.classList.toggle('shoot-active', mode === 'shoot');
+            if (imageContainer) imageContainer.classList.toggle('crosshair', mode === 'add');
+            renderOverviewView();
+        }
+
         function renderOverviewView() {
             const currentOv = state.overviews[state.activeOverviewIndex];
-            const anyOverviewExists = state.overviews.some(o => !!o.file);
             const pinControlBar = document.getElementById('pinControlBar');
             const noPinNotice = document.getElementById('noPinNotice');
 
@@ -1035,12 +1104,6 @@
                 overviewCanvasWrapper.classList.add('hidden');
                 retakeOverviewBtn.classList.add('hidden');
                 instructionText.textContent = `「${currentOv.topCode} ${currentOv.label}」の写真を撮影または選択してください`;
-            }
-
-            if (anyOverviewExists) {
-                pinListSection.classList.remove('hidden');
-                bottomBar.classList.remove('hidden');
-                progressBadge.classList.remove('hidden');
             }
             renderAll();
         }
@@ -1076,6 +1139,7 @@
 
             const isSecureWeb = window.location.protocol === 'https:' || window.location.hostname === 'localhost';
             if (!isSecureWeb) {
+                showToast('※タイマー・2連射はHTTPS環境（GitHub等）でのみ動作します');
                 if (target === 'overview') overviewCameraDirectInput.click();
                 else blockCameraDirectInput.click();
                 return;
@@ -1118,6 +1182,7 @@
                 video.srcObject = stream;
             } catch (err) {
                 closeCameraModal();
+                showToast('内蔵カメラが許可されなかったため標準カメラを起動します');
                 if (target === 'overview') overviewCameraDirectInput.click();
                 else blockCameraDirectInput.click();
             }
@@ -1131,7 +1196,41 @@
                 state.mediaStream = null;
             }
             video.srcObject = null;
+            state.isCapturing = false;
+            const shutterBtn = document.getElementById('shutterBtn');
+            if (shutterBtn) shutterBtn.disabled = false;
+            const countdownEl = document.getElementById('camCountdown');
+            if (countdownEl) countdownEl.classList.add('hidden');
             modal.classList.add('hidden');
+        }
+
+        function setCameraTimer(seconds) {
+            state.timerSeconds = seconds;
+            document.getElementById('timerOffBtn').classList.toggle('active', seconds === 0);
+            document.getElementById('timer05Btn').classList.toggle('active', seconds === 0.5);
+            document.getElementById('timer10Btn').classList.toggle('active', seconds === 1);
+        }
+
+        function toggleCameraBurst() {
+            state.burstEnabled = !state.burstEnabled;
+            const btn = document.getElementById('burstToggleBtn');
+            btn.textContent = state.burstEnabled ? '2連射: ON' : '2連射: OFF';
+            btn.classList.toggle('active', state.burstEnabled);
+        }
+
+        function waitMs(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        function grabVideoFrameBlob(video, canvas) {
+            const vw = video.videoWidth;
+            const vh = video.videoHeight;
+            const cw = vw / state.zoomLevel;
+            const ch = vh / state.zoomLevel;
+            canvas.width = cw;
+            canvas.height = ch;
+            canvas.getContext('2d').drawImage(video, (vw - cw) / 2, (vh - ch) / 2, cw, ch, 0, 0, cw, ch);
+            return new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.95));
         }
 
         function toggleCameraZoom() {
@@ -1141,46 +1240,64 @@
             video.style.transform = `scale(${state.zoomLevel})`;
         }
 
-        function captureFromVideo() {
+        async function captureFromVideo() {
+            if (state.isCapturing) return;
             const video = document.getElementById('cameraVideo');
             const canvas = document.getElementById('captureCanvas');
+            const countdownEl = document.getElementById('camCountdown');
+            const flashEl = document.getElementById('camFlash');
+            const shutterBtn = document.getElementById('shutterBtn');
+
             if (!video.videoWidth || !video.videoHeight) {
                 showToast('カメラ準備中です。「フォルダ選択」も利用できます');
                 return;
             }
-            const vw = video.videoWidth;
-            const vh = video.videoHeight;
-            const cw = vw / state.zoomLevel;
-            const ch = vh / state.zoomLevel;
-            canvas.width = cw;
-            canvas.height = ch;
-            canvas.getContext('2d').drawImage(video, (vw - cw) / 2, (vh - ch) / 2, cw, ch, 0, 0, cw, ch);
-            canvas.toBlob((blob) => {
-                if (!blob) return;
-                const file = new File([blob], `capture_${Date.now()}.jpg`, { type: 'image/jpeg' });
+
+            state.isCapturing = true;
+            shutterBtn.disabled = true;
+
+            try {
+                if (state.timerSeconds > 0) {
+                    countdownEl.classList.remove('hidden');
+                    if (state.timerSeconds === 1) {
+                        countdownEl.textContent = '1.0';
+                        await waitMs(500);
+                        countdownEl.textContent = '0.5';
+                        await waitMs(500);
+                    } else {
+                        countdownEl.textContent = '0.5';
+                        await waitMs(500);
+                    }
+                    countdownEl.classList.add('hidden');
+                }
+
                 const target = state.cameraTarget;
                 const pinId = state.activePinId;
-                closeCameraModal();
-                if (target === 'overview') setOverviewFile(file);
-                else if (pinId) applyPinFile(pinId, file);
-            }, 'image/jpeg', 0.95);
-        }
+                const shotCount = (target === 'block' && state.burstEnabled) ? 2 : 1;
+                const files = [];
 
-        function setMode(newMode) {
-            state.mode = newMode;
-            const addBtn = document.getElementById('modeAddPinBtn');
-            const shootBtn = document.getElementById('modeShootBtn');
-            const currentOv = state.overviews[state.activeOverviewIndex];
-            if (newMode === 'add') {
-                addBtn.className = 'mode-btn add-active';
-                shootBtn.className = 'mode-btn';
-                imageContainer.classList.add('crosshair');
-                if (currentOv.allowPins) instructionText.textContent = `「${currentOv.label}」の上をタップしてピンを配置してください`;
-            } else {
-                addBtn.className = 'mode-btn';
-                shootBtn.className = 'mode-btn shoot-active';
-                imageContainer.classList.remove('crosshair');
-                if (currentOv.allowPins) instructionText.textContent = '赤いピンをタップして拡大写真を撮影してください';
+                for (let i = 0; i < shotCount; i++) {
+                    flashEl.classList.add('active');
+                    const blob = await grabVideoFrameBlob(video, canvas);
+                    await waitMs(90);
+                    flashEl.classList.remove('active');
+                    if (blob) {
+                        files.push(new File([blob], `capture_${Date.now()}_${i + 1}.jpg`, { type: 'image/jpeg' }));
+                    }
+                    if (i < shotCount - 1) {
+                        await waitMs(250);
+                    }
+                }
+
+                closeCameraModal();
+                if (target === 'overview') {
+                    if (files[0]) setOverviewFile(files[0]);
+                } else if (pinId) {
+                    files.forEach(file => applyPinFile(pinId, file));
+                }
+            } catch (err) {
+                closeCameraModal();
+                showToast('撮影中にエラーが発生しました');
             }
         }
 
@@ -1469,6 +1586,12 @@
         });
 
         updatePreviewFilename();
+        renderAll();
+
+        // GitHub Pages等のHTTPS環境でオフライン起動を可能にするService Worker登録
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
     </script>
 </body>
 </html>
